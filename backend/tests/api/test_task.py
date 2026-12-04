@@ -69,3 +69,29 @@ def test_delay_with_eager_fixture(user, tmp_path, celery_eager):
     analyze_version.delay(str(v.pk))
     v.refresh_from_db()
     assert v.status == "done"
+
+
+def test_rerun_is_idempotent(user, tmp_path):
+    from reports.tasks import analyze_version
+
+    v = make_version(user, tmp_path)
+    analyze_version(str(v.pk))
+    analyze_version(str(v.pk))
+    v.refresh_from_db()
+    assert v.status == "done" and v.data["schema"] == 1 and v.error_code == ""
+
+
+def test_soft_time_limit(user, tmp_path, monkeypatch):
+    from celery.exceptions import SoftTimeLimitExceeded
+
+    from reports import tasks
+
+    def boom(*a, **k):
+        raise SoftTimeLimitExceeded()
+
+    monkeypatch.setattr(tasks, "run_all", boom)
+    v = make_version(user, tmp_path)
+    tasks.analyze_version(str(v.pk))
+    v.refresh_from_db()
+    assert v.status == "failed" and v.error_code == "timeout"
+    assert not (tmp_path / "u.json").exists() and v.upload_path == ""
