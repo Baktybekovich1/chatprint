@@ -73,7 +73,7 @@ backend/
 - `DELETE /api/auth/me` → 204, удаляет пользователя (каскадом всё), разлогинивает.
 - Внутренний хелпер: `accounts.views.verify_google_token(credential: str) -> dict` (обёртка над `google.oauth2.id_token.verify_oauth2_token(credential, google.auth.transport.requests.Request(), settings.GOOGLE_CLIENT_ID)`), мокается в тестах.
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```python
 from unittest.mock import patch
@@ -102,9 +102,9 @@ def test_delete_account(client_auth, user):
     assert not User.objects.filter(pk=user.pk).exists()
 ```
 
-- [ ] **Step 2: Run — FAIL.**
-- [ ] **Step 3: Implement.** `email_verified` != True → `invalid_token`. Пользователь ищется по `google_sub`; `username = "g_" + sub`. После `login()` вызвать `rotate_token(request)` не нужно — Django делает это сам.
-- [ ] **Step 4: Run — PASS.** - [ ] **Step 5: Commit** `feat(api): google sign-in`
+- [x] **Step 2: Run — FAIL.**
+- [x] **Step 3: Implement.** `email_verified` != True → `invalid_token`. Пользователь ищется по `google_sub`; `username = "g_" + sub`. После `login()` вызвать `rotate_token(request)` не нужно — Django делает это сам.
+- [x] **Step 4: Run — PASS.** - [x] **Step 5: Commit** `feat(api): google sign-in`
 
 ---
 
