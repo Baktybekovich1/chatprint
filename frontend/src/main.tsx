@@ -3,11 +3,14 @@ import { createRoot } from "react-dom/client";
 import "./i18n";
 import "./styles.css";
 import { applyStoredTheme } from "./theme";
+import { GoogleOAuthProvider } from "@react-oauth/google";
 import App from "./App";
 
 applyStoredTheme();
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+    <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID ?? ""}>
+      <App />
+    </GoogleOAuthProvider>
   </StrictMode>,
 );

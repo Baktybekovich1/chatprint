@@ -17,3 +17,11 @@ Format: key | ru | ky draft. All ky strings in `frontend/src/locales/ky.json` ar
 | awards.reply_master.title | Мастер ответов | Жооп устасы |
 | awards.sweetheart.title | Душа нараспашку | Мээримдүү |
 | awards.caller.title | Звонарь | Чалгыч |
+| common.cancel | Отмена | Жокко чыгаруу |
+| auth.signIn | Войти через Google | Google аркылуу кирүү |
+| auth.noClientId | Не задан VITE_GOOGLE_CLIENT_ID | VITE_GOOGLE_CLIENT_ID коюлган эмес |
+| auth.signInFailed | Не удалось войти. Попробуйте ещё раз. | Кирүү мүмкүн болгон жок. Кайра аракет кылыңыз. |
+| auth.deleteAccount | Удалить аккаунт | Аккаунтту өчүрүү |
+| auth.deleteTitle | Удалить аккаунт? | Аккаунтту өчүрөсүзбү? |
+| auth.deleteBody | Все ваши отчёты и данные будут удалены безвозвратно. | Бардык отчётторуңуз жана маалыматтарыңыз биротоло өчүрүлөт. |
+| auth.deleteConfirm | Удалить навсегда | Биротоло өчүрүү |

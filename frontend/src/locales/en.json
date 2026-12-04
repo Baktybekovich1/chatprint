@@ -10,7 +10,8 @@
     "signOut": "Sign out",
     "myReports": "My reports",
     "notFound": "Page not found",
-    "toHome": "Back to home"
+    "toHome": "Back to home",
+    "cancel": "Cancel"
   },
   "landing": {
     "title": "The fingerprint of your chat",
@@ -111,5 +112,14 @@
       "title": "Sweetheart",
       "desc": "Most tender words"
     }
+  },
+  "auth": {
+    "signIn": "Sign in with Google",
+    "noClientId": "VITE_GOOGLE_CLIENT_ID is not set",
+    "signInFailed": "Sign-in failed. Please try again.",
+    "deleteAccount": "Delete account",
+    "deleteTitle": "Delete account?",
+    "deleteBody": "All your reports and data will be permanently deleted.",
+    "deleteConfirm": "Delete forever"
   }
 }

@@ -2,6 +2,7 @@ import { Link, Outlet } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ThemeToggle from "./ThemeToggle";
+import UserMenu from "../auth/UserMenu";
 
 export default function Layout() {
   const { t } = useTranslation();
@@ -12,6 +13,7 @@ export default function Layout() {
         <div className="tools">
           <LanguageSwitcher />
           <ThemeToggle />
+          <UserMenu />
         </div>
       </header>
       <main className="app-main">

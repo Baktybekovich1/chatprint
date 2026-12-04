@@ -108,9 +108,9 @@ test("sends csrf header and parses error code", async () => {
 - `RequireAuth` — пока `me` грузится: спиннер; `null` → `<Navigate to="/" state={{from: location.pathname, login: true}}>`.
 - Layout: справа меню пользователя (имя, «Мои отчёты», «Выйти», «Удалить аккаунт» с подтверждением).
 
-- [ ] **Step 1: Failing test** `RequireAuth.test.tsx`: при `/api/auth/me` → 403 рендер защищённого маршрута редиректит на `/`; при 200 — показывает дочерний элемент.
-- [ ] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
-- [ ] **Step 5: Commit** `feat(web): google sign-in`
+- [x] **Step 1: Failing test** `RequireAuth.test.tsx`: при `/api/auth/me` → 403 рендер защищённого маршрута редиректит на `/`; при 200 — показывает дочерний элемент.
+- [x] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
+- [x] **Step 5: Commit** `feat(web): google sign-in`
 
 ---
 
