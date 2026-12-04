@@ -120,9 +120,9 @@ test("sends csrf header and parses error code", async () => {
 
 - Лендинг: заголовок + слоган, 3–4 «вау»-цифры из демо-отчёта (превью), блок «Как сделать экспорт» — 4 шага (Telegram Desktop → чат → ⋮ → Export chat history → снять галочки медиа → JSON) с местом под скриншоты (`public/howto/1..4.webp`, исполнитель кладёт заглушки), блок «Приватность» (не храним переписку, удаляем сразу, без ИИ), кнопка «Войти через Google» / «Загрузить» (если вошёл), ссылка «Посмотреть пример» → `/demo`.
 
-- [ ] **Step 1: Failing test** `Landing.test.tsx`: неавторизованный видит `GoogleButton`, авторизованный — ссылку на `/upload`; все 4 шага инструкции отрендерены.
-- [ ] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
-- [ ] **Step 5: Commit** `feat(web): landing and demo`
+- [x] **Step 1: Failing test** `Landing.test.tsx`: неавторизованный видит `GoogleButton`, авторизованный — ссылку на `/upload`; все 4 шага инструкции отрендерены.
+- [x] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
+- [x] **Step 5: Commit** `feat(web): landing and demo`
 
 ---
 

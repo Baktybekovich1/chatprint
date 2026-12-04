@@ -17,7 +17,46 @@
     "title": "The fingerprint of your chat",
     "subtitle": "Upload a Telegram chat export and see how you really talk",
     "demo": "See an example",
-    "start": "Get started"
+    "start": "Get started",
+    "upload": "Upload a chat",
+    "statsTitle": "Example report",
+    "stats": {
+      "messages": "messages in the example",
+      "days": "days together",
+      "calls": "calls",
+      "words": "contagious words"
+    },
+    "howtoTitle": "How to export your chat",
+    "howtoIntro": "Takes a minute. You need Telegram Desktop on a computer.",
+    "steps": {
+      "1": {
+        "title": "Open Telegram Desktop",
+        "text": "The desktop app, not the mobile one.",
+        "alt": "Telegram Desktop window"
+      },
+      "2": {
+        "title": "Pick a chat",
+        "text": "Open the personal conversation you want to analyze.",
+        "alt": "Choosing a chat in the list"
+      },
+      "3": {
+        "title": "Menu ⋮ → Export chat history",
+        "text": "The three dots in the top right of the chat.",
+        "alt": "Chat menu with Export chat history"
+      },
+      "4": {
+        "title": "Untick media, choose JSON",
+        "text": "Keep text only, set the format to JSON and press Export.",
+        "alt": "Export dialog: JSON format, media off"
+      }
+    },
+    "privacyTitle": "Privacy",
+    "privacy": {
+      "deleted": "Your chat file is deleted right after the analysis.",
+      "aggregates": "We store only aggregates: numbers and charts, never your messages.",
+      "noAi": "No AI: a plain algorithm does the counting, your text is sent nowhere.",
+      "delete": "Delete your reports and account any time."
+    }
   },
   "upload": {
     "title": "Upload a chat"
