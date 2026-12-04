@@ -257,7 +257,7 @@ def test_unexpected_error(user, tmp_path, monkeypatch):
 - `PATCH /api/chats/<id> {"title"}` (1–200 символов) → 200 чат; `DELETE /api/chats/<id>` → 204.
 - Всё только своё: чужое → 404 (фильтрация queryset по `owner=request.user`).
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```python
 def test_version_detail_and_404_for_other(client_auth, user, other_user):
@@ -283,8 +283,8 @@ def test_chats_list_rename_delete(client_auth, user):
     assert not Chat.objects.filter(pk=c.pk).exists()     # last version deleted -> chat removed
 ```
 
-- [ ] **Step 2: FAIL** → **Step 3: Implement** (ViewSet-ы или APIView — на выбор исполнителя) → **Step 4: PASS.**
-- [ ] **Step 5: Commit** `feat(api): versions and chats endpoints`
+- [x] **Step 2: FAIL** → **Step 3: Implement** (ViewSet-ы или APIView — на выбор исполнителя) → **Step 4: PASS.**
+- [x] **Step 5: Commit** `feat(api): versions and chats endpoints`
 
 ---
 

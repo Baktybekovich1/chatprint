@@ -5,6 +5,8 @@ from datetime import timedelta
 from django.conf import settings
 from django.core.files.uploadedfile import TemporaryUploadedFile
 from django.db import transaction
+from django.db.models import Max
+from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework.decorators import api_view, parser_classes
 from rest_framework.parsers import MultiPartParser
@@ -12,7 +14,8 @@ from rest_framework.response import Response
 
 from engine.constants import MAX_UPLOAD_BYTES
 
-from .models import ReportVersion
+from .models import Chat, ReportVersion
+from .serializers import ChatSerializer, VersionDetailSerializer
 from .tasks import analyze_version
 
 DAILY_LIMIT = 20
@@ -54,3 +57,56 @@ def upload(request):
         v.save(update_fields=["upload_path"])
         transaction.on_commit(lambda: analyze_version.delay(str(v.pk)))
     return Response({"version_id": str(v.pk)}, status=202)
+
+
+def _remove_file(path):
+    if path:
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+
+
+@api_view(["GET", "DELETE"])
+def version_detail(request, pk):
+    v = get_object_or_404(ReportVersion.objects.select_related("chat"), pk=pk, owner=request.user)
+    if request.method == "GET":
+        return Response(VersionDetailSerializer(v).data)
+    # A running task tolerates the row disappearing; just drop the upload file too.
+    with transaction.atomic():
+        chat = v.chat
+        upload_path = v.upload_path
+        v.delete()
+        if chat is not None and not chat.versions.exists():
+            chat.delete()
+    _remove_file(upload_path)
+    return Response(status=204)
+
+
+def _chats_for(user):
+    return (
+        Chat.objects.filter(owner=user, versions__isnull=False)
+        .annotate(last_version_at=Max("versions__created_at"))
+        .order_by("-last_version_at", "-pk")
+        .prefetch_related("versions")
+    )
+
+
+@api_view(["GET"])
+def chat_list(request):
+    return Response(ChatSerializer(_chats_for(request.user), many=True).data)
+
+
+@api_view(["PATCH", "DELETE"])
+def chat_detail(request, pk):
+    chat = get_object_or_404(Chat, pk=pk, owner=request.user)
+    if request.method == "DELETE":
+        chat.delete()
+        return Response(status=204)
+    title = request.data.get("title") if hasattr(request.data, "get") else None
+    title = title.strip() if isinstance(title, str) else ""
+    if not 1 <= len(title) <= 200:
+        return Response({"code": "bad_title"}, status=400)
+    chat.title = title
+    chat.save(update_fields=["title"])
+    return Response(ChatSerializer(chat).data)
