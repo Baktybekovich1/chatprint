@@ -48,7 +48,100 @@
       },
       "calls": {
         "title": "Calls"
+      },
+      "initiative": {
+        "title": "Initiative"
+      },
+      "response": {
+        "title": "Response speed"
+      },
+      "night": {
+        "title": "Night"
       }
+    },
+    "toc": "Contents",
+    "demoBanner": "This is a sample report built on made-up data",
+    "demoCta": "Upload your chat",
+    "notReady": "The report is still processing…",
+    "stats": {
+      "messages": "Messages",
+      "days": "Days together",
+      "calls": "Calls",
+      "contagious": "\"Contagious\" words"
+    },
+    "duration": {
+      "s": "{{n}} s",
+      "min": "{{n}} min",
+      "h": "{{n}} h",
+      "hm": "{{h}} h {{m}} min",
+      "d": "{{n}} d",
+      "dh": "{{d}} d {{h}} h"
+    },
+    "radar": {
+      "title": "Conversation profile",
+      "activity": "Activity",
+      "initiative": "Initiative",
+      "speed": "Speed",
+      "emotion": "Emotion",
+      "media": "Media",
+      "night": "Night"
+    },
+    "volume": {
+      "chart": "Messages, words, characters",
+      "messages": "Messages",
+      "words": "Words",
+      "chars": "Characters",
+      "share": "Share of messages",
+      "avgWords": "Words per message",
+      "avgWordsHint": "on average"
+    },
+    "initiative": {
+      "chart": "Who starts and ends conversations",
+      "started": "Started",
+      "ended": "Ended",
+      "sessions": "Conversations in total",
+      "doubleTexts": "Double texts",
+      "doubleHint": "A second message in a row without waiting for a reply"
+    },
+    "response": {
+      "median": "Median reply time",
+      "p90": "90th percentile",
+      "p90Hint": "90% of replies arrive faster",
+      "buckets": "How fast they reply",
+      "byHour": "Median reply time by hour",
+      "byHourUnit": "min",
+      "ignore": "Longest ignore",
+      "ignoreHint": "Reply came after the pause · {{date}}",
+      "lt1m": "under a minute",
+      "1to5m": "1–5 min",
+      "5to30m": "5–30 min",
+      "30mto2h": "30 min – 2 h",
+      "gt2h": "over 2 h"
+    },
+    "activity": {
+      "heatmap": "When you write",
+      "all": "All",
+      "calendar": "Conversation calendar",
+      "year": "Year",
+      "monthly": "Messages by month",
+      "busiest": "Busiest day",
+      "busiestHint": "{{count}} messages in one day",
+      "streak": "Longest streak",
+      "streakDays": "{{n}} days",
+      "streakHint": "{{start}} — {{end}}",
+      "chronotype": "Chronotype",
+      "owl": "Night owl",
+      "lark": "Early bird",
+      "day": "Daytime",
+      "both": "Both online by hour",
+      "messagesUnit": "messages"
+    },
+    "night": {
+      "chart": "Night messages",
+      "lastBefore": "Last before sleep",
+      "firstMorning": "First in the morning",
+      "lastHint": "Most often writes last of the day",
+      "firstHint": "Most often writes first of the day"
     }
   },
   "share": {

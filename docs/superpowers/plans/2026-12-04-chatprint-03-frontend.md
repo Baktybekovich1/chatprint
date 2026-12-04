@@ -180,7 +180,7 @@ test("shows translated export error", async () => {
   - **Activity** — heatmap 7×24 на каждого (переключатель участника или суммарно); calendar heatmap (ECharts `calendar`, по году — переключатель годов); stacked bar по месяцам; цифры: самый активный день, самая длинная серия; хронотип каждого (иконки сова/жаворонок/солнце); line «оба онлайн по часам».
   - **Night** — bar ночных сообщений; два «счётчика»: кто последний перед сном / кто первый утром.
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```ts
 // report/format.test.ts
@@ -203,8 +203,8 @@ test("renders all section headings from demo fixture", () => {
 ```
 (`echarts-for-react` в jsdom мокается в `test/setup.ts` — рендерит `<div data-testid="chart" />`.) `peopleOf(report, t)` — чистая функция, которую использует хук `usePeople`.
 
-- [ ] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
-- [ ] **Step 5: Commit** `feat(web): report shell and first sections`
+- [x] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
+- [x] **Step 5: Commit** `feat(web): report shell and first sections`
 
 ---
 

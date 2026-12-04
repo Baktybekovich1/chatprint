@@ -1,0 +1,45 @@
+import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
+import type { Pid, Report } from "./types";
+
+export interface Person {
+  pid: Pid;
+  name: string;
+  /** CSS color (a theme variable for the first two participants). */
+  color: string;
+  index: number;
+}
+
+const MAX_NAME = 24;
+// Colors for participants beyond the two themed ones.
+const EXTRA = ["#e0b341", "#8b7cff", "#4aa3ff", "#ff6fb1", "#7bd36b", "#b0b6c3"];
+
+export function colorOf(index: number): string {
+  if (index === 0) return "var(--p1)";
+  if (index === 1) return "var(--p2)";
+  return EXTRA[(index - 2) % EXTRA.length];
+}
+
+function shorten(name: string): string {
+  if (name.length <= MAX_NAME) return name;
+  let cut = name.slice(0, MAX_NAME);
+  const last = cut.charCodeAt(cut.length - 1);
+  if (last >= 0xd800 && last <= 0xdbff) cut = cut.slice(0, -1); // do not split an emoji
+  return cut.trimEnd() + "…";
+}
+
+/** Pure version used by the hook: "#n" (hidden name) -> "Participant n"; long names are truncated. */
+export function peopleOf(report: Pick<Report, "meta">, t: TFunction): Person[] {
+  return report.meta.participants.map((p, index) => {
+    const hidden = /^#(\d+)$/.exec(p.name);
+    const name = hidden ? t("report.participant", { n: hidden[1] }) : shorten(p.name);
+    return { pid: p.id, name, color: colorOf(index), index };
+  });
+}
+
+export function usePeople(report: Pick<Report, "meta">): Person[] {
+  const { t, i18n } = useTranslation();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  return useMemo(() => peopleOf(report, t), [report, t, i18n.language]);
+}

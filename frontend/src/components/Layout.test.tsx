@@ -6,10 +6,10 @@ import i18n from "../i18n";
 
 test("renders layout, switches language and toggles theme", async () => {
   await i18n.changeLanguage("ru");
-  render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: ["/demo"] })} />);
-  expect(screen.getByRole("heading")).toHaveTextContent("Отчёт");
+  render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: ["/nope"] })} />);
+  expect(screen.getByRole("heading")).toHaveTextContent("Страница не найдена");
   await userEvent.click(screen.getByRole("button", { name: "EN" }));
-  expect(screen.getByRole("heading")).toHaveTextContent("Report");
+  expect(screen.getByRole("heading")).toHaveTextContent("Page not found");
   await userEvent.click(screen.getByRole("button", { name: /theme/i }));
   expect(localStorage.getItem("theme")).toMatch(/dark|light/);
 });

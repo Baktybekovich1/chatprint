@@ -17,3 +17,14 @@ Format: key | ru | ky draft. All ky strings in `frontend/src/locales/ky.json` ar
 | awards.reply_master.title | Мастер ответов | Жооп устасы |
 | awards.sweetheart.title | Душа нараспашку | Мээримдүү |
 | awards.caller.title | Звонарь | Чалгыч |
+| report.radar.speed | Скорость | Ылдамдык |
+| report.activity.chronotype | Хронотип | Хронотип |
+| report.activity.lark | Жаворонок | Жаворонок |
+| report.initiative.doubleHint | Второе сообщение подряд, не дождавшись ответа | Жооп күтпөстөн улам-улам экинчи билдирүү |
+| report.response.ignore | Самый долгий игнор | Эң узак көз жаздымда калтыруу |
+| report.response.p90 | 90-й процентиль | 90-процентиль |
+| report.activity.streak | Самая длинная серия | Эң узак катар |
+| report.stats.contagious | «Заразных» слов | «Жугуштуу» сөздөр |
+| report.demoBanner | Это пример отчёта на выдуманных данных | Бул ойдон чыгарылган маалыматтагы үлгү отчёт |
+| report.duration.s | {{n}} с | {{n}} сек |
+| report.duration.min | {{n}} мин | {{n}} мүн |
