@@ -157,7 +157,8 @@ def parse_export(fp: BinaryIO) -> ParsedChat:
                 links=_links(m.get("text_entities")),
                 reactions=_reactions(m.get("reactions")),
             ))
-    except (ijson.JSONError, UnicodeDecodeError) as e:
+    except (ijson.JSONError, UnicodeDecodeError, KeyError, ValueError, TypeError,
+            AttributeError) as e:
         raise ExportError("not_json") from e
     _check_type(header.get("type"))
     if len(order) > MAX_PARTICIPANTS:

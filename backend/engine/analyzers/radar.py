@@ -9,7 +9,7 @@ def derive(sections: dict, pids: list[str]) -> dict:
     raw = {
         "activity": {p: s["volume"]["messages"][p] for p in pids},
         "initiative": {p: s["initiative"]["started"][p] for p in pids},
-        "speed": {p: (1 / median[p] if median[p] else 0) for p in pids},
+        "speed": {p: (1 / max(median[p], 1) if median[p] is not None else 0) for p in pids},
         "emotion": {p: s["emoji"]["total"][p] + s["laughter"]["laughs"][p]
                     + s["affection"]["love"][p] + s["affection"]["tender"][p] for p in pids},
         "media": {p: s["media"]["voice"][p]["count"] + s["media"]["video_notes"][p]["count"]
