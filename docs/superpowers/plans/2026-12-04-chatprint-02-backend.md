@@ -200,8 +200,8 @@ def test_too_large(task, client_auth, settings_tmp_upload, monkeypatch):
   5. `except ExportError as e` → `failed`, `error_code=e.code`; `except Exception` → `failed`, `error_code="internal"` + логирование.
   6. `finally`: удалить файл (игнорировать `FileNotFoundError`), `upload_path=""`.
 
-- [ ] **Step 1: Generate fixture** — скрипт в тесте/conftest: `export([...40 messages between A and B...], chat_id=777, name="Aiperi")` из `tests/engine/factory.py`, записать в `tests/api/fixtures/small_export.json` (коммитится).
-- [ ] **Step 2: Failing tests**
+- [x] **Step 1: Generate fixture** — скрипт в тесте/conftest: `export([...40 messages between A and B...], chat_id=777, name="Aiperi")` из `tests/engine/factory.py`, записать в `tests/api/fixtures/small_export.json` (коммитится).
+- [x] **Step 2: Failing tests**
 
 ```python
 import shutil, pathlib
@@ -241,8 +241,8 @@ def test_unexpected_error(user, tmp_path, monkeypatch):
     assert not (tmp_path / "u.json").exists()
 ```
 
-- [ ] **Step 3: FAIL** → **Step 4: Implement** → **Step 5: PASS.**
-- [ ] **Step 6: Commit** `feat(api): celery analysis task`
+- [x] **Step 3: FAIL** → **Step 4: Implement** → **Step 5: PASS.**
+- [x] **Step 6: Commit** `feat(api): celery analysis task`
 
 ---
 
