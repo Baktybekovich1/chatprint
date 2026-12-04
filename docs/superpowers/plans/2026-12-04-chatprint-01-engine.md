@@ -389,7 +389,7 @@ def test_median():
 - Consumes: `Context`, `timeutil`.
 - Produces: каждый модуль `analyze(ctx: Context) -> dict` с формой секции из спеки §6.3 (`volume`, `initiative`, `response`). Хелпер в `analyzers/__init__.py`: `def per_pid(ctx, default) -> dict[str, Any]` — словарь со всеми pid. Реестр `BASE_ANALYZERS: dict[str, Callable[[Context], dict]]` дополняется по мере задач (порядок = порядок секций в спеке).
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```python
 from engine.context import build_context
@@ -431,9 +431,9 @@ def test_response_when_one_never_replies():
     assert r["longest_ignore"][A] is None
 ```
 
-- [ ] **Step 2: Run — FAIL.**
-- [ ] **Step 3: Implement** по определениям §6.4. `words` = `len(tokenize(text))`, `chars` = `len(text)`, `avg_words` округлять до 2 знаков, `share` — до 4. `by_hour` — медиана ответов по часу сообщения-ответа. `longest_ignore` — пробег по всем сообщениям (не только внутри сессии); `date` — `date_key` сообщения другого.
-- [ ] **Step 4: Run — PASS.** - [ ] **Step 5: Commit** `feat(engine): volume, initiative, response analyzers`
+- [x] **Step 2: Run — FAIL.**
+- [x] **Step 3: Implement** по определениям §6.4. `words` = `len(tokenize(text))`, `chars` = `len(text)`, `avg_words` округлять до 2 знаков, `share` — до 4. `by_hour` — медиана ответов по часу сообщения-ответа. `longest_ignore` — пробег по всем сообщениям (не только внутри сессии); `date` — `date_key` сообщения другого.
+- [x] **Step 4: Run — PASS.** - [x] **Step 5: Commit** `feat(engine): volume, initiative, response analyzers`
 
 ---
 
