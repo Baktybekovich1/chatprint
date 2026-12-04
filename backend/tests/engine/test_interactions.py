@@ -55,3 +55,23 @@ def test_reactions_and_replies():
 def test_replies_none():
     rp = replies.analyze(ctx_of([msg(A, at(i)) for i in range(12)]))
     assert rp["longest_thread"] is None
+
+
+def test_long_reply_chain_is_fast():
+    import time
+    n = 5000
+    ms = [msg(A if i % 2 else B, at(i), "x", **({"reply_to_message_id": i} if i else {}))
+          for i in range(n)]
+    ctx = ctx_of(ms)
+    t = time.perf_counter()
+    rp = replies.analyze(ctx)
+    assert time.perf_counter() - t < 2
+    assert rp["longest_thread"] == {"length": n, "date": "2024-01-01"}
+
+
+def test_reply_to_later_message_starts_new_chain():
+    # message 1 replies to the later message 2 (and 2 to 1): cycle, no crash
+    ms = [msg(A, at(0), "x", reply_to_message_id=2), msg(B, at(1), "x", reply_to_message_id=1)]
+    ms += [msg(A, at(10 + i)) for i in range(10)]
+    rp = replies.analyze(ctx_of(ms))
+    assert rp["longest_thread"] == {"length": 2, "date": "2024-01-01"}

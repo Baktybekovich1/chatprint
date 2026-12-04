@@ -68,3 +68,25 @@ def test_three_authors_in_personal_chat_rejected():
     with pytest.raises(ExportError) as e:
         chat(ms)
     assert e.value.code == "group_not_supported_yet"
+
+
+@pytest.mark.parametrize("patch", [
+    {"date": None}, {"date": "not-a-date"}, {"date": 12}, {"id": None}, {"id": "abc"},
+])
+def test_malformed_message_fields_are_not_json(patch):
+    bad = {**msg(A, "2024-01-01T10:00:00", "x"), **patch}
+    payload = json.dumps({"name": "x", "type": "personal_chat", "id": 1,
+                          "messages": [bad] + [msg(A, "2024-01-01T10:00:00", "x")] * 20}).encode()
+    with pytest.raises(ExportError) as e:
+        parse_export(io.BytesIO(payload))
+    assert e.value.code == "not_json"
+
+
+@pytest.mark.parametrize("drop", ["date", "id"])
+def test_missing_message_fields_are_not_json(drop):
+    bad = {k: v for k, v in msg(A, "2024-01-01T10:00:00", "x").items() if k != drop}
+    payload = json.dumps({"name": "x", "type": "personal_chat", "id": 1,
+                          "messages": [bad] + [msg(A, "2024-01-01T10:00:00", "x")] * 20}).encode()
+    with pytest.raises(ExportError) as e:
+        parse_export(io.BytesIO(payload))
+    assert e.value.code == "not_json"
