@@ -53,11 +53,11 @@ backend/
 - Produces: `accounts.User(AbstractUser)` с полями `google_sub: CharField(64, unique, null)`, `email` unique; `AUTH_USER_MODEL = "accounts.User"`. Фикстуры в `conftest.py`: `user` (создаёт User), `client_auth` (DRF `APIClient` с `force_login(user)` и `enforce_csrf_checks=False`), `other_user`, `settings_tmp_upload` (подменяет `UPLOAD_DIR` на `tmp_path`), `celery_eager` (`CELERY_TASK_ALWAYS_EAGER=True`).
 - `GET /api/health` → `{"ok": true}`.
 
-- [ ] **Step 1: Failing test** `tests/api/test_auth.py::test_health`: `client.get("/api/health").json() == {"ok": True}`.
-- [ ] **Step 2: Run — FAIL.**
-- [ ] **Step 3: Implement** settings: `INSTALLED_APPS` + `rest_framework`, `accounts`, `reports`; `REST_FRAMEWORK = {"DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.SessionAuthentication"], "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"]}`; `SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = not DEBUG`; `SESSION_COOKIE_SAMESITE = "Lax"`; `CSRF_TRUSTED_ORIGINS = [SITE_URL]`; `DATA_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024`; `FILE_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024` (большие файлы — во временный файл на диске); `FILE_UPLOAD_TEMP_DIR = UPLOAD_DIR`; Celery: `config/celery.py` стандартный, `CELERY_BROKER_URL = REDIS_URL`. `pytest.ini_options`: `DJANGO_SETTINGS_MODULE = "config.settings"`.
-- [ ] **Step 4: Run — PASS**, `python manage.py makemigrations accounts` → миграция создана.
-- [ ] **Step 5: Commit** `feat(api): django skeleton, custom user`
+- [x] **Step 1: Failing test** `tests/api/test_auth.py::test_health`: `client.get("/api/health").json() == {"ok": True}`.
+- [x] **Step 2: Run — FAIL.**
+- [x] **Step 3: Implement** settings: `INSTALLED_APPS` + `rest_framework`, `accounts`, `reports`; `REST_FRAMEWORK = {"DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.SessionAuthentication"], "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"]}`; `SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = not DEBUG`; `SESSION_COOKIE_SAMESITE = "Lax"`; `CSRF_TRUSTED_ORIGINS = [SITE_URL]`; `DATA_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024`; `FILE_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024` (большие файлы — во временный файл на диске); `FILE_UPLOAD_TEMP_DIR = UPLOAD_DIR`; Celery: `config/celery.py` стандартный, `CELERY_BROKER_URL = REDIS_URL`. `pytest.ini_options`: `DJANGO_SETTINGS_MODULE = "config.settings"`.
+- [x] **Step 4: Run — PASS**, `python manage.py makemigrations accounts` → миграция создана.
+- [x] **Step 5: Commit** `feat(api): django skeleton, custom user`
 
 ---
 
