@@ -344,7 +344,7 @@ def test_three_authors_in_personal_chat_rejected():
   ```
 - `responses` — по §6.4 «Ответ»: сообщение `p`, идущее сразу за сообщением другого в той же сессии.
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```python
 from engine.context import build_context
@@ -374,8 +374,8 @@ def test_median():
     assert median_int([1, 2, 10]) == 2
 ```
 
-- [ ] **Step 2: Run — FAIL.** - [ ] **Step 3: Implement.** - [ ] **Step 4: Run — PASS.**
-- [ ] **Step 5: Commit** `feat(engine): sessions, responses, time helpers`
+- [x] **Step 2: Run — FAIL.** - [x] **Step 3: Implement.** - [x] **Step 4: Run — PASS.**
+- [x] **Step 5: Commit** `feat(engine): sessions, responses, time helpers`
 
 ---
 
