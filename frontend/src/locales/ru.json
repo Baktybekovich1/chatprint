@@ -130,7 +130,251 @@
       },
       "calls": {
         "title": "Звонки"
+      },
+      "initiative": {
+        "title": "Инициатива"
+      },
+      "response": {
+        "title": "Скорость ответа"
+      },
+      "night": {
+        "title": "Ночь"
+      },
+      "contagious": {
+        "title": "Заразные слова"
+      },
+      "emojiLaughter": {
+        "title": "Эмодзи и смех"
+      },
+      "affection": {
+        "title": "Нежность и стиль"
+      },
+      "reactions": {
+        "title": "Реакции и реплаи"
+      },
+      "dynamics": {
+        "title": "Динамика"
+      },
+      "records": {
+        "title": "Рекорды"
+      },
+      "awards": {
+        "title": "Награды"
       }
+    },
+    "toc": "Содержание",
+    "demoBanner": "Это пример отчёта на выдуманных данных",
+    "demoCta": "Загрузить свой чат",
+    "notReady": "Отчёт ещё обрабатывается…",
+    "stats": {
+      "messages": "Сообщений",
+      "days": "Дней вместе",
+      "calls": "Звонков",
+      "contagious": "«Заразных» слов"
+    },
+    "duration": {
+      "s": "{{n}} с",
+      "min": "{{n}} мин",
+      "h": "{{n}} ч",
+      "hm": "{{h}} ч {{m}} мин",
+      "d": "{{n}} д",
+      "dh": "{{d}} д {{h}} ч"
+    },
+    "radar": {
+      "title": "Профиль общения",
+      "activity": "Активность",
+      "initiative": "Инициатива",
+      "speed": "Скорость",
+      "emotion": "Эмоции",
+      "media": "Медиа",
+      "night": "Ночь"
+    },
+    "volume": {
+      "chart": "Сообщения, слова, символы",
+      "messages": "Сообщения",
+      "words": "Слова",
+      "chars": "Символы",
+      "share": "Доля сообщений",
+      "avgWords": "Слов в сообщении",
+      "avgWordsHint": "в среднем"
+    },
+    "initiative": {
+      "chart": "Кто начинает и заканчивает разговоры",
+      "started": "Начал(а)",
+      "ended": "Закончил(а)",
+      "sessions": "Разговоров всего",
+      "doubleTexts": "Двойных сообщений",
+      "doubleHint": "Второе сообщение подряд, не дождавшись ответа"
+    },
+    "response": {
+      "median": "Медиана ответа",
+      "p90": "90-й процентиль",
+      "p90Hint": "90% ответов приходят быстрее",
+      "buckets": "Как быстро отвечают",
+      "byHour": "Медиана ответа по часам",
+      "byHourUnit": "мин",
+      "ignore": "Самый долгий игнор",
+      "ignoreHint": "Ответ пришёл после паузы · {{date}}",
+      "lt1m": "меньше минуты",
+      "1to5m": "1–5 мин",
+      "5to30m": "5–30 мин",
+      "30mto2h": "30 мин – 2 ч",
+      "gt2h": "больше 2 ч"
+    },
+    "activity": {
+      "heatmap": "Когда вы пишете",
+      "all": "Все",
+      "calendar": "Календарь переписки",
+      "year": "Год",
+      "monthly": "Сообщения по месяцам",
+      "busiest": "Самый активный день",
+      "streak": "Самая длинная серия",
+      "streakHint": "{{start}} — {{end}}",
+      "chronotype": "Хронотип",
+      "owl": "Сова",
+      "lark": "Жаворонок",
+      "day": "Дневной",
+      "both": "Оба онлайн по часам",
+      "messagesUnit": "сообщений",
+      "busiestHint_one": "{{count}} сообщение за день",
+      "busiestHint_few": "{{count}} сообщения за день",
+      "busiestHint_many": "{{count}} сообщений за день",
+      "busiestHint_other": "{{count}} сообщения за день",
+      "streakDays_one": "{{count}} день",
+      "streakDays_few": "{{count}} дня",
+      "streakDays_many": "{{count}} дней",
+      "streakDays_other": "{{count}} дня"
+    },
+    "night": {
+      "chart": "Ночные сообщения",
+      "lastBefore": "Последний перед сном",
+      "firstMorning": "Первый утром",
+      "lastHint": "Чаще всех пишет последним за сутки",
+      "firstHint": "Чаще всех пишет первым за сутки"
+    },
+    "words": {
+      "top": "Топ слов",
+      "showMore": "Показать до 50",
+      "showLess": "Свернуть до 15",
+      "times": "{{n}} раз",
+      "unique": "Только мои слова",
+      "uniqueHint": "Слова, которые не говорит собеседник",
+      "vocabulary": "Словарный запас",
+      "vocabularyHint": "разных слов",
+      "phrases": "Любимые фразы",
+      "questions": "Вопросов задано",
+      "profanity": "Крепкие выражения",
+      "profanityHint": "Счётчик скрыт, чтобы не смущать",
+      "profanityShow": "Показать",
+      "profanityHide": "Скрыть",
+      "wordTime": "Слово во времени",
+      "wordPick": "Слово",
+      "cloudFor": "Слова-визитки: {{name}}",
+      "empty": "Пока нет данных"
+    },
+    "contagious": {
+      "empty": "Заразных слов не нашлось — вы говорите каждый по-своему",
+      "arrow": "{{origin}} → {{adopter}}",
+      "firstUse": "Первым сказал(а) {{date}}",
+      "adopted": "подхватил(а) {{date}}",
+      "before": "до: {{n}}",
+      "after": "после: {{n}}",
+      "hint": "Слово пришло от одного и прижилось у другого"
+    },
+    "emoji": {
+      "top": "Любимые эмодзи",
+      "total": "Всего эмодзи",
+      "laughChart": "Кто смеётся и кто смешит",
+      "laughs": "Смеётся",
+      "madeLaugh": "Смешит",
+      "empty": "Эмодзи не нашлось"
+    },
+    "affection": {
+      "cards": "Тёплые слова",
+      "love": "Люблю",
+      "miss": "Скучаю",
+      "thanks": "Спасибо",
+      "sorry": "Прости",
+      "tender": "Нежные обращения",
+      "firstLove": "Первое «люблю»",
+      "noFirstLove": "ещё не было",
+      "style": "Стиль письма",
+      "caps": "КАПС",
+      "exclaim": "Восклицания",
+      "ellipsis": "Многоточия",
+      "brackets": "Скобки",
+      "edited": "Правки"
+    },
+    "media": {
+      "grid": "Что вы отправляете",
+      "photos": "Фото",
+      "videos": "Видео",
+      "gifs": "GIF",
+      "files": "Файлы",
+      "locations": "Локации",
+      "polls": "Опросы",
+      "stickers": "Стикеры",
+      "links": "Ссылки",
+      "forwarded": "Пересланные",
+      "voice": "Голосовые",
+      "videoNotes": "Кружки",
+      "countDuration": "{{num}} · {{duration}}",
+      "topStickers": "Топ стикеров",
+      "domains": "Топ сайтов",
+      "sources": "Откуда пересылают",
+      "empty": "Нет данных"
+    },
+    "calls": {
+      "empty": "Звонков не было",
+      "total": "Всего звонков",
+      "totalDuration": "Общая длительность",
+      "avg": "Средний звонок",
+      "longest": "Самый долгий",
+      "longestHint": "{{name}} · {{date}}",
+      "outcomes": "Чем заканчивались звонки",
+      "completed": "Состоялись",
+      "missed": "Пропущены",
+      "busy": "Занято",
+      "monthly": "Звонки по месяцам",
+      "initiated": "Кто звонит"
+    },
+    "reactions": {
+      "chart": "Реакции: поставлено и получено",
+      "given": "Поставил(а)",
+      "received": "Получил(а)",
+      "top": "Любимые реакции",
+      "empty": "Реакций не было",
+      "repliesChart": "Реплаи: отправлено и получено",
+      "repliesMade": "Ответил(а) репликой",
+      "repliesReceived": "Получил(а) реплаев",
+      "thread": "Самая длинная ветка",
+      "threadValue": "{{n}} сообщ.",
+      "threadHint": "{{date}}"
+    },
+    "dynamics": {
+      "balance": "Баланс по месяцам",
+      "response": "Скорость ответа по месяцам",
+      "responseUnit": "мин",
+      "pauses": "Паузы в переписке",
+      "pause": "{{days}} дн. тишины, вернулся(-ась) {{name}}",
+      "pauseRange": "{{start}} — {{end}}",
+      "noPauses": "Длинных пауз не было",
+      "first": "Первое сообщение",
+      "firstHint": "{{date}}"
+    },
+    "records": {
+      "session": "Самый длинный разговор",
+      "sessionValue": "{{n}} сообщ.",
+      "sessionHint": "{{duration}}, начало {{date}}",
+      "message": "Самое длинное сообщение",
+      "messageValue": "{{n}} слов",
+      "peak": "Самый плотный час",
+      "peakValue": "{{n}} сообщ.",
+      "peakHint": "{{date}}, {{time}}"
+    },
+    "awards": {
+      "tie": "Ничья",
+      "empty": "Наград пока нет"
     }
   },
   "share": {

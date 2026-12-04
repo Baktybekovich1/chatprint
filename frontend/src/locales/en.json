@@ -130,7 +130,251 @@
       },
       "calls": {
         "title": "Calls"
+      },
+      "initiative": {
+        "title": "Initiative"
+      },
+      "response": {
+        "title": "Response speed"
+      },
+      "night": {
+        "title": "Night"
+      },
+      "contagious": {
+        "title": "Contagious words"
+      },
+      "emojiLaughter": {
+        "title": "Emoji and laughter"
+      },
+      "affection": {
+        "title": "Affection and style"
+      },
+      "reactions": {
+        "title": "Reactions and replies"
+      },
+      "dynamics": {
+        "title": "Dynamics"
+      },
+      "records": {
+        "title": "Records"
+      },
+      "awards": {
+        "title": "Awards"
       }
+    },
+    "toc": "Contents",
+    "demoBanner": "This is a sample report built on made-up data",
+    "demoCta": "Upload your chat",
+    "notReady": "The report is still processing…",
+    "stats": {
+      "messages": "Messages",
+      "days": "Days together",
+      "calls": "Calls",
+      "contagious": "\"Contagious\" words"
+    },
+    "duration": {
+      "s": "{{n}} s",
+      "min": "{{n}} min",
+      "h": "{{n}} h",
+      "hm": "{{h}} h {{m}} min",
+      "d": "{{n}} d",
+      "dh": "{{d}} d {{h}} h"
+    },
+    "radar": {
+      "title": "Conversation profile",
+      "activity": "Activity",
+      "initiative": "Initiative",
+      "speed": "Speed",
+      "emotion": "Emotion",
+      "media": "Media",
+      "night": "Night"
+    },
+    "volume": {
+      "chart": "Messages, words, characters",
+      "messages": "Messages",
+      "words": "Words",
+      "chars": "Characters",
+      "share": "Share of messages",
+      "avgWords": "Words per message",
+      "avgWordsHint": "on average"
+    },
+    "initiative": {
+      "chart": "Who starts and ends conversations",
+      "started": "Started",
+      "ended": "Ended",
+      "sessions": "Conversations in total",
+      "doubleTexts": "Double texts",
+      "doubleHint": "A second message in a row without waiting for a reply"
+    },
+    "response": {
+      "median": "Median reply time",
+      "p90": "90th percentile",
+      "p90Hint": "90% of replies arrive faster",
+      "buckets": "How fast they reply",
+      "byHour": "Median reply time by hour",
+      "byHourUnit": "min",
+      "ignore": "Longest ignore",
+      "ignoreHint": "Reply came after the pause · {{date}}",
+      "lt1m": "under a minute",
+      "1to5m": "1–5 min",
+      "5to30m": "5–30 min",
+      "30mto2h": "30 min – 2 h",
+      "gt2h": "over 2 h"
+    },
+    "activity": {
+      "heatmap": "When you write",
+      "all": "All",
+      "calendar": "Conversation calendar",
+      "year": "Year",
+      "monthly": "Messages by month",
+      "busiest": "Busiest day",
+      "streak": "Longest streak",
+      "streakHint": "{{start}} — {{end}}",
+      "chronotype": "Chronotype",
+      "owl": "Night owl",
+      "lark": "Early bird",
+      "day": "Daytime",
+      "both": "Both online by hour",
+      "messagesUnit": "messages",
+      "busiestHint_one": "{{count}} message in one day",
+      "busiestHint_few": "{{count}} messages in one day",
+      "busiestHint_many": "{{count}} messages in one day",
+      "busiestHint_other": "{{count}} messages in one day",
+      "streakDays_one": "{{count}} day",
+      "streakDays_few": "{{count}} days",
+      "streakDays_many": "{{count}} days",
+      "streakDays_other": "{{count}} days"
+    },
+    "night": {
+      "chart": "Night messages",
+      "lastBefore": "Last before sleep",
+      "firstMorning": "First in the morning",
+      "lastHint": "Most often writes last of the day",
+      "firstHint": "Most often writes first of the day"
+    },
+    "words": {
+      "top": "Top words",
+      "showMore": "Show up to 50",
+      "showLess": "Collapse to 15",
+      "times": "{{n}} times",
+      "unique": "Words only I use",
+      "uniqueHint": "Words the other person never says",
+      "vocabulary": "Vocabulary",
+      "vocabularyHint": "distinct words",
+      "phrases": "Favorite phrases",
+      "questions": "Questions asked",
+      "profanity": "Strong language",
+      "profanityHint": "Hidden by default",
+      "profanityShow": "Show",
+      "profanityHide": "Hide",
+      "wordTime": "A word over time",
+      "wordPick": "Word",
+      "cloudFor": "Signature words: {{name}}",
+      "empty": "No data yet"
+    },
+    "contagious": {
+      "empty": "No contagious words found — you each speak your own way",
+      "arrow": "{{origin}} → {{adopter}}",
+      "firstUse": "First said {{date}}",
+      "adopted": "picked up {{date}}",
+      "before": "before: {{n}}",
+      "after": "after: {{n}}",
+      "hint": "A word that started with one and stuck with the other"
+    },
+    "emoji": {
+      "top": "Favorite emoji",
+      "total": "Total emoji",
+      "laughChart": "Who laughs and who amuses",
+      "laughs": "Laughs",
+      "madeLaugh": "Makes the other laugh",
+      "empty": "No emoji found"
+    },
+    "affection": {
+      "cards": "Warm words",
+      "love": "Love",
+      "miss": "Miss",
+      "thanks": "Thanks",
+      "sorry": "Sorry",
+      "tender": "Tender nicknames",
+      "firstLove": "First \"I love you\"",
+      "noFirstLove": "not yet",
+      "style": "Writing style",
+      "caps": "CAPS",
+      "exclaim": "Exclamations",
+      "ellipsis": "Ellipses",
+      "brackets": "Brackets",
+      "edited": "Edits"
+    },
+    "media": {
+      "grid": "What you send",
+      "photos": "Photos",
+      "videos": "Videos",
+      "gifs": "GIFs",
+      "files": "Files",
+      "locations": "Locations",
+      "polls": "Polls",
+      "stickers": "Stickers",
+      "links": "Links",
+      "forwarded": "Forwarded",
+      "voice": "Voice messages",
+      "videoNotes": "Video notes",
+      "countDuration": "{{num}} · {{duration}}",
+      "topStickers": "Top stickers",
+      "domains": "Top sites",
+      "sources": "Forwarded from",
+      "empty": "No data"
+    },
+    "calls": {
+      "empty": "There were no calls",
+      "total": "Total calls",
+      "totalDuration": "Total duration",
+      "avg": "Average call",
+      "longest": "Longest call",
+      "longestHint": "{{name}} · {{date}}",
+      "outcomes": "How calls ended",
+      "completed": "Completed",
+      "missed": "Missed",
+      "busy": "Busy",
+      "monthly": "Calls by month",
+      "initiated": "Who calls"
+    },
+    "reactions": {
+      "chart": "Reactions given and received",
+      "given": "Given",
+      "received": "Received",
+      "top": "Favorite reactions",
+      "empty": "No reactions",
+      "repliesChart": "Replies made and received",
+      "repliesMade": "Replies made",
+      "repliesReceived": "Replies received",
+      "thread": "Longest reply thread",
+      "threadValue": "{{n}} msgs",
+      "threadHint": "{{date}}"
+    },
+    "dynamics": {
+      "balance": "Balance by month",
+      "response": "Response speed by month",
+      "responseUnit": "min",
+      "pauses": "Pauses in the chat",
+      "pause": "{{days}} days of silence, {{name}} came back",
+      "pauseRange": "{{start}} — {{end}}",
+      "noPauses": "No long pauses",
+      "first": "First message",
+      "firstHint": "{{date}}"
+    },
+    "records": {
+      "session": "Longest conversation",
+      "sessionValue": "{{n}} msgs",
+      "sessionHint": "{{duration}}, started {{date}}",
+      "message": "Longest message",
+      "messageValue": "{{n}} words",
+      "peak": "Busiest hour",
+      "peakValue": "{{n}} msgs",
+      "peakHint": "{{date}}, {{time}}"
+    },
+    "awards": {
+      "tie": "Tie",
+      "empty": "No awards yet"
     }
   },
   "share": {

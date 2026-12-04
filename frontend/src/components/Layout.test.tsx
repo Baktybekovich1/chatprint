@@ -11,12 +11,12 @@ test("renders layout, switches language and toggles theme", async () => {
   vi.stubGlobal("fetch", vi.fn(async () => new Response("{}", { status: 403 })));
   render(
     <QueryClientProvider client={new QueryClient()}>
-      <RouterProvider router={createMemoryRouter(routes, { initialEntries: ["/demo"] })} />
+      <RouterProvider router={createMemoryRouter(routes, { initialEntries: ["/nope"] })} />
     </QueryClientProvider>,
   );
-  expect(screen.getByRole("heading")).toHaveTextContent("Отчёт");
+  expect(screen.getByRole("heading")).toHaveTextContent("Страница не найдена");
   await userEvent.click(screen.getByRole("button", { name: "EN" }));
-  expect(screen.getByRole("heading")).toHaveTextContent("Report");
+  expect(screen.getByRole("heading")).toHaveTextContent("Page not found");
   await userEvent.click(screen.getByRole("button", { name: /theme/i }));
   expect(localStorage.getItem("theme")).toMatch(/dark|light/);
 });
