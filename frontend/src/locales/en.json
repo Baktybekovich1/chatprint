@@ -59,10 +59,24 @@
     }
   },
   "upload": {
-    "title": "Upload a chat"
+    "title": "Upload a chat",
+    "hint": "Upload the JSON export of a single Telegram Desktop chat (without media).",
+    "howto": "How to export",
+    "drop": "Drop your result.json here",
+    "choose": "Choose file",
+    "limit": ".json only, up to 500 MB",
+    "uploading": "Uploading… {{pct}}%"
   },
   "processing": {
-    "title": "Processing your chat"
+    "title": "Processing your chat",
+    "hint": "Big files can take up to a few minutes. You can close the tab and come back later.",
+    "another": "Upload another file",
+    "stages": {
+      "parse": "Reading the file",
+      "count": "Counting messages",
+      "words": "Analysing words",
+      "charts": "Building charts"
+    }
   },
   "reports": {
     "title": "My reports"

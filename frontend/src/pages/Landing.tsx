@@ -76,7 +76,7 @@ export default function Landing() {
         </section>
       )}
 
-      <section>
+      <section id="howto">
         <h2>{t("landing.howtoTitle")}</h2>
         <p className="muted">{t("landing.howtoIntro")}</p>
         <ol className="howto">

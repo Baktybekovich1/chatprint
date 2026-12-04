@@ -136,7 +136,7 @@ test("sends csrf header and parses error code", async () => {
 - Upload: drag-and-drop + выбор файла; клиентская проверка: расширение `.json`, размер ≤ 500 МБ (иначе `errors.too_large`); после старта → `navigate(/processing/:id)`.
 - Processing: 4 этапа (`parse`, `count`, `words`, `charts`) с отметками; `pending` = до первого этапа; `done` → `navigate(/reports/:id, {replace: true})`; `failed` → `ErrorBox` с `errors.<error_code>` + кнопка «Загрузить другой файл».
 
-- [ ] **Step 1: Failing tests** `Processing.test.tsx` (с замоканным `fetch` и fake timers):
+- [x] **Step 1: Failing tests** `Processing.test.tsx` (с замоканным `fetch` и fake timers):
 
 ```ts
 test("polls until done and redirects", async () => { /* responses: processing/words → done; expect navigation to /reports/ID */ });
@@ -146,8 +146,8 @@ test("shows translated export error", async () => {
 ```
 `Upload.test.tsx`: файл 600 МБ (`new File([], "r.json")` + `Object.defineProperty(size)`) → сообщение `errors.too_large`, `fetch` не вызывался.
 
-- [ ] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
-- [ ] **Step 5: Commit** `feat(web): upload and processing`
+- [x] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
+- [x] **Step 5: Commit** `feat(web): upload and processing`
 
 ---
 
