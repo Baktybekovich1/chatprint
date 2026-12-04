@@ -45,3 +45,13 @@ def test_lexicon():
     assert matches("sorry", "кечирип")      # prefix кечир
     assert matches("thanks", "рахмат")
     assert not matches("love", "пицца")
+
+
+def test_stopwords_match_normalized_english_forms():
+    for w in ["this", "does", "always"]:
+        assert is_stop(normalize_word(w)), w
+
+
+def test_lexicon_matches_normalized_english_forms():
+    assert matches("thanks", normalize_word("thanks"))
+    assert matches("miss", normalize_word("missing"))

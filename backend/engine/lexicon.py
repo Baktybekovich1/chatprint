@@ -1,6 +1,7 @@
 """Category dictionaries: exact normalized lemmas plus prefixes (spec 6.4)."""
+from engine.text import normalize_word
 
-CATEGORIES: dict[str, tuple[frozenset[str], tuple[str, ...]]] = {
+_RAW: dict[str, tuple[frozenset[str], tuple[str, ...]]] = {
     "love": (frozenset({"любить", "love"}), ("сүй",)),
     "miss": (frozenset({"скучать", "miss"}), ("сагын",)),
     "thanks": (
@@ -17,9 +18,16 @@ CATEGORIES: dict[str, tuple[frozenset[str], tuple[str, ...]]] = {
     ),
     # Russian obscenity roots (prefix match) and a few English words.
     "profanity": (
-        frozenset({"fuck", "shit", "bitch"}),
+        frozenset(),
         ("хуй", "хуе", "хуи", "пизд", "ебат", "ебан", "ебал", "блят", "бляд", "сука", "мудак", "fuck", "shit", "bitch"),
     ),
+}
+
+
+# Exact sets also contain normalized forms ("thanks" -> "thank"); prefixes stay as is.
+CATEGORIES: dict[str, tuple[frozenset[str], tuple[str, ...]]] = {
+    name: (exact | frozenset(normalize_word(w) for w in exact), prefixes)
+    for name, (exact, prefixes) in _RAW.items()
 }
 
 

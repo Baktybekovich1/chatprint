@@ -18,7 +18,7 @@ def _read_words(name: str) -> frozenset[str]:
     return frozenset((_DATA / name).read_text(encoding="utf-8").split())
 
 
-STOPWORDS = (
+_RAW_STOPWORDS = (
     _read_words("stopwords_ru.txt")
     | _read_words("stopwords_en.txt")
     | _read_words("stopwords_ky.txt")
@@ -56,6 +56,11 @@ def normalize_word(word: str) -> str:
     if morph.word_is_known(word):
         return morph.parse(word)[0].normal_form.replace("ё", "е")
     return word
+
+
+# Stopwords are checked after normalization, so include normalized forms too
+# (e.g. "this" -> "thi", "does" -> "doe").
+STOPWORDS = _RAW_STOPWORDS | frozenset(normalize_word(w) for w in _RAW_STOPWORDS)
 
 
 def lemmas(text: str) -> tuple[str, ...]:
