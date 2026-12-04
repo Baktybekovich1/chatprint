@@ -7,18 +7,18 @@ export function fmtDuration(sec: number | null, t: TFunction): string {
   if (s < 60) return t("report.duration.s", { n: s });
   const totalMin = Math.round(s / 60);
   if (totalMin < 60) return t("report.duration.min", { n: totalMin });
-  if (s >= 86400) {
-    const d = Math.floor(s / 86400);
-    const h = Math.floor((s % 86400) / 3600);
+  if (totalMin >= 1440) {
+    const d = Math.floor(totalMin / 1440);
+    const h = Math.floor((totalMin % 1440) / 60);
     return h ? t("report.duration.dh", { d, h }) : t("report.duration.d", { n: d });
   }
-  const h = Math.floor(s / 3600);
-  const m = Math.round((s % 3600) / 60);
+  const h = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
   return m ? t("report.duration.hm", { h, m }) : t("report.duration.h", { n: h });
 }
 
-export function fmtNumber(n: number, lng: string): string {
-  return new Intl.NumberFormat(lng).format(n);
+export function fmtNumber(n: number, lng: string, maxFrac?: number): string {
+  return new Intl.NumberFormat(lng, maxFrac == null ? undefined : { maximumFractionDigits: maxFrac }).format(n);
 }
 
 /** "YYYY-MM-DD" (or a full ISO moment) -> localized medium date; timezone-agnostic. */

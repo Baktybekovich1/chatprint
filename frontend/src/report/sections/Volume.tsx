@@ -1,8 +1,7 @@
 import { useTranslation } from "react-i18next";
 import Chart from "../Chart";
-import { axisStyle } from "../chartTheme";
 import { fmtNumber } from "../format";
-import { Card, Duel, Legend, Section } from "../ui";
+import { Card, Duel, Section } from "../ui";
 import type { SectionProps } from "./types";
 
 export default function Volume({ report, people }: SectionProps) {
@@ -15,29 +14,20 @@ export default function Volume({ report, people }: SectionProps) {
         <Duel
           people={people}
           values={people.map((p) => v.avg_words[p.pid] ?? 0)}
-          format={(x) => fmtNumber(x ?? 0, i18n.language)}
+          format={(x) => fmtNumber(x ?? 0, i18n.language, 1)}
         />
       </Card>
       <Card title={t("report.volume.chart")}>
-        <Legend people={people} />
-        <Chart
-          label={t("report.volume.chart")}
-          height={220 + people.length * 40}
-          build={(tk) => ({
-            tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
-            grid: { left: 8, right: 24, top: 8, bottom: 8, containLabel: true },
-            xAxis: { type: "log", min: 1, ...axisStyle(tk), axisLabel: { color: tk.muted, formatter: (x: number) => fmtNumber(x, i18n.language) } },
-            yAxis: { type: "category", data: metrics.map((m) => t(`report.volume.${m}`)), inverse: true, ...axisStyle(tk), splitLine: { show: false } },
-            series: people.map((p) => ({
-              name: p.name,
-              type: "bar",
-              barMaxWidth: 22,
-              itemStyle: { color: tk.person(p.index), borderRadius: [0, 6, 6, 0] },
-              label: { show: true, position: "right", color: tk.text, formatter: (x: { value: number }) => fmtNumber(x.value, i18n.language) },
-              data: metrics.map((m) => Math.max(v[m][p.pid] ?? 0, 1)),
-            })),
-          })}
-        />
+        {metrics.map((m) => (
+          <div key={m} className="rp-metric">
+            <div className="rp-hint">{t(`report.volume.${m}`)}</div>
+            <Duel
+              people={people}
+              values={people.map((p) => v[m][p.pid] ?? 0)}
+              format={(x) => fmtNumber(x ?? 0, i18n.language)}
+            />
+          </div>
+        ))}
       </Card>
       <Card title={t("report.volume.share")}>
         <Chart

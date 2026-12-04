@@ -76,7 +76,7 @@ export default function Activity({ report, people }: SectionProps) {
         <Card title={t("report.activity.streak")}>
           {a.longest_streak ? (
             <Stat
-              value={t("report.activity.streakDays", { n: a.longest_streak.days })}
+              value={t("report.activity.streakDays", { count: a.longest_streak.days })}
               label={t("report.activity.streakHint", { start: fmtDate(a.longest_streak.start, lng), end: fmtDate(a.longest_streak.end, lng) })}
             />
           ) : <Stat value="—" label="" />}

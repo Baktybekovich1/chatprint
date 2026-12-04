@@ -9,6 +9,10 @@ test("durations", () => {
   expect(fmtDuration(180, t)).toBe("3 мин");
   expect(fmtDuration(7500, t)).toBe("2 ч 5 мин");
   expect(fmtDuration(null, t)).toBe("—");
+  expect(fmtDuration(3570, t)).toBe("1 ч");
+  expect(fmtDuration(3599, t)).toBe("1 ч");
+  expect(fmtDuration(3540, t)).toBe("59 мин");
+  expect(fmtDuration(86399, t)).toBe("1 д");
   expect(fmtDuration(391495, t)).toBe("4 д 12 ч");
 });
 
