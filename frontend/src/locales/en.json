@@ -11,7 +11,8 @@
     "myReports": "My reports",
     "notFound": "Page not found",
     "toHome": "Back to home",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "appTitle": "Chatprint — the fingerprint of your conversation"
   },
   "landing": {
     "title": "The fingerprint of your chat",
@@ -375,7 +376,9 @@
     "awards": {
       "tie": "Tie",
       "empty": "No awards yet"
-    }
+    },
+    "notFound": "Report not found or deleted",
+    "openProgress": "The report is processing — view progress"
   },
   "share": {
     "title": "Share",
@@ -413,7 +416,8 @@
     "invalid_token": "This link is not valid",
     "not_ready": "The report is not ready yet",
     "bad_alias": "Invalid link address",
-    "bad_title": "The title must be 1–200 characters"
+    "bad_title": "The title must be 1–200 characters",
+    "bad_request": "Invalid request"
   },
   "awards": {
     "chatterbox": {

@@ -23,4 +23,14 @@ i18n
     detection: { order: ["localStorage", "navigator"], caches: ["localStorage"] },
   });
 
+/** Keep <html lang> and the tab title in step with the active language. */
+function syncDocument() {
+  const lng = (i18n.resolvedLanguage ?? i18n.language ?? "ru").split("-")[0];
+  document.documentElement.lang = lng;
+  document.title = i18n.t("common.appTitle");
+}
+i18n.on("initialized", syncDocument);
+i18n.on("languageChanged", syncDocument);
+syncDocument();
+
 export default i18n;

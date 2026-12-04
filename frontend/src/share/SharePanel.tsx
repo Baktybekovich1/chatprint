@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import i18n from "../i18n";
-import { ApiError } from "../api/client";
+import { errorMessage } from "../api/errorMessage";
 import { useShare, type Version } from "../api/hooks";
 
 type Row = { alias: string; hide: boolean };
@@ -36,15 +35,8 @@ async function copyText(text: string): Promise<boolean> {
   }
 }
 
-/** Maps an API error code to a localized message; unknown codes and network/5xx errors become errors.internal. */
-function errorText(err: unknown): string {
-  const code = err instanceof ApiError ? err.code : "internal";
-  const key = `errors.${code}`;
-  return i18n.exists(key) ? i18n.t(key) : i18n.t("errors.internal");
-}
-
 export default function SharePanel({ version }: { version: Version }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const share = useShare(version.id);
   const people = version.data?.meta.participants ?? [];
   const stored = share.data ?? version.share;
@@ -130,7 +122,7 @@ export default function SharePanel({ version }: { version: Version }) {
           <p className="rp-hint share-consent">{t("share.consent")}</p>
         </>
       )}
-      {share.isError && <p className="share-error" role="alert">{errorText(share.error)}</p>}
+      {share.isError && <p className="share-error" role="alert">{errorMessage(t, i18n, share.error)}</p>}
       <button type="button" className="btn btn-primary" disabled={share.isPending || invalid} onClick={save}>
         {share.isPending ? t("share.saving") : share.isSuccess ? t("share.saved") : t("share.save")}
       </button>

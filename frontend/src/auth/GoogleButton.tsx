@@ -4,7 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { api, ensureCsrf } from "../api/client";
-import { ME_KEY } from "./useMe";
+import { resetSession } from "./useMe";
 
 export default function GoogleButton() {
   const { t } = useTranslation();
@@ -32,7 +32,7 @@ export default function GoogleButton() {
             setFailed(false);
             await ensureCsrf();
             await api("/auth/google", { method: "POST", json: { credential } });
-            await qc.invalidateQueries({ queryKey: ME_KEY });
+            await resetSession(qc);
             navigate(from ?? "/upload");
           } catch {
             setFailed(true);

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ApiError } from "../api/client";
+import { errorMessage } from "../api/errorMessage";
 import { useVersion } from "../api/hooks";
 import ErrorBox from "../components/ErrorBox";
 
@@ -17,17 +17,14 @@ export default function Processing() {
     if (data?.status === "done") navigate(`/reports/${id}`, { replace: true });
   }, [data?.status, id, navigate]);
 
-  const errText = (code: string) => {
-    const key = `errors.${code}`;
-    return i18n.exists(key) ? t(key) : t("errors.internal");
-  };
+  const errText = (e: unknown) => errorMessage(t, i18n, e);
 
   const retry = <Link to="/upload" className="btn btn-primary">{t("processing.another")}</Link>;
 
   if (error) {
     return (
       <div className="processing">
-        <ErrorBox message={errText(error instanceof ApiError ? error.code : "internal")}>{retry}</ErrorBox>
+        <ErrorBox message={errText(error)}>{retry}</ErrorBox>
       </div>
     );
   }

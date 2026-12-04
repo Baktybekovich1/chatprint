@@ -68,6 +68,20 @@ test("public page 404 shows link-disabled message", async () => {
   expect(screen.getByRole("link", { name: t("share.cta") })).toHaveAttribute("href", "/");
 });
 
+test("public page: any 4xx shows link-disabled message", async () => {
+  publicPage(403, { code: "forbidden" });
+  expect(await screen.findByText(t("share.link_disabled"))).toBeInTheDocument();
+});
+
+test("public page adds noindex meta while mounted", async () => {
+  vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ data: rep }), { status: 200 })));
+  const router = createMemoryRouter([{ path: "/r/:token", element: <PublicReport /> }], { initialEntries: ["/r/abc"] });
+  const { unmount } = render(wrap(<RouterProvider router={router} />));
+  expect(document.querySelector('meta[name="robots"][content="noindex"]')).not.toBeNull();
+  unmount();
+  expect(document.querySelector('meta[name="robots"]')).toBeNull();
+});
+
 test("public page has no share panel and no download buttons", async () => {
   publicPage(200, { data: rep });
   expect(await screen.findByRole("heading", { name: t("report.sections.overview.title") })).toBeInTheDocument();
