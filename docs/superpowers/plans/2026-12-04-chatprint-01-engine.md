@@ -215,9 +215,9 @@ def test_lexicon():
   def parse_export(fp: BinaryIO) -> ParsedChat
   ```
 
-- [ ] **Step 1: Write the factory** (`tests/engine/factory.py`, по описанию в начале плана).
+- [x] **Step 1: Write the factory** (`tests/engine/factory.py`, по описанию в начале плана).
 
-- [ ] **Step 2: Write the failing tests**
+- [x] **Step 2: Write the failing tests**
 
 ```python
 # tests/engine/test_parser.py
@@ -292,9 +292,9 @@ def test_three_authors_in_personal_chat_rejected():
     assert e.value.code == "group_not_supported_yet"
 ```
 
-- [ ] **Step 3: Run — FAIL.**
+- [x] **Step 3: Run — FAIL.**
 
-- [ ] **Step 4: Implement `parse_export`**
+- [x] **Step 4: Implement `parse_export`**
 
 Читать заголовок и `messages` за один проход `ijson.parse`/`ijson.kvitems` нельзя одновременно, поэтому: `fp.seek(0)` + `ijson.items(fp, "type")`-подобные вызовы дороги. Алгоритм: один проход `ijson.parse(fp, use_float=True)`, вручную собирать верхнеуровневые скаляры (`name`, `type`, `id`), при встрече ключа `chats` → `full_account_export`, а элементы `messages.item` собирать через `ijson.ObjectBuilder` по событиям префикса `messages.item`. Любое `ijson.JSONError`/`UnicodeDecodeError` → `not_json`. Отсутствие `messages` → `not_json`.
 - Неподдерживаемые типы: `saved_messages`, `bot_chat`, `private_channel`, `public_channel` → `unsupported_chat_type`; `private_group`, `private_supergroup`, `public_supergroup` → `group_not_supported_yet`.
@@ -307,8 +307,8 @@ def test_three_authors_in_personal_chat_rejected():
 - `lemmas` заполнять через `engine.text.lemmas(text)` при создании `Message`.
 - `engine/__init__.py`: `from .parser import parse_export; from .errors import ExportError; from .runner import run_all` (runner появится в Task 11 — до тех пор импорт runner закомментирован или ленивый).
 
-- [ ] **Step 5: Run — PASS** `pytest tests/engine/test_parser.py -v`.
-- [ ] **Step 6: Commit** `feat(engine): streaming Telegram export parser`
+- [x] **Step 5: Run — PASS** `pytest tests/engine/test_parser.py -v`.
+- [x] **Step 6: Commit** `feat(engine): streaming Telegram export parser`
 
 ---
 
