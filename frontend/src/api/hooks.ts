@@ -27,6 +27,9 @@ export function useVersion(id: string | undefined, { poll = true }: { poll?: boo
     queryKey: ["version", id],
     queryFn: () => api<Version>(`/versions/${id}`),
     enabled: !!id,
+    // 4xx (404/403) is final: show it at once; network/5xx keep a few retries.
+    retry: (count, err) =>
+      !(err instanceof ApiError && err.status >= 400 && err.status < 500) && count < 3,
     refetchInterval: (query) => {
       const s = query.state.data?.status;
       return poll && (s === "pending" || s === "processing") ? POLL_MS : false;

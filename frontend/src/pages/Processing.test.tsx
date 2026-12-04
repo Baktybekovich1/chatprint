@@ -59,8 +59,11 @@ test("polls until done and redirects", async () => {
 });
 
 test("shows translated export error", async () => {
-  setup([ver({ status: "failed", error_code: "full_account_export" })]);
+  const { fetchMock } = setup([ver({ status: "failed", error_code: "full_account_export" })]);
   expect(await screen.findByText(i18n.t("errors.full_account_export"))).toBeInTheDocument();
+  const calls = fetchMock.mock.calls.length;
+  await act(() => vi.advanceTimersByTimeAsync(6100));
+  expect(fetchMock).toHaveBeenCalledTimes(calls); // polling stopped
   expect(screen.getByRole("link", { name: "Загрузить другой файл" })).toHaveAttribute("href", "/upload");
 });
 

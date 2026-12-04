@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import GoogleButton from "../auth/GoogleButton";
 import { useMe } from "../auth/useMe";
@@ -40,6 +41,12 @@ export default function Landing() {
   const me = useMe();
   const demo = useDemoStats();
   const nf = new Intl.NumberFormat(i18n.language);
+  const { hash } = useLocation();
+
+  // React Router does not scroll to hashes on its own.
+  useEffect(() => {
+    if (hash === "#howto") document.getElementById("howto")?.scrollIntoView?.();
+  }, [hash]);
 
   const stats = demo.data
     ? ([

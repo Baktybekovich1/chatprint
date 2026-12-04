@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createMemoryRouter, RouterProvider } from "react-router-dom";
 import { vi } from "vitest";
@@ -38,7 +38,7 @@ class FakeXHR {
   open(m: string, u: string) { this.method = m; this.url = u; FakeXHR.last = this; }
   setRequestHeader(k: string, v: string) { this.headers[k] = v; }
   send(b: unknown) { this.body = b; }
-  finish(status: number, body: object) { this.status = status; this.responseText = JSON.stringify(body); this.onload?.(); }
+  finish(status: number, text: string) { this.status = status; this.responseText = text; this.onload?.(); }
 }
 
 beforeEach(async () => {
@@ -78,10 +78,10 @@ test("uploads, shows progress, navigates to processing", async () => {
   expect(FakeXHR.last.url).toBe("/api/uploads");
   expect(FakeXHR.last.headers["X-CSRFToken"]).toBe("tok123");
   expect(FakeXHR.last.withCredentials).toBe(true);
-  FakeXHR.last.upload.onprogress?.({ lengthComputable: true, loaded: 50, total: 100 });
+  act(() => FakeXHR.last.upload.onprogress?.({ lengthComputable: true, loaded: 50, total: 100 }));
   await waitFor(() => expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "50"));
   expect(screen.getByTestId("file-input")).toBeDisabled();
-  FakeXHR.last.finish(202, { version_id: "abc" });
+  act(() => FakeXHR.last.finish(202, JSON.stringify({ version_id: "abc" })));
   await waitFor(() => expect(router.state.location.pathname).toBe("/processing/abc"));
 });
 
@@ -91,8 +91,6 @@ test("maps server 413 without JSON to too_large", async () => {
   setup();
   pick(new File(["{}"], "r.json"));
   await waitFor(() => expect(FakeXHR.last?.method).toBe("POST"));
-  FakeXHR.last.status = 413;
-  FakeXHR.last.responseText = "<html>";
-  FakeXHR.last.onload?.();
+  act(() => FakeXHR.last.finish(413, "<html>"));
   expect(await screen.findByText(i18n.t("errors.too_large"))).toBeInTheDocument();
 });
