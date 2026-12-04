@@ -4,23 +4,14 @@ import { useParams } from "react-router-dom";
 import type { Version } from "../api/hooks";
 import { api, ApiError } from "../api/client";
 import ReportView from "../report/ReportView";
-import type { Report } from "../report/types";
 import SharePanel from "../share/SharePanel";
-
-interface VersionResponse {
-  status: "pending" | "processing" | "done" | "failed";
-  stage?: string | null;
-  error_code?: string | null;
-  data?: Report | null;
-  share?: Version["share"];
-}
 
 export default function ReportPage() {
   const { t } = useTranslation();
   const { versionId } = useParams();
   const { data, error, refetch } = useQuery({
     queryKey: ["version", versionId],
-    queryFn: () => api<VersionResponse>(`/versions/${versionId}`),
+    queryFn: () => api<Version>(`/versions/${versionId}`),
     refetchInterval: (q) => {
       const s = q.state.data?.status;
       return s === "pending" || s === "processing" ? 2000 : false;
@@ -35,11 +26,11 @@ export default function ReportPage() {
     );
   }
   if (!data) return <p>{t("common.loading")}</p>;
-  if (data.status === "failed") return <p>{t(`errors.${data.error_code ?? "internal"}`)}</p>;
+  if (data.status === "failed") return <p>{t(`errors.${data.error_code || "internal"}`)}</p>;
   if (data.status !== "done" || !data.data) return <p>{t("report.notReady")}</p>;
   return (
     <>
-      <SharePanel key={`${versionId}-${data.share?.token ?? ""}`} version={{ id: versionId!, ...data } as Version} />
+      <SharePanel key={`${versionId}-${data.share?.token ?? ""}`} version={{ ...data, id: versionId ?? data.id }} />
       <ReportView report={data.data} mode="owner" />
     </>
   );

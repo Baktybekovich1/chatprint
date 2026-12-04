@@ -395,7 +395,8 @@
     "downloadSummary": "Download summary image",
     "downloadAward": "Download",
     "exporting": "Preparing the image…",
-    "slogan": "The fingerprint of your chat"
+    "slogan": "The fingerprint of your chat",
+    "aliasInvalid": "The name must be 1–40 characters"
   },
   "errors": {
     "not_json": "This file does not look like a Telegram JSON export",

@@ -32,7 +32,7 @@ test("share panel sends aliases with hidden name as null", async () => {
   render(wrap(<SharePanel version={version} />));
   fireEvent.click(screen.getByRole("checkbox", { name: t("share.enabled") }));
   const hide = screen.getAllByRole("checkbox", { name: t("share.hideName") });
-  fireEvent.click(hide[0]);
+  fireEvent.click(hide[rep.meta.participants.findIndex((p) => p.id === "user1")]);
   fireEvent.change(screen.getByRole("textbox", { name: `${t("share.showAs")}: Айгуль` }), { target: { value: "Она" } });
   expect(screen.getByText(t("share.consent"))).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: t("share.save") }));
@@ -50,7 +50,7 @@ test("share panel prefills from stored share state", () => {
   expect(screen.getByRole("checkbox", { name: t("share.enabled") })).toBeChecked();
   expect(screen.getByDisplayValue(`${location.origin}/r/abc`)).toBeInTheDocument();
   expect(screen.getByDisplayValue("Она")).toBeInTheDocument();
-  expect(screen.getAllByRole("checkbox", { name: t("share.hideName") })[0]).toBeChecked();
+  expect(screen.getAllByRole("checkbox", { name: t("share.hideName") })[rep.meta.participants.findIndex((p) => p.id === "user1")]).toBeChecked();
 });
 
 function publicPage(status: number, body: unknown) {
@@ -94,5 +94,57 @@ test("story card is exactly 1080x1920 and shows the content", () => {
   expect(screen.getByText(t("report.stats.messages"))).toBeInTheDocument();
   rerender(<StoryCard report={rep} kind={{ award: "chatterbox" }} />);
   expect(screen.getByText(t("awards.chatterbox.title"))).toBeInTheDocument();
-  expect(screen.getByText("Бакыт")).toBeInTheDocument();
+  expect(screen.getAllByText("Бакыт")[0]).toBeInTheDocument();
+});
+
+function errorFetch(status: number, code: string) {
+  document.cookie = "csrftoken=tok";
+  const fetchMock = vi.fn(async () => new Response(JSON.stringify({ code }), { status }));
+  vi.stubGlobal("fetch", fetchMock);
+  return fetchMock;
+}
+
+test.each([[400, "bad_alias"], [409, "not_ready"]])("share panel maps API error %i %s to its own message", async (status, code) => {
+  errorFetch(status, code);
+  render(wrap(<SharePanel version={version} />));
+  fireEvent.click(screen.getByRole("button", { name: t("share.save") }));
+  expect(await screen.findByRole("alert")).toHaveTextContent(t(`errors.${code}`));
+});
+
+test("share panel shows the generic error for unknown codes", async () => {
+  errorFetch(500, "boom");
+  render(wrap(<SharePanel version={version} />));
+  fireEvent.click(screen.getByRole("button", { name: t("share.save") }));
+  expect(await screen.findByRole("alert")).toHaveTextContent(t("errors.internal"));
+});
+
+test("whitespace-only or too long alias is invalid and blocks save", () => {
+  const fetchMock = errorFetch(200, "x");
+  render(wrap(<SharePanel version={{ ...version, share: { enabled: true, token: "abc", aliases: {} } }} />));
+  const input = screen.getByRole("textbox", { name: `${t("share.showAs")}: Айгуль` });
+  fireEvent.change(input, { target: { value: "   " } });
+  expect(input).toHaveAttribute("aria-invalid", "true");
+  expect(screen.getByText(t("share.aliasInvalid"))).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: t("share.save") })).toBeDisabled();
+  fireEvent.change(input, { target: { value: "😀".repeat(41) } });
+  expect(input).toHaveAttribute("aria-invalid", "true");
+  fireEvent.change(input, { target: { value: "😀".repeat(40) } }); // 40 code points, 80 UTF-16 units
+  expect(input).toHaveAttribute("aria-invalid", "false");
+  expect(screen.getByRole("button", { name: t("share.save") })).toBeEnabled();
+  expect(fetchMock).not.toHaveBeenCalled();
+});
+
+test("link is hidden while the stored share is disabled", () => {
+  render(wrap(<SharePanel version={{ ...version, share: { enabled: false, token: "abc", aliases: {} } }} />));
+  fireEvent.click(screen.getByRole("checkbox", { name: t("share.enabled") }));
+  expect(screen.queryByDisplayValue(`${location.origin}/r/abc`)).toBeNull();
+  expect(screen.getByText(t("share.tokenAfterSave"))).toBeInTheDocument();
+});
+
+test("story card renders a hidden participant as a numbered placeholder", () => {
+  const hidden = JSON.parse(JSON.stringify(rep)) as Report;
+  hidden.meta.participants[1].name = "#2";
+  render(<StoryCard report={hidden} kind="summary" />);
+  expect(screen.getByText(t("report.participant", { n: 2 }))).toBeInTheDocument();
+  expect(document.querySelector("svg")!.outerHTML).not.toContain("var(--");
 });

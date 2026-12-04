@@ -395,7 +395,8 @@
     "downloadSummary": "Жыйынтык сүрөтүн жүктөө",
     "downloadAward": "Жүктөө",
     "exporting": "Сүрөт даярдалууда…",
-    "slogan": "Жазышуунун изи"
+    "slogan": "Жазышуунун изи",
+    "aliasInvalid": "Аты 1–40 белгиден турушу керек"
   },
   "errors": {
     "not_json": "Бул файл Telegram JSON экспортуна окшобойт",

@@ -183,3 +183,4 @@ Format: key | ru | ky draft. All ky strings in `frontend/src/locales/ky.json` ar
 | share.downloadAward | Скачать | Жүктөө |
 | share.exporting | Готовим картинку… | Сүрөт даярдалууда… |
 | share.slogan | Отпечаток вашей переписки | Жазышуунун изи |
+| share.aliasInvalid | Имя должно быть от 1 до 40 символов | Аты 1–40 белгиден турушу керек |

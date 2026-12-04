@@ -7,6 +7,10 @@ import type { Report } from "../report/types";
 
 export type StoryKind = "summary" | { award: string };
 
+// Literal colours: SVG presentation attributes do not reliably resolve CSS variables on Safari/iOS.
+const GRID = "#343948";
+const MUTED = "#9aa0ad";
+const P_COLORS = ["#ff7a59", "#2fc4b2"];
 const W = 1080;
 const H = 1920;
 const sum = (o: Record<string, number> | undefined) => Object.values(o ?? {}).reduce((a, b) => a + b, 0);
@@ -27,15 +31,15 @@ function Radar({ report, colors }: { report: Report; colors: string[] }) {
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={t("report.radar.title")}>
       {[25, 50, 75, 100].map((r) => (
-        <polygon key={r} points={poly(axes.map(() => r))} fill="none" stroke="var(--border)" strokeWidth={2} />
+        <polygon key={r} points={poly(axes.map(() => r))} fill="none" stroke={GRID} strokeWidth={2} />
       ))}
       {axes.map((a, i) => {
         const [x, y] = pt(i, 100);
         const [lx, ly] = pt(i, 122);
         return (
           <g key={a}>
-            <line x1={c} y1={c} x2={x} y2={y} stroke="var(--border)" strokeWidth={2} />
-            <text x={lx} y={ly} textAnchor="middle" dominantBaseline="middle" fontSize={30} fill="var(--text-muted)">
+            <line x1={c} y1={c} x2={x} y2={y} stroke={GRID} strokeWidth={2} />
+            <text x={lx} y={ly} textAnchor="middle" dominantBaseline="middle" fontSize={30} fill={MUTED}>
               {t(`report.radar.${a}`)}
             </text>
           </g>
@@ -81,7 +85,7 @@ const StoryCard = forwardRef<HTMLDivElement, { report: Report; kind: StoryKind }
           ))}
         </h1>
         <p className="sc-period">{fmtDate(meta.first_date, i18n.language)} — {fmtDate(meta.last_date, i18n.language)}</p>
-        <div className="sc-radar"><Radar report={report} colors={people.map((p) => p.color)} /></div>
+        <div className="sc-radar"><Radar report={report} colors={people.map((p) => p.index < 2 ? P_COLORS[p.index] : p.color)} /></div>
         <div className="sc-stats">
           {stats.map(([v, l]) => (
             <div key={l} className="sc-stat"><div className="sc-num">{v}</div><div className="sc-label">{l}</div></div>
