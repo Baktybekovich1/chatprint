@@ -59,9 +59,9 @@ deploy/README.md                 # server setup runbook (Russian)
   - gzip для js/css/json.
 - Django: `SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")`.
 
-- [ ] **Step 1:** `docker build -t chatprint-api backend && docker build -t chatprint-web --build-arg VITE_GOOGLE_CLIENT_ID=test -f frontend/Dockerfile .` → оба собираются.
-- [ ] **Step 2:** `docker run --rm chatprint-api python -c "import engine, django; print('ok')"` → `ok`.
-- [ ] **Step 3: Commit** `build: docker images and nginx config`
+- [x] **Step 1:** `docker build -t chatprint-api backend && docker build -t chatprint-web --build-arg VITE_GOOGLE_CLIENT_ID=test -f frontend/Dockerfile .` → оба собираются.
+- [x] **Step 2:** `docker run --rm chatprint-api python -c "import engine, django; print('ok')"` → `ok`.
+- [x] **Step 3: Commit** `build: docker images and nginx config`
 
 ---
 
