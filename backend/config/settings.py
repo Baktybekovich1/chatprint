@@ -1,7 +1,9 @@
 import os
+import sys
 from pathlib import Path
 
 import dj_database_url
+from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -11,9 +13,20 @@ def _env_bool(name: str, default: bool = False) -> bool:
 
 
 DEBUG = _env_bool("DJANGO_DEBUG")
-# Dev fallback so tests/local runs work; production sets DJANGO_SECRET_KEY via .env.
-SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-insecure-key")
-ALLOWED_HOSTS = [h for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,testserver").split(",") if h]
+
+
+def _secret_key(env, debug: bool, testing: bool) -> str:
+    # Insecure fallback only for local debug runs and tests.
+    key = env.get("DJANGO_SECRET_KEY")
+    if key:
+        return key
+    if debug or testing:
+        return "dev-insecure-key"
+    raise ImproperlyConfigured("DJANGO_SECRET_KEY is required")
+
+
+SECRET_KEY = _secret_key(os.environ, DEBUG, "pytest" in sys.modules)
+ALLOWED_HOSTS = [h for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",") if h]
 
 SITE_URL = os.environ.get("SITE_URL", "http://localhost:5173")
 REDIS_URL = os.environ.get("REDIS_URL", "redis://localhost:6379/0")
@@ -22,7 +35,6 @@ GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "")
 UPLOAD_DIR = os.environ.get("UPLOAD_DIR", "/data/uploads")
 
 INSTALLED_APPS = [
-    "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
@@ -72,7 +84,10 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 LANGUAGE_CODE = "en-us"
 TIME_ZONE = "UTC"
 USE_TZ = True
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+# TLS terminates at nginx.
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.SessionAuthentication"],
