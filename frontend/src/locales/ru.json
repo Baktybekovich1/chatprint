@@ -57,6 +57,27 @@
       },
       "night": {
         "title": "Ночь"
+      },
+      "contagious": {
+        "title": "Заразные слова"
+      },
+      "emojiLaughter": {
+        "title": "Эмодзи и смех"
+      },
+      "affection": {
+        "title": "Нежность и стиль"
+      },
+      "reactions": {
+        "title": "Реакции и реплаи"
+      },
+      "dynamics": {
+        "title": "Динамика"
+      },
+      "records": {
+        "title": "Рекорды"
+      },
+      "awards": {
+        "title": "Награды"
       }
     },
     "toc": "Содержание",
@@ -142,6 +163,130 @@
       "firstMorning": "Первый утром",
       "lastHint": "Чаще всех пишет последним за сутки",
       "firstHint": "Чаще всех пишет первым за сутки"
+    },
+    "words": {
+      "top": "Топ слов",
+      "showMore": "Показать до 50",
+      "showLess": "Свернуть до 15",
+      "times": "{{n}} раз",
+      "unique": "Только мои слова",
+      "uniqueHint": "Слова, которые не говорит собеседник",
+      "vocabulary": "Словарный запас",
+      "vocabularyHint": "разных слов",
+      "phrases": "Любимые фразы",
+      "questions": "Вопросов задано",
+      "profanity": "Крепкие выражения",
+      "profanityHint": "Счётчик скрыт, чтобы не смущать",
+      "profanityShow": "Показать",
+      "profanityHide": "Скрыть",
+      "wordTime": "Слово во времени",
+      "wordPick": "Слово",
+      "cloudFor": "Слова-визитки: {{name}}",
+      "empty": "Пока нет данных"
+    },
+    "contagious": {
+      "empty": "Заразных слов не нашлось — вы говорите каждый по-своему",
+      "arrow": "{{origin}} → {{adopter}}",
+      "firstUse": "Первым сказал(а) {{date}}",
+      "adopted": "подхватил(а) {{date}}",
+      "before": "до: {{n}}",
+      "after": "после: {{n}}",
+      "hint": "Слово пришло от одного и прижилось у другого"
+    },
+    "emoji": {
+      "top": "Любимые эмодзи",
+      "total": "Всего эмодзи",
+      "laughChart": "Кто смеётся и кто смешит",
+      "laughs": "Смеётся",
+      "madeLaugh": "Смешит",
+      "empty": "Эмодзи не нашлось"
+    },
+    "affection": {
+      "cards": "Тёплые слова",
+      "love": "Люблю",
+      "miss": "Скучаю",
+      "thanks": "Спасибо",
+      "sorry": "Прости",
+      "tender": "Нежные обращения",
+      "firstLove": "Первое «люблю»",
+      "noFirstLove": "ещё не было",
+      "style": "Стиль письма",
+      "caps": "КАПС",
+      "exclaim": "Восклицания",
+      "ellipsis": "Многоточия",
+      "brackets": "Скобки",
+      "edited": "Правки"
+    },
+    "media": {
+      "grid": "Что вы отправляете",
+      "photos": "Фото",
+      "videos": "Видео",
+      "gifs": "GIF",
+      "files": "Файлы",
+      "locations": "Локации",
+      "polls": "Опросы",
+      "stickers": "Стикеры",
+      "links": "Ссылки",
+      "forwarded": "Пересланные",
+      "voice": "Голосовые",
+      "videoNotes": "Кружки",
+      "countDuration": "{{num}} · {{duration}}",
+      "topStickers": "Топ стикеров",
+      "domains": "Топ сайтов",
+      "sources": "Откуда пересылают",
+      "empty": "Нет данных"
+    },
+    "calls": {
+      "empty": "Звонков не было",
+      "total": "Всего звонков",
+      "totalDuration": "Общая длительность",
+      "avg": "Средний звонок",
+      "longest": "Самый долгий",
+      "longestHint": "{{name}} · {{date}}",
+      "outcomes": "Чем заканчивались звонки",
+      "completed": "Состоялись",
+      "missed": "Пропущены",
+      "busy": "Занято",
+      "monthly": "Звонки по месяцам",
+      "initiated": "Кто звонит"
+    },
+    "reactions": {
+      "chart": "Реакции: поставлено и получено",
+      "given": "Поставил(а)",
+      "received": "Получил(а)",
+      "top": "Любимые реакции",
+      "empty": "Реакций не было",
+      "repliesChart": "Реплаи: отправлено и получено",
+      "repliesMade": "Ответил(а) репликой",
+      "repliesReceived": "Получил(а) реплаев",
+      "thread": "Самая длинная ветка",
+      "threadValue": "{{n}} сообщ.",
+      "threadHint": "{{date}}"
+    },
+    "dynamics": {
+      "balance": "Баланс по месяцам",
+      "response": "Скорость ответа по месяцам",
+      "responseUnit": "мин",
+      "pauses": "Паузы в переписке",
+      "pause": "{{days}} дн. тишины, вернулся(-ась) {{name}}",
+      "pauseRange": "{{start}} — {{end}}",
+      "noPauses": "Длинных пауз не было",
+      "first": "Первое сообщение",
+      "firstHint": "{{date}}"
+    },
+    "records": {
+      "session": "Самый длинный разговор",
+      "sessionValue": "{{n}} сообщ.",
+      "sessionHint": "{{duration}}, начало {{date}}",
+      "message": "Самое длинное сообщение",
+      "messageValue": "{{n}} слов",
+      "peak": "Самый плотный час",
+      "peakValue": "{{n}} сообщ.",
+      "peakHint": "{{date}}, {{time}}"
+    },
+    "awards": {
+      "tie": "Ничья",
+      "empty": "Наград пока нет"
     }
   },
   "share": {

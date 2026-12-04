@@ -2,6 +2,16 @@ import { useTranslation } from "react-i18next";
 import "./report.css";
 import { fmtDate, fmtNumber } from "./format";
 import { usePeople } from "./people";
+import Words from "./sections/Words";
+import Contagious from "./sections/Contagious";
+import EmojiLaughter from "./sections/EmojiLaughter";
+import AffectionStyle from "./sections/AffectionStyle";
+import Media from "./sections/Media";
+import Calls from "./sections/Calls";
+import ReactionsReplies from "./sections/ReactionsReplies";
+import Dynamics from "./sections/Dynamics";
+import Records from "./sections/Records";
+import Awards from "./sections/Awards";
 import Activity from "./sections/Activity";
 import Initiative from "./sections/Initiative";
 import Night from "./sections/Night";
@@ -12,7 +22,7 @@ import type { Report } from "./types";
 
 export type ReportMode = "owner" | "public" | "demo";
 
-// Section order follows spec section 8; later tasks append the remaining sections.
+// Section order follows spec section 8; 
 const SECTIONS = [
   { key: "overview", C: Overview },
   { key: "volume", C: Volume },
@@ -20,6 +30,16 @@ const SECTIONS = [
   { key: "response", C: Response },
   { key: "activity", C: Activity },
   { key: "night", C: Night },
+  { key: "words", C: Words },
+  { key: "contagious", C: Contagious },
+  { key: "emojiLaughter", C: EmojiLaughter },
+  { key: "affection", C: AffectionStyle },
+  { key: "media", C: Media },
+  { key: "calls", C: Calls },
+  { key: "reactions", C: ReactionsReplies },
+  { key: "dynamics", C: Dynamics },
+  { key: "records", C: Records },
+  { key: "awards", C: Awards },
 ] as const;
 
 export default function ReportView({ report, mode }: { report: Report; mode: ReportMode }) {

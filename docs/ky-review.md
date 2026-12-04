@@ -28,3 +28,108 @@ Format: key | ru | ky draft. All ky strings in `frontend/src/locales/ky.json` ar
 | report.demoBanner | Это пример отчёта на выдуманных данных | Бул ойдон чыгарылган маалыматтагы үлгү отчёт |
 | report.duration.s | {{n}} с | {{n}} сек |
 | report.duration.min | {{n}} мин | {{n}} мүн |
+| report.sections.contagious.title | Заразные слова | Жугуштуу сөздөр |
+| report.sections.emojiLaughter.title | Эмодзи и смех | Эмодзи жана күлкү |
+| report.sections.affection.title | Нежность и стиль | Назиктик жана стиль |
+| report.sections.reactions.title | Реакции и реплаи | Реакциялар жана жооптор |
+| report.sections.dynamics.title | Динамика | Динамика |
+| report.sections.records.title | Рекорды | Рекорддор |
+| report.sections.awards.title | Награды | Сыйлыктар |
+| report.words.top | Топ слов | Эң көп колдонулган сөздөр |
+| report.words.showMore | Показать до 50 | 50гө чейин көрсөтүү |
+| report.words.showLess | Свернуть до 15 | 15ке кыскартуу |
+| report.words.times | {{n}} раз | {{n}} жолу |
+| report.words.unique | Только мои слова | Менин гана сөздөрүм |
+| report.words.uniqueHint | Слова, которые не говорит собеседник | Маектеш эч качан айтпаган сөздөр |
+| report.words.vocabulary | Словарный запас | Сөз байлыгы |
+| report.words.vocabularyHint | разных слов | ар түрдүү сөз |
+| report.words.phrases | Любимые фразы | Сүйүктүү сөз айкаштары |
+| report.words.questions | Вопросов задано | Берилген суроолор |
+| report.words.profanity | Крепкие выражения | Кескин сөздөр |
+| report.words.profanityHint | Счётчик скрыт, чтобы не смущать | Демейки боюнча жашырылган |
+| report.words.profanityShow | Показать | Көрсөтүү |
+| report.words.profanityHide | Скрыть | Жашыруу |
+| report.words.wordTime | Слово во времени | Убакыт боюнча сөз |
+| report.words.wordPick | Слово | Сөз |
+| report.words.cloudFor | Слова-визитки: {{name}} | Өзгөчө сөздөр: {{name}} |
+| report.words.empty | Пока нет данных | Азырынча маалымат жок |
+| report.contagious.empty | Заразных слов не нашлось — вы говорите каждый по-своему | Жугуштуу сөздөр табылган жок — ар бириңер өзүңчө сүйлөйсүңөр |
+| report.contagious.arrow | {{origin}} → {{adopter}} | {{origin}} → {{adopter}} |
+| report.contagious.firstUse | Первым сказал(а) {{date}} | Биринчи айткан күнү {{date}} |
+| report.contagious.adopted | подхватил(а) {{date}} | кабыл алган күнү {{date}} |
+| report.contagious.before | до: {{n}} | чейин: {{n}} |
+| report.contagious.after | после: {{n}} | кийин: {{n}} |
+| report.contagious.hint | Слово пришло от одного и прижилось у другого | Бирөөдөн чыгып, экинчисинде уланган сөз |
+| report.emoji.top | Любимые эмодзи | Сүйүктүү эмодзилер |
+| report.emoji.total | Всего эмодзи | Бардыгы эмодзи |
+| report.emoji.laughChart | Кто смеётся и кто смешит | Ким күлөт жана ким күлдүрөт |
+| report.emoji.laughs | Смеётся | Күлөт |
+| report.emoji.madeLaugh | Смешит | Күлдүрөт |
+| report.emoji.empty | Эмодзи не нашлось | Эмодзи табылган жок |
+| report.affection.cards | Тёплые слова | Жылуу сөздөр |
+| report.affection.love | Люблю | Сүйөм |
+| report.affection.miss | Скучаю | Сагындым |
+| report.affection.thanks | Спасибо | Рахмат |
+| report.affection.sorry | Прости | Кечир |
+| report.affection.tender | Нежные обращения | Назик сөздөр |
+| report.affection.firstLove | Первое «люблю» | Биринчи «сүйөм» |
+| report.affection.noFirstLove | ещё не было | азырынча жок |
+| report.affection.style | Стиль письма | Жазуу стили |
+| report.affection.exclaim | Восклицания | Илептер |
+| report.affection.ellipsis | Многоточия | Көп чекиттер |
+| report.affection.brackets | Скобки | Жаакчалар |
+| report.affection.edited | Правки | Оңдоолор |
+| report.media.grid | Что вы отправляете | Эмнени жөнөтөсүңөр |
+| report.media.photos | Фото | Сүрөттөр |
+| report.media.videos | Видео | Видеолор |
+| report.media.files | Файлы | Файлдар |
+| report.media.locations | Локации | Жайгашуулар |
+| report.media.polls | Опросы | Сурамжылоолор |
+| report.media.stickers | Стикеры | Стикерлер |
+| report.media.links | Ссылки | Шилтемелер |
+| report.media.forwarded | Пересланные | Багытталган |
+| report.media.voice | Голосовые | Үн билдирүүлөрү |
+| report.media.videoNotes | Кружки | Тегерек видеолор |
+| report.media.countDuration | {{num}} · {{duration}} | {{count}} · {{duration}} |
+| report.media.topStickers | Топ стикеров | Эң көп стикерлер |
+| report.media.domains | Топ сайтов | Эң көп сайттар |
+| report.media.sources | Откуда пересылают | Кайдан багытташат |
+| report.media.empty | Нет данных | Маалымат жок |
+| report.calls.empty | Звонков не было | Чалуулар болгон жок |
+| report.calls.total | Всего звонков | Бардык чалуулар |
+| report.calls.totalDuration | Общая длительность | Жалпы узактыгы |
+| report.calls.avg | Средний звонок | Орточо чалуу |
+| report.calls.longest | Самый долгий | Эң узак чалуу |
+| report.calls.outcomes | Чем заканчивались звонки | Чалуулар кантип аяктады |
+| report.calls.completed | Состоялись | Болду |
+| report.calls.missed | Пропущены | Жооп берилген жок |
+| report.calls.busy | Занято | Бош эмес |
+| report.calls.monthly | Звонки по месяцам | Айлар боюнча чалуулар |
+| report.calls.initiated | Кто звонит | Ким чалат |
+| report.reactions.chart | Реакции: поставлено и получено | Реакциялар: коюлган жана алынган |
+| report.reactions.given | Поставил(а) | Койгон |
+| report.reactions.received | Получил(а) | Алган |
+| report.reactions.top | Любимые реакции | Сүйүктүү реакциялар |
+| report.reactions.empty | Реакций не было | Реакциялар болгон жок |
+| report.reactions.repliesChart | Реплаи: отправлено и получено | Жооптор: жөнөтүлгөн жана алынган |
+| report.reactions.repliesMade | Ответил(а) репликой | Жооп жазган |
+| report.reactions.repliesReceived | Получил(а) реплаев | Жооп алган |
+| report.reactions.thread | Самая длинная ветка | Эң узун жооп чынжыры |
+| report.reactions.threadValue | {{n}} сообщ. | {{n}} билд. |
+| report.dynamics.balance | Баланс по месяцам | Айлар боюнча баланс |
+| report.dynamics.response | Скорость ответа по месяцам | Айлар боюнча жооп ылдамдыгы |
+| report.dynamics.responseUnit | мин | мүн |
+| report.dynamics.pauses | Паузы в переписке | Баарлашуудагы тыныгуулар |
+| report.dynamics.pause | {{days}} дн. тишины, вернулся(-ась) {{name}} | {{days}} күн унчукпоо, {{name}} кайтып келди |
+| report.dynamics.noPauses | Длинных пауз не было | Узак тыныгуулар болгон жок |
+| report.dynamics.first | Первое сообщение | Биринчи билдирүү |
+| report.records.session | Самый длинный разговор | Эң узак сүйлөшүү |
+| report.records.sessionValue | {{n}} сообщ. | {{n}} билд. |
+| report.records.sessionHint | {{duration}}, начало {{date}} | {{duration}}, башталышы {{date}} |
+| report.records.message | Самое длинное сообщение | Эң узун билдирүү |
+| report.records.messageValue | {{n}} слов | {{n}} сөз |
+| report.records.peak | Самый плотный час | Эң тыгыз саат |
+| report.records.peakValue | {{n}} сообщ. | {{n}} билд. |
+| report.records.peakHint | {{date}}, {{time}} | {{date}}, {{time}} |
+| report.awards.tie | Ничья | Тең чыгышты |
+| report.awards.empty | Наград пока нет | Азырынча сыйлыктар жок |

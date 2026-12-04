@@ -71,3 +71,45 @@ export function Legend({ people }: { people: Person[] }) {
     </ul>
   );
 }
+
+/** One column per participant (auto-fit grid); the render callback fills the column body. */
+export function PeopleColumns({ people, children }: { people: Person[]; children: (p: Person) => ReactNode }) {
+  return (
+    <div className="rp-cols">
+      {people.map((p) => (
+        <div className="rp-col" key={p.pid}>
+          <div className="rp-duel-name"><PersonDot person={p} />{p.name}</div>
+          {children(p)}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Ranked `[item, count]` list; an empty list renders the fallback text. */
+export function TopList({ items, empty, limit }: { items: [string, number][] | undefined; empty: string; limit?: number }) {
+  const list = (items ?? []).slice(0, limit);
+  if (!list.length) return <p className="rp-hint">{empty}</p>;
+  return (
+    <ol className="rp-top">
+      {list.map(([k, n]) => (
+        <li key={k}><span className="rp-top-k">{k}</span><span className="rp-top-n">{n}</span></li>
+      ))}
+    </ol>
+  );
+}
+
+/** Small tile: icon, big value, label (used for records, media and call figures). */
+export function Tile({ icon, value, label, hint, children }: {
+  icon?: string; value?: ReactNode; label: string; hint?: string; children?: ReactNode;
+}) {
+  return (
+    <div className="rp-tile">
+      {icon && <div className="rp-tile-icon" aria-hidden>{icon}</div>}
+      <div className="rp-tile-label">{label}</div>
+      {value != null && <div className="big-number rp-tile-value">{value}</div>}
+      {children}
+      {hint && <div className="rp-hint">{hint}</div>}
+    </div>
+  );
+}

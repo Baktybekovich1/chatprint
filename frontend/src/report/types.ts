@@ -127,7 +127,7 @@ export interface Sections {
   records: {
     longest_session: { start: string; end: string; messages: number; minutes: number };
     longest_message: PerPid<{ words: number; date: string }>;
-    peak_hour: { hour_start: number; count: number };
+    peak_hour: { hour_start: string; count: number };
   };
   awards: { key: string; winner: Pid | null; value: number | null }[];
   radar: { axes: string[]; values: PerPid<number[]> };

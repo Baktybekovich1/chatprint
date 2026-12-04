@@ -223,10 +223,10 @@ test("renders all section headings from demo fixture", () => {
 - **Records** — плитки рекордов.
 - **Awards** — сетка карточек наград (иконка, `awards.<key>.title`, победитель, значение); `winner: null` → «Ничья».
 
-- [ ] **Step 1: Failing tests** `ReportView.test.tsx` (дополнить): все 16 заголовков секций из демо-фикстуры; `Calls` с `initiated` нулями → текст `report.calls.empty`; `Contagious` с `[]` → `report.contagious.empty`; `Awards` c `winner: null` → `report.awards.tie`.
-- [ ] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
-- [ ] **Step 5: Visual check** `npm run dev`, открыть `/demo` на ширине 1280 и 360 px: нет горизонтального скролла страницы (heatmap/calendar скроллятся в своей карточке), подписи не налезают, оба цвета участников консистентны во всех графиках. Сделать скриншоты в `docs/screens/` для владельца.
-- [ ] **Step 6: Commit** `feat(web): remaining report sections`
+- [x] **Step 1: Failing tests** `ReportView.test.tsx` (дополнить): все 16 заголовков секций из демо-фикстуры; `Calls` с `initiated` нулями → текст `report.calls.empty`; `Contagious` с `[]` → `report.contagious.empty`; `Awards` c `winner: null` → `report.awards.tie`.
+- [x] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
+- [x] **Step 5: Visual check** `npm run dev`, открыть `/demo` на ширине 1280 и 360 px: нет горизонтального скролла страницы (heatmap/calendar скроллятся в своей карточке), подписи не налезают, оба цвета участников консистентны во всех графиках. Сделать скриншоты в `docs/screens/` для владельца.
+- [x] **Step 6: Commit** `feat(web): remaining report sections`
 
 ---
 

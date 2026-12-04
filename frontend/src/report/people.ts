@@ -43,3 +43,8 @@ export function usePeople(report: Pick<Report, "meta">): Person[] {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   return useMemo(() => peopleOf(report, t), [report, t, i18n.language]);
 }
+
+/** Finds a participant by id; unknown ids get a neutral placeholder so sections never crash. */
+export function personOf(people: Person[], pid: Pid): Person {
+  return people.find((p) => p.pid === pid) ?? { pid, name: String(pid), color: "var(--text-muted)", index: people.length };
+}

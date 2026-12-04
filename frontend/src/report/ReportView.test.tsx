@@ -7,7 +7,8 @@ import fixture from "../test/fixtures/report.json";
 const t = i18n.t.bind(i18n);
 beforeAll(() => i18n.changeLanguage("ru"));
 
-const KEYS = ["overview", "volume", "initiative", "response", "activity", "night"];
+const KEYS = ["overview", "volume", "initiative", "response", "activity", "night",
+  "words", "contagious", "emojiLaughter", "affection", "media", "calls", "reactions", "dynamics", "records", "awards"];
 
 function onlyFirst(report: any): Report {
   const strip = (o: any): any => {
@@ -48,4 +49,36 @@ test("renders with null medians and empty data", () => {
   r.sections.activity.longest_streak = null;
   render(<ReportView report={r} mode="public" />);
   expect(screen.getByRole("heading", { name: t("report.sections.response.title") })).toBeInTheDocument();
+});
+
+test("calls without any initiated call show the empty text", () => {
+  const r: any = structuredClone(fixture);
+  r.sections.calls = { initiated: { user1: 0, user2: 0 }, outcomes: {}, total_seconds: 0, avg_seconds: 0, longest: null, monthly: {} };
+  render(<ReportView report={r} mode="owner" />);
+  expect(screen.getByText(t("report.calls.empty"))).toBeInTheDocument();
+});
+
+test("no contagious words shows the empty state", () => {
+  const r: any = structuredClone(fixture);
+  r.sections.contagious = [];
+  render(<ReportView report={r} mode="owner" />);
+  expect(screen.getByText(t("report.contagious.empty"))).toBeInTheDocument();
+});
+
+test("award without a winner shows the tie text", () => {
+  const r: any = structuredClone(fixture);
+  r.sections.awards = [{ key: "chatterbox", winner: null, value: null }];
+  render(<ReportView report={r} mode="owner" />);
+  expect(screen.getByText(t("report.awards.tie"))).toBeInTheDocument();
+});
+
+test("empty lists and nulls do not crash the new sections", () => {
+  const r: any = structuredClone(fixture);
+  const s = r.sections;
+  s.dynamics.pauses = []; s.dynamics.first_message = null;
+  s.calls.longest = null; s.replies.longest_thread = null;
+  s.reactions.top = {}; s.emoji.top = {}; s.media.top_stickers = {};
+  s.awards = [];
+  render(<ReportView report={r} mode="owner" />);
+  expect(screen.getByRole("heading", { name: t("report.sections.dynamics.title") })).toBeInTheDocument();
 });
