@@ -94,13 +94,13 @@ backend/
   - `engine.lexicon.CATEGORIES: dict[str, tuple[frozenset[str], tuple[str, ...]]]` — ключи `love, miss, thanks, sorry, tender, profanity` → (точные леммы, префиксы).
   - `engine.lexicon.matches(category: str, lemma: str) -> bool`.
 
-- [ ] **Step 1: pyproject**
+- [x] **Step 1: pyproject**
 
 `backend/pyproject.toml`: проект `chatprint-backend`, `requires-python = ">=3.12"`, зависимости `ijson>=3.3`, `pymorphy3>=2.0`, `pymorphy3-dicts-ru`, `emoji>=2.12`; dev: `pytest>=8`. `[tool.pytest.ini_options] testpaths=["tests"]`, `markers=["slow: long-running"]`, `addopts="-m 'not slow'"`.
 
 Run: `cd backend && pip install -e '.[dev]' && pytest -q` → Expected: `no tests ran`.
 
-- [ ] **Step 2: Write the failing tests**
+- [x] **Step 2: Write the failing tests**
 
 ```python
 # tests/engine/test_text.py
@@ -153,18 +153,18 @@ def test_lexicon():
     assert not matches("love", "пицца")
 ```
 
-- [ ] **Step 3: Run — FAIL** `pytest tests/engine/test_text.py -v` → ImportError.
+- [x] **Step 3: Run — FAIL** `pytest tests/engine/test_text.py -v` → ImportError.
 
-- [ ] **Step 4: Implement**
+- [x] **Step 4: Implement**
 
 - `text.py`: один `pymorphy3.MorphAnalyzer()` на модуль. `normalize_word`: если есть символ из `"ңөү"` → вернуть как есть; если все буквы латинские → правило §6.2 (снять `'s`; `-ing` если остаток ≥3; `-s` если остаток ≥3 и слово не на `ss`); иначе если `morph.word_is_known(word)` → `morph.parse(word)[0].normal_form.replace("ё", "е")`; иначе слово как есть. Стоп-слова читаются из трёх файлов `data/` в один `frozenset` при импорте.
 - `LAUGH_RE` (re.IGNORECASE): `(?:а?х[аеи]){2,}|ха{2,}|\b(?:lol|lmao|kek)\b|(?:ha){2,}|😂|🤣|\){3,}`. `is_laugh = bool(LAUGH_RE.search(text))`.
 - Стоп-слова: ru — стандартный список NLTK-размера (~150 слов, включая местоимения, предлоги, союзы, частицы, «это», «вот», «ну», «да», «нет», «ага»); en — ~150 (NLTK); ky — минимум: `жана, менен, үчүн, бул, ал, мен, сен, биз, силер, алар, эмес, да, де, го, бир, ошол, ушул, эле, деп, бар, жок, ооба, ии, мага, сага, ага, ким, эмне, кайда, качан, кантип, анан, бирок, же, дагы, эч, ар, болуп, болот` (и т.п. — исполнитель может дополнить).
 - `lexicon.py` — списки из §6.4; profanity — корни русского мата (6–10 префиксов), английские `fuck`, `shit`, `bitch`; кыргызские — по желанию исполнителя. `matches`: `lemma in exact or lemma.startswith(prefixes)`.
 
-- [ ] **Step 5: Run — PASS** `pytest tests/engine/test_text.py -v`. В `text.py` обязательно множество `KY_COMMON` (`engine/data/ky_common.txt`, ~200 частых кыргызских слов без ң/ө/ү: салам, кандай, жакшы, рахмат, кана, бала, ата, апа, эже, байке, кайда, азыр, эртең, кечээ, и т.п.) — они пропускают лемматизацию. Проверено: pymorphy3 превращает «салам» в «сало»; «кандай», «жакшы», «кароч», «имба» он не знает и оставляет как есть.
+- [x] **Step 5: Run — PASS** `pytest tests/engine/test_text.py -v`. В `text.py` обязательно множество `KY_COMMON` (`engine/data/ky_common.txt`, ~200 частых кыргызских слов без ң/ө/ү: салам, кандай, жакшы, рахмат, кана, бала, ата, апа, эже, байке, кайда, азыр, эртең, кечээ, и т.п.) — они пропускают лемматизацию. Проверено: pymorphy3 превращает «салам» в «сало»; «кандай», «жакшы», «кароч», «имба» он не знает и оставляет как есть.
 
-- [ ] **Step 6: Commit** `git add backend && git commit -m "feat(engine): text normalization, stopwords, lexicon"`
+- [x] **Step 6: Commit** `git add backend && git commit -m "feat(engine): text normalization, stopwords, lexicon"`
 
 ---
 
