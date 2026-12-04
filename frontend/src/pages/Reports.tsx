@@ -26,6 +26,7 @@ function ChatTitle({ chat }: { chat: Chat }) {
 
   function save() {
     const title = value.trim();
+    if (!title) return setError(t("errors.bad_title"));
     if (title === chat.title) return setEditing(false);
     rename.mutate(
       { id: chat.id, title },
@@ -85,7 +86,8 @@ function VersionRow({ v, onDelete }: { v: ChatVersion; onDelete: () => void }) {
 function ChatCard({ chat, onDelete }: { chat: Chat; onDelete: (p: Pending) => void }) {
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
-  const df = new Intl.DateTimeFormat(i18n.language, { day: "numeric", month: "short", year: "numeric" });
+  // first/last dates are plain YYYY-MM-DD: format in UTC so they do not shift a day
+  const df = new Intl.DateTimeFormat(i18n.language, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   const latestDone = chat.versions.find((v) => v.status === "done");
   const period = latestDone?.first_date && latestDone.last_date
     ? t("reports.period", { from: df.format(new Date(latestDone.first_date)), to: df.format(new Date(latestDone.last_date)) })

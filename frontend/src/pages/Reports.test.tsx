@@ -56,7 +56,9 @@ test("expanded versions show uploaded line with message count", async () => {
   setup();
   await screen.findByText("Заяц");
   fireEvent.click(screen.getAllByRole("button", { name: "Показать версии" })[0]);
-  expect(screen.getByText(/Загружено 1 дек\. 2026 г\. · 48\s213 сообщений/)).toBeInTheDocument();
+  const date = new Intl.DateTimeFormat("ru", { day: "numeric", month: "short", year: "numeric" }).format(new Date("2026-12-01T10:00:00Z"));
+  const n = new Intl.NumberFormat("ru").format(48213);
+  expect(screen.getByText(`Загружено ${date} · ${n} сообщений`.replace(/\s+/g, " "))).toBeInTheDocument();
   expect(screen.getByText("Ошибка")).toBeInTheDocument();
 });
 
@@ -91,4 +93,29 @@ test("empty list shows EmptyState with upload button", async () => {
   expect(await screen.findByText("Пока нет отчётов")).toBeInTheDocument();
   fireEvent.click(screen.getByRole("link", { name: "Загрузить переписку" }));
   await waitFor(() => expect(router.state.location.pathname).toBe("/upload"));
+});
+
+test("empty title is blocked client-side and Escape cancels without a request", async () => {
+  const { fetchMock } = setup();
+  fireEvent.click(await screen.findByRole("button", { name: "Заяц" }));
+  const input = screen.getByRole("textbox");
+  fireEvent.change(input, { target: { value: "   " } });
+  fireEvent.keyDown(input, { key: "Enter" });
+  expect(await screen.findByRole("alert")).toHaveTextContent("Название должно быть от 1 до 200 символов");
+  fireEvent.keyDown(input, { key: "Escape" });
+  expect(screen.getByRole("button", { name: "Заяц" })).toBeInTheDocument();
+  expect(fetchMock.mock.calls.some(([, i]) => i?.method === "PATCH")).toBe(false);
+});
+
+test("server bad_title shows the translated error", async () => {
+  const { fetchMock } = setup();
+  fetchMock.mockImplementation(async (_u: string, init?: RequestInit) => {
+    if (init?.method === "PATCH") return new Response(JSON.stringify({ code: "bad_title" }), { status: 400 });
+    return new Response(JSON.stringify(chats), { status: 200 });
+  });
+  fireEvent.click(await screen.findByRole("button", { name: "Заяц" }));
+  const input = screen.getByRole("textbox");
+  fireEvent.change(input, { target: { value: "Нов" } });
+  fireEvent.keyDown(input, { key: "Enter" });
+  expect(await screen.findByRole("alert")).toHaveTextContent("Название должно быть от 1 до 200 символов");
 });
