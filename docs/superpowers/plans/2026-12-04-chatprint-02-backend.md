@@ -297,7 +297,7 @@ def test_chats_list_rename_delete(client_auth, user):
 - `GET /api/public/<token>` (AllowAny) → 200 `{"data": ...}` с применёнными алиасами; выключена или нет → 404.
 - `reports.services.apply_aliases(data: dict, aliases: dict[str, str | None]) -> dict` — глубокая копия; меняет **только** `meta.participants[].name`: строка → эта строка; `None` → `"#1"`, `"#2"` по порядку участника (фронт переводит `#n` в «Участник n»). `pid`-ключи в секциях не меняются. Публичный ответ дополнительно убирает `meta.chat_id`.
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```python
 DATA = {"schema": 1, "meta": {"chat_id": 5, "chat_name": "Aiperi",
@@ -333,8 +333,8 @@ def test_unknown_token_404(client, db):
     assert client.get("/api/public/00000000-0000-0000-0000-000000000000").status_code == 404
 ```
 
-- [ ] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
-- [ ] **Step 5: Commit** `feat(api): share links with aliases`
+- [x] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
+- [x] **Step 5: Commit** `feat(api): share links with aliases`
 
 ---
 

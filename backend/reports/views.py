@@ -8,14 +8,16 @@ from django.db import transaction
 from django.db.models import Max
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
-from rest_framework.decorators import api_view, parser_classes
+from rest_framework.decorators import api_view, authentication_classes, parser_classes, permission_classes
 from rest_framework.parsers import MultiPartParser
+from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
 from engine.constants import MAX_UPLOAD_BYTES
 
-from .models import Chat, ReportVersion
+from .models import Chat, ReportVersion, ShareLink
 from .serializers import ChatSerializer, VersionDetailSerializer
+from .services import apply_aliases
 from .tasks import analyze_version
 
 DAILY_LIMIT = 20
@@ -110,3 +112,57 @@ def chat_detail(request, pk):
     chat.title = title
     chat.save(update_fields=["title"])
     return Response(ChatSerializer(chat).data)
+
+
+def _valid_aliases(aliases, data):
+    """Return cleaned aliases, or None if invalid (unknown id, bad type, bad length)."""
+    if not isinstance(aliases, dict):
+        return None
+    known = {p.get("id") for p in ((data or {}).get("meta") or {}).get("participants", [])}
+    clean = {}
+    for pid, val in aliases.items():
+        if pid not in known:
+            return None
+        if val is not None:
+            if not isinstance(val, str):
+                return None
+            val = val.strip()
+            if not 1 <= len(val) <= 40:
+                return None
+        clean[pid] = val
+    return clean
+
+
+@api_view(["PUT"])
+def version_share(request, pk):
+    v = get_object_or_404(ReportVersion, pk=pk, owner=request.user)
+    if v.status != ReportVersion.Status.DONE:
+        return Response({"code": "not_ready"}, status=409)
+    body = request.data if hasattr(request.data, "get") else {}
+    enabled = body.get("enabled")
+    if not isinstance(enabled, bool):
+        return Response({"code": "bad_request"}, status=400)
+    aliases = _valid_aliases(body.get("aliases", {}), v.data)
+    if aliases is None:
+        return Response({"code": "bad_alias"}, status=400)
+    share, _ = ShareLink.objects.get_or_create(version=v)
+    share.enabled = enabled
+    share.aliases = aliases
+    share.save(update_fields=["enabled", "aliases"])
+    return Response({"enabled": share.enabled, "token": str(share.token), "aliases": share.aliases})
+
+
+@api_view(["GET"])
+@authentication_classes([])
+@permission_classes([AllowAny])
+def public_report(request, token):
+    share = get_object_or_404(
+        ShareLink.objects.select_related("version"),
+        token=token, enabled=True, version__status=ReportVersion.Status.DONE,
+    )
+    data = apply_aliases(share.version.data, share.aliases)
+    data["meta"].pop("chat_id", None)
+    # A hidden participant could be identifiable via the chat name, so drop it.
+    if any(a is None for a in share.aliases.values()):
+        data["meta"]["chat_name"] = None
+    return Response({"data": data})
