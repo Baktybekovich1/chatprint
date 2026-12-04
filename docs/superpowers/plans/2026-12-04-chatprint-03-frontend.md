@@ -157,9 +157,9 @@ test("shows translated export error", async () => {
 
 - Список карточек чатов: название (редактируется по клику, Enter — сохранить), количество версий, даты периода последней версии, кнопка «Открыть» (последняя `done` версия), раскрывающийся список версий («Загружено 4 дек 2026 · 48 213 сообщений»), удаление версии/чата с подтверждением. Пусто → `EmptyState` с кнопкой «Загрузить переписку».
 
-- [ ] **Step 1: Failing test** `Reports.test.tsx`: рендер двух чатов из мок-ответа; переименование шлёт `PATCH /api/chats/1 {"title":"Зая"}`; пустой список → `EmptyState`.
-- [ ] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
-- [ ] **Step 5: Commit** `feat(web): my reports`
+- [x] **Step 1: Failing test** `Reports.test.tsx`: рендер двух чатов из мок-ответа; переименование шлёт `PATCH /api/chats/1 {"title":"Зая"}`; пустой список → `EmptyState`.
+- [x] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
+- [x] **Step 5: Commit** `feat(web): my reports`
 
 ---
 

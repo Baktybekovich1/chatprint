@@ -79,7 +79,35 @@
     }
   },
   "reports": {
-    "title": "Менин отчётторум"
+    "title": "Менин отчётторум",
+    "open": "Ачуу",
+    "noDone": "Даяр версия жок",
+    "versions_one": "{{count}} версия",
+    "versions_few": "{{count}} версия",
+    "versions_many": "{{count}} версия",
+    "versions_other": "{{count}} версия",
+    "period": "Мезгил: {{from}} — {{to}}",
+    "uploaded": "Жүктөлгөн күнү: {{date}}",
+    "messages_one": "{{n}} билдирүү",
+    "messages_few": "{{n}} билдирүү",
+    "messages_many": "{{n}} билдирүү",
+    "messages_other": "{{n}} билдирүү",
+    "showVersions": "Версияларды көрсөтүү",
+    "hideVersions": "Версияларды жашыруу",
+    "rename": "Атын өзгөртүү",
+    "deleteVersion": "Версияны өчүрүү",
+    "deleteChat": "Чатты өчүрүү",
+    "failed": "Ката",
+    "inProgress": "Иштетилүүдө",
+    "deleteVersionTitle": "Версияны өчүрөсүзбү?",
+    "deleteVersionBody": "Отчеттун версиясы биротоло өчүрүлөт. Эгер бул акыркы версия болсо, чат да жок болот.",
+    "deleteChatTitle": "Чатты өчүрөсүзбү?",
+    "deleteChatBody": "Чат жана анын бардык отчет версиялары биротоло өчүрүлөт.",
+    "confirmDelete": "Өчүрүү",
+    "loadError": "Отчеттор жүктөлгөн жок",
+    "emptyTitle": "Азырынча отчет жок",
+    "emptyText": "Жазышуунун экспортун жүктөңүз, биринчи отчетуңуз ушул жерде пайда болот.",
+    "emptyCta": "Жазышууну жүктөө"
   },
   "report": {
     "title": "Отчёт",
@@ -122,7 +150,8 @@
     "internal": "Бир нерсе туура эмес болду",
     "invalid_token": "Шилтеме жараксыз",
     "not_ready": "Отчёт азырынча даяр эмес",
-    "bad_alias": "Шилтеменин дареги жараксыз"
+    "bad_alias": "Шилтеменин дареги жараксыз",
+    "bad_title": "Аталышы 1–200 белгиден турушу керек"
   },
   "awards": {
     "chatterbox": {

@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { api, ensureCsrf } from "../api/client";
+import ConfirmDialog from "../components/ConfirmDialog";
 import GoogleButton from "./GoogleButton";
 import { ME_KEY, useMe } from "./useMe";
 
@@ -49,19 +50,14 @@ export default function UserMenu() {
         </div>
       )}
       {confirming && (
-        <div className="modal-backdrop">
-          <div className="modal" role="dialog" aria-modal="true" aria-labelledby="del-title">
-            <h2 id="del-title">{t("auth.deleteTitle")}</h2>
-            <p>{t("auth.deleteBody")}</p>
-            {error && <p role="alert">{t("errors.internal")}</p>}
-            <div className="modal-actions">
-              <button type="button" className="btn" onClick={() => setConfirming(false)}>{t("common.cancel")}</button>
-              <button type="button" className="btn danger" onClick={() => finish(() => api("/auth/me", { method: "DELETE" }))}>
-                {t("auth.deleteConfirm")}
-              </button>
-            </div>
-          </div>
-        </div>
+        <ConfirmDialog
+          title={t("auth.deleteTitle")}
+          body={t("auth.deleteBody")}
+          confirmLabel={t("auth.deleteConfirm")}
+          error={error ? t("errors.internal") : null}
+          onCancel={() => setConfirming(false)}
+          onConfirm={() => finish(() => api("/auth/me", { method: "DELETE" }))}
+        />
       )}
     </div>
   );

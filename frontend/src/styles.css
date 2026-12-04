@@ -137,3 +137,13 @@ h2 { font-size: 1.4rem; margin: 0 0 0.5em; }
 .stage-done { color: var(--text); }
 .stage-done .stage-icon { color: var(--accent); }
 .stage-icon { width: 1.5em; text-align: center; }
+
+/* My reports */
+.chat-list { display: grid; gap: 12px; }
+.chat-title { background: none; border: 0; padding: 0; font: inherit; font-size: 1.2rem; font-weight: 700; color: inherit; cursor: text; text-align: left; }
+.chat-title-input { font: inherit; font-size: 1.1rem; width: 100%; max-width: 100%; box-sizing: border-box; }
+.chat-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.version-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.version-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.badge { font-size: 0.8rem; padding: 2px 8px; border-radius: 999px; background: var(--surface-2, rgba(128,128,128,.2)); }
+.badge-failed { color: #e5484d; }

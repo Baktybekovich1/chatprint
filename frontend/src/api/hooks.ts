@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, ApiError, ensureCsrf } from "./client";
 
 export type VersionStatus = "pending" | "processing" | "done" | "failed";
@@ -91,4 +91,55 @@ export function useUpload() {
   }, []);
 
   return { start, progress };
+}
+
+export type ChatVersion = {
+  id: string;
+  status: VersionStatus;
+  created_at: string;
+  message_count: number | null;
+  first_date: string | null;
+  last_date: string | null;
+};
+
+export type Chat = {
+  id: number;
+  title: string;
+  created_at: string;
+  versions: ChatVersion[]; // newest first
+};
+
+export const CHATS_KEY = ["chats"] as const;
+
+/** GET /api/chats */
+export function useChats() {
+  return useQuery<Chat[]>({ queryKey: CHATS_KEY, queryFn: () => api<Chat[]>("/chats") });
+}
+
+function useChatsMutation<V>(fn: (v: V) => Promise<unknown>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: V) => {
+      await ensureCsrf();
+      return fn(v);
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: CHATS_KEY }),
+  });
+}
+
+/** PATCH /api/chats/:id {title} */
+export function useRenameChat() {
+  return useChatsMutation(({ id, title }: { id: number; title: string }) =>
+    api<Chat>(`/chats/${id}`, { method: "PATCH", json: { title } }),
+  );
+}
+
+/** DELETE /api/chats/:id */
+export function useDeleteChat() {
+  return useChatsMutation((id: number) => api<void>(`/chats/${id}`, { method: "DELETE" }));
+}
+
+/** DELETE /api/versions/:id (the chat disappears with its last version) */
+export function useDeleteVersion() {
+  return useChatsMutation((id: string) => api<void>(`/versions/${id}`, { method: "DELETE" }));
 }

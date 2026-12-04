@@ -79,7 +79,35 @@
     }
   },
   "reports": {
-    "title": "Мои отчёты"
+    "title": "Мои отчёты",
+    "open": "Открыть",
+    "noDone": "Нет готовой версии",
+    "versions_one": "{{count}} версия",
+    "versions_few": "{{count}} версии",
+    "versions_many": "{{count}} версий",
+    "versions_other": "{{count}} версии",
+    "period": "Период: {{from}} — {{to}}",
+    "uploaded": "Загружено {{date}}",
+    "messages_one": "{{n}} сообщение",
+    "messages_few": "{{n}} сообщения",
+    "messages_many": "{{n}} сообщений",
+    "messages_other": "{{n}} сообщения",
+    "showVersions": "Показать версии",
+    "hideVersions": "Скрыть версии",
+    "rename": "Переименовать",
+    "deleteVersion": "Удалить версию",
+    "deleteChat": "Удалить чат",
+    "failed": "Ошибка",
+    "inProgress": "Обрабатывается",
+    "deleteVersionTitle": "Удалить версию?",
+    "deleteVersionBody": "Версия отчёта будет удалена без возможности восстановления. Если это последняя версия, чат тоже исчезнет.",
+    "deleteChatTitle": "Удалить чат?",
+    "deleteChatBody": "Чат и все его версии отчётов будут удалены без возможности восстановления.",
+    "confirmDelete": "Удалить",
+    "loadError": "Не удалось загрузить отчёты",
+    "emptyTitle": "Пока нет отчётов",
+    "emptyText": "Загрузите экспорт переписки, и здесь появится ваш первый отчёт.",
+    "emptyCta": "Загрузить переписку"
   },
   "report": {
     "title": "Отчёт",
@@ -122,7 +150,8 @@
     "internal": "Что-то пошло не так",
     "invalid_token": "Ссылка недействительна",
     "not_ready": "Отчёт ещё не готов",
-    "bad_alias": "Недопустимый адрес ссылки"
+    "bad_alias": "Недопустимый адрес ссылки",
+    "bad_title": "Название должно быть от 1 до 200 символов"
   },
   "awards": {
     "chatterbox": {

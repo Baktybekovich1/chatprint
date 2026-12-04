@@ -79,7 +79,35 @@
     }
   },
   "reports": {
-    "title": "My reports"
+    "title": "My reports",
+    "open": "Open",
+    "noDone": "No finished version",
+    "versions_one": "{{count}} version",
+    "versions_few": "{{count}} versions",
+    "versions_many": "{{count}} versions",
+    "versions_other": "{{count}} versions",
+    "period": "Period: {{from}} — {{to}}",
+    "uploaded": "Uploaded {{date}}",
+    "messages_one": "{{n}} message",
+    "messages_few": "{{n}} messages",
+    "messages_many": "{{n}} messages",
+    "messages_other": "{{n}} messages",
+    "showVersions": "Show versions",
+    "hideVersions": "Hide versions",
+    "rename": "Rename",
+    "deleteVersion": "Delete version",
+    "deleteChat": "Delete chat",
+    "failed": "Failed",
+    "inProgress": "Processing",
+    "deleteVersionTitle": "Delete this version?",
+    "deleteVersionBody": "The report version will be deleted permanently. If it is the last one, the chat disappears too.",
+    "deleteChatTitle": "Delete this chat?",
+    "deleteChatBody": "The chat and all of its report versions will be deleted permanently.",
+    "confirmDelete": "Delete",
+    "loadError": "Could not load reports",
+    "emptyTitle": "No reports yet",
+    "emptyText": "Upload a chat export and your first report will appear here.",
+    "emptyCta": "Upload a chat"
   },
   "report": {
     "title": "Report",
@@ -122,7 +150,8 @@
     "internal": "Something went wrong",
     "invalid_token": "This link is not valid",
     "not_ready": "The report is not ready yet",
-    "bad_alias": "Invalid link address"
+    "bad_alias": "Invalid link address",
+    "bad_title": "The title must be 1–200 characters"
   },
   "awards": {
     "chatterbox": {
