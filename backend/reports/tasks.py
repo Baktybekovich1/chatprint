@@ -1,8 +1,12 @@
 import logging
 import os
+import time
+from datetime import timedelta
 
 from celery import shared_task
 from celery.exceptions import SoftTimeLimitExceeded
+from django.conf import settings
+from django.utils import timezone
 from engine import ExportError, parse_export, run_all
 
 from .models import Chat, ReportVersion
@@ -58,3 +62,33 @@ def analyze_version(version_id: str) -> None:
         except OSError:
             logger.warning("could not delete upload for %s", version.pk)
         qs.update(upload_path="")
+
+
+UPLOAD_MAX_AGE_SECONDS = 3600
+
+
+@shared_task
+def cleanup_uploads() -> int:
+    """Delete stale upload files and fail versions stuck in pending/processing."""
+    cutoff = time.time() - UPLOAD_MAX_AGE_SECONDS
+    deleted = 0
+    upload_dir = settings.UPLOAD_DIR
+    if os.path.isdir(upload_dir):
+        with os.scandir(upload_dir) as it:
+            for entry in it:
+                try:
+                    if not entry.is_file(follow_symlinks=False):
+                        continue
+                    if entry.stat(follow_symlinks=False).st_mtime >= cutoff:
+                        continue
+                    os.remove(entry.path)
+                    deleted += 1
+                except FileNotFoundError:
+                    continue
+                except OSError:
+                    logger.warning("could not delete stale upload")
+    ReportVersion.objects.filter(
+        status__in=["pending", "processing"],
+        created_at__lt=timezone.now() - timedelta(seconds=UPLOAD_MAX_AGE_SECONDS),
+    ).update(status="failed", error_code="timeout", upload_path="")
+    return deleted

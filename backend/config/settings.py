@@ -1,5 +1,6 @@
 import os
 import sys
+from datetime import timedelta
 from pathlib import Path
 
 import dj_database_url
@@ -104,5 +105,11 @@ FILE_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
 FILE_UPLOAD_TEMP_DIR = UPLOAD_DIR
 
 CELERY_BROKER_URL = REDIS_URL
+CELERY_BEAT_SCHEDULE = {
+    "cleanup-uploads": {
+        "task": "reports.tasks.cleanup_uploads",
+        "schedule": timedelta(minutes=15),
+    },
+}
 # UPLOAD_DIR is created lazily (and mounted as a volume in deploy), so it may not exist at check time.
 SILENCED_SYSTEM_CHECKS = ["files.E001"]

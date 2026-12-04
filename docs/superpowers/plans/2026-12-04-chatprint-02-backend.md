@@ -345,7 +345,7 @@ def test_unknown_token_404(client, db):
 **Interfaces:**
 - `reports.tasks.cleanup_uploads() -> int` — удаляет файлы в `UPLOAD_DIR` старше 1 часа (по mtime); версии в `pending|processing` старше 1 часа → `failed`, `error_code="timeout"`. Возвращает число удалённых файлов. Расписание: каждые 15 минут.
 
-- [ ] **Step 1: Failing test**
+- [x] **Step 1: Failing test**
 
 ```python
 import os, time
@@ -358,6 +358,6 @@ def test_cleanup(settings_tmp_upload, user):
 ```
 (`settings_tmp_upload` возвращает `pathlib.Path` каталога.)
 
-- [ ] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
-- [ ] **Step 5: Full suite** `pytest -q` → all PASS.
-- [ ] **Step 6: Commit** `feat(api): periodic upload cleanup`
+- [x] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
+- [x] **Step 5: Full suite** `pytest -q` → all PASS.
+- [x] **Step 6: Commit** `feat(api): periodic upload cleanup`
