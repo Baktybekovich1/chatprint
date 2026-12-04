@@ -94,8 +94,8 @@ deploy/README.md                 # server setup runbook (Russian)
 7. **Обновление:** `git pull && docker compose up -d --build`.
 8. **Свой домен позже:** A-запись на IP сервера → новый сертификат → поменять `DOMAIN`, `SITE_URL`, `DJANGO_ALLOWED_HOSTS` в `.env` → добавить origin в Google OAuth → `docker compose up -d`.
 
-- [ ] **Step 1:** Написать README.
-- [ ] **Step 2: Commit** `docs: deployment runbook`
+- [x] **Step 1:** Написать README.
+- [x] **Step 2: Commit** `docs: deployment runbook`
 
 ---
 
