@@ -4,23 +4,9 @@
 
 Состав стека (`docker-compose.yml`): `nginx` (отдаёт собранный фронтенд, проксирует `/api/`, терминирует TLS), `web` (Django + gunicorn), `worker` (Celery, анализ файлов), `beat` (Celery beat, очистка каждые 15 минут), `db` (PostgreSQL 16), `redis`.
 
-## Важно: два compose-файла
+## Два compose-файла
 
-В репозитории лежат `docker-compose.yml` (боевой) и `docker-compose.override.yml` (только для локальной разработки: порт 8080, HTTP, без сертификатов). Команда `docker compose ...` подхватывает override автоматически.
-
-**На сервере всегда запускайте с явным файлом:**
-
-```bash
-docker compose -f docker-compose.yml up -d --build
-```
-
-Чтобы не писать `-f` каждый раз, добавьте в `.env` на сервере строку (compose читает `.env` в каталоге проекта):
-
-```
-COMPOSE_FILE=docker-compose.yml
-```
-
-Дальше в инструкции команды даны с `-f docker-compose.yml`; если `COMPOSE_FILE` задан, `-f` можно опустить.
+`docker-compose.yml` (боевой) запускается на сервере как есть: `docker compose up -d --build`. `docker-compose.local.yml` нужен только для локальной разработки (порт 8080, HTTP, без сертификатов) и сам **не подхватывается**; подключается явно (см. «Локальный запуск»).
 
 ## Локальный запуск
 
@@ -31,11 +17,12 @@ cp .env.example .env
 #   DOMAIN=localhost
 #   SITE_URL=http://localhost:8080
 #   DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
-docker compose up -d --build
+docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
+# или добавьте в локальный .env: COMPOSE_FILE=docker-compose.yml:docker-compose.local.yml
 curl -s localhost:8080/api/health     # {"ok": true}
 ```
 
-Откройте http://localhost:8080. Override сам подменяет nginx-конфиг на HTTP-вариант (`deploy/nginx.local.conf`), сертификаты не нужны. Остановить: `docker compose down` (тома с данными сохраняются; `down -v` удалит и базу).
+Откройте http://localhost:8080. `docker-compose.local.yml` подменяет nginx-конфиг на HTTP-вариант (`deploy/nginx.local.conf`), сертификаты не нужны. Остановить: та же команда с `down` (или просто `docker compose down` при заданном `COMPOSE_FILE`) (тома с данными сохраняются; `down -v` удалит и базу).
 
 ## 1. Сервер
 
@@ -107,7 +94,7 @@ Certbot ставит свой systemd-timer (`systemctl list-timers | grep certb
 ```bash
 sudo tee /etc/letsencrypt/renewal-hooks/pre/chatprint.sh >/dev/null <<'SH'
 #!/bin/sh
-cd /path/to/chatprint && docker compose -f docker-compose.yml stop nginx
+cd /path/to/chatprint && docker compose stop nginx
 SH
 sudo tee /etc/letsencrypt/renewal-hooks/deploy/chatprint.sh >/dev/null <<'SH'
 #!/bin/sh
@@ -117,7 +104,7 @@ cp -L /etc/letsencrypt/live/$D/privkey.pem   /path/to/chatprint/certs/privkey.pe
 SH
 sudo tee /etc/letsencrypt/renewal-hooks/post/chatprint.sh >/dev/null <<'SH'
 #!/bin/sh
-cd /path/to/chatprint && docker compose -f docker-compose.yml up -d nginx
+cd /path/to/chatprint && docker compose up -d nginx
 SH
 sudo chmod +x /etc/letsencrypt/renewal-hooks/{pre,deploy,post}/chatprint.sh
 ```
@@ -125,7 +112,7 @@ sudo chmod +x /etc/letsencrypt/renewal-hooks/{pre,deploy,post}/chatprint.sh
 Скрипты pre/post запускаются только когда сертификат реально подлежит продлению. Post-хук запускает nginx заново, и он подхватывает свежие файлы. Если когда-то вы скопируете сертификаты вручную при работающем nginx, достаточно перечитать конфигурацию:
 
 ```bash
-docker compose -f docker-compose.yml exec nginx nginx -s reload
+docker compose exec nginx nginx -s reload
 ```
 
 Проверка продления без реального выпуска: `sudo certbot renew --dry-run` (nginx на это время будет остановлен хуками и поднят снова).
@@ -141,7 +128,7 @@ docker compose -f docker-compose.yml exec nginx nginx -s reload
 `VITE_GOOGLE_CLIENT_ID` вшивается во фронтенд **на этапе сборки** образа nginx. После любого изменения этой переменной пересоберите образ nginx:
 
 ```bash
-docker compose -f docker-compose.yml up -d --build nginx
+docker compose up -d --build nginx
 ```
 
 Один лишь `restart` не поможет.
@@ -167,15 +154,14 @@ cp .env.example .env
 | `REDIS_URL` | `redis://redis:6379/0` (менять не нужно) |
 | `GOOGLE_CLIENT_ID` и `VITE_GOOGLE_CLIENT_ID` | один и тот же Client ID из раздела 4 |
 | `UPLOAD_DIR` | `/data/uploads` (менять не нужно) |
-| `COMPOSE_FILE` | необязательно: `docker-compose.yml` (см. начало документа) |
 
 Пароль Postgres задаётся только при первом создании тома `pgdata`; смена `POSTGRES_PASSWORD` позже не изменит пароль в уже созданной базе.
 
 Затем (сертификаты из раздела 3 уже должны лежать в `./certs`):
 
 ```bash
-docker compose -f docker-compose.yml up -d --build
-docker compose -f docker-compose.yml ps          # все сервисы Up, db и web healthy
+docker compose up -d --build
+docker compose ps          # все сервисы Up, db и web healthy
 curl https://$DOMAIN/api/health                  # {"ok": true}
 ```
 
@@ -184,9 +170,9 @@ curl https://$DOMAIN/api/health                  # {"ok": true}
 ### Логи
 
 ```bash
-docker compose -f docker-compose.yml logs -f web worker       # приложение и анализ
-docker compose -f docker-compose.yml logs -f nginx            # запросы (тела запросов не логируются)
-docker compose -f docker-compose.yml logs --tail=100 beat db
+docker compose logs -f web worker       # приложение и анализ
+docker compose logs -f nginx            # запросы (тела запросов не логируются)
+docker compose logs --tail=100 beat db
 ```
 
 ## 6. Бэкапы
@@ -201,7 +187,7 @@ set -e
 cd /path/to/chatprint
 . ./.env
 OUT=/var/backups/chatprint/chatprint-$(date +%F).sql.gz
-docker compose -f docker-compose.yml exec -T db pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB" | gzip > "$OUT"
+docker compose exec -T db pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB" | gzip > "$OUT"
 find /var/backups/chatprint -name 'chatprint-*.sql.gz' -mtime +7 -delete
 SH
 sudo chmod +x /usr/local/bin/chatprint-backup.sh
@@ -216,7 +202,7 @@ Cron (`sudo crontab -e`, ежедневно в 03:15):
 Хранение 7 дней обеспечивает строка с `find ... -mtime +7 -delete`. Проверьте вручную один раз: `sudo /usr/local/bin/chatprint-backup.sh && ls -lh /var/backups/chatprint`. Восстановление:
 
 ```bash
-gunzip -c /var/backups/chatprint/chatprint-YYYY-MM-DD.sql.gz | docker compose -f docker-compose.yml exec -T db psql -U chatprint chatprint
+gunzip -c /var/backups/chatprint/chatprint-YYYY-MM-DD.sql.gz | docker compose exec -T db psql -U chatprint chatprint
 ```
 
 Хорошо бы периодически копировать каталог бэкапов за пределы сервера.
@@ -226,8 +212,8 @@ gunzip -c /var/backups/chatprint/chatprint-YYYY-MM-DD.sql.gz | docker compose -f
 ```bash
 cd /path/to/chatprint
 git pull
-docker compose -f docker-compose.yml up -d --build
-docker compose -f docker-compose.yml ps
+docker compose up -d --build
+docker compose ps
 curl https://$DOMAIN/api/health
 ```
 
@@ -236,10 +222,10 @@ curl https://$DOMAIN/api/health
 ## 8. Свой домен позже
 
 1. Создайте у регистратора A-запись нового домена на IP сервера, дождитесь `dig +short новый.домен`.
-2. Выпустите сертификат: остановите nginx (`docker compose -f docker-compose.yml stop nginx`), затем `sudo certbot certonly --standalone -d новый.домен`, скопируйте `fullchain.pem` и `privkey.pem` в `./certs` (как в разделе 3). Поправьте `D=` в deploy-хуке.
+2. Выпустите сертификат: остановите nginx (`docker compose stop nginx`), затем `sudo certbot certonly --standalone -d новый.домен`, скопируйте `fullchain.pem` и `privkey.pem` в `./certs` (как в разделе 3). Поправьте `D=` в deploy-хуке.
 3. В `.env` поменяйте `DOMAIN`, `SITE_URL` и `DJANGO_ALLOWED_HOSTS`.
 4. В Google Cloud Console добавьте `https://новый.домен` в Authorized JavaScript origins.
-5. `docker compose -f docker-compose.yml up -d --build` (`DOMAIN` подставляется в nginx-конфиг при старте контейнера).
+5. `docker compose up -d --build` (`DOMAIN` подставляется в nginx-конфиг при старте контейнера).
 
 ## Чек-лист смоук-теста
 
@@ -247,7 +233,7 @@ curl https://$DOMAIN/api/health
 
 - [ ] **1.** Открыть `https://$DOMAIN`: лендинг на трёх языках, переключатель языка работает.
 - [ ] **2.** Войти через Google, после входа открывается `/upload`.
-- [ ] **3.** Сгенерировать большой экспорт и загрузить его (~150–300 МБ): `python backend/scripts/make_demo_report.py --export-only --messages 300000 > big.json`. Прогресс доходит до 100 %, этапы обработки сменяются, открывается отчёт. Затем `docker compose -f docker-compose.yml exec web ls /data/uploads`: файл удалён.
+- [ ] **3.** Сгенерировать большой экспорт и загрузить его (~150–300 МБ): `python backend/scripts/make_demo_report.py --export-only --messages 300000 > big.json`. Прогресс доходит до 100 %, этапы обработки сменяются, открывается отчёт. Затем `docker compose exec web ls /data/uploads`: файл удалён.
 - [ ] **4.** Включить шеринг, открыть ссылку в приватном окне: отчёт виден без входа, имена заменены. Выключить шеринг: «Ссылка больше не работает».
 - [ ] **5.** Прямой заход и F5 на `https://$DOMAIN/reports` и `https://$DOMAIN/r/<token>`: открывается SPA, а не 404 nginx.
 - [ ] **6.** `docker stats` во время анализа большого файла: worker в пределах лимита (3 ГБ), db жива.

@@ -72,7 +72,7 @@ deploy/README.md                 # server setup runbook (Russian)
 - Сервисы: `nginx` (образ из `frontend/Dockerfile`, порты `80`, `443`, том `static:/static:ro`, сертификаты `./certs:/etc/nginx/certs:ro`), `web` (`command: web`, тома `uploads:/data/uploads`, `static:/app/staticfiles`), `worker` (`command: worker`, `uploads:/data/uploads`, `mem_limit: 3g`), `beat` (`command: beat`), `db` (`postgres:16-alpine`, `pgdata`, healthcheck `pg_isready`), `redis` (`redis:7-alpine`, `redisdata`). Все — `restart: unless-stopped`, `env_file: .env`; `web`/`worker`/`beat` `depends_on: db (service_healthy), redis`.
 - `.env.example`: `DOMAIN=chatprint.tw1.ru`, `SITE_URL=https://chatprint.tw1.ru`, `DJANGO_SECRET_KEY=change-me`, `DJANGO_DEBUG=0`, `DJANGO_ALLOWED_HOSTS=chatprint.tw1.ru`, `DATABASE_URL=postgres://chatprint:change-me@db:5432/chatprint`, `POSTGRES_DB/USER/PASSWORD`, `REDIS_URL=redis://redis:6379/0`, `GOOGLE_CLIENT_ID=`, `VITE_GOOGLE_CLIENT_ID=`, `UPLOAD_DIR=/data/uploads`.
 
-- [x] **Step 1:** локально `cp .env.example .env` (DEBUG=1, домен `localhost`, без TLS-блока — отдельный `docker-compose.override.yml` с портом 8080 и http-конфигом) → `docker compose up -d --build`.
+- [x] **Step 1:** локально `cp .env.example .env` (DEBUG=1, домен `localhost`, без TLS-блока — отдельный `docker-compose.local.yml` с портом 8080 и http-конфигом) → `docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build`.
 - [x] **Step 2:** `curl -s localhost:8080/api/health` → `{"ok": true}`; `curl -sI localhost:8080/r/abc` → `200` и `text/html`.
 - [x] **Step 3:** `docker compose restart` → всё поднялось само, `docker compose ps` — все `running`/`healthy`.
 - [x] **Step 4: Commit** `build: docker compose stack`

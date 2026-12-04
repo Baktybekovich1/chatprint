@@ -6,7 +6,7 @@ backend/tests
 frontend/node_modules
 frontend/dist
 **/__pycache__
-.env
-.env.*
-!.env.example
+**/.env
+**/.env.*
+!**/.env.example
 certs

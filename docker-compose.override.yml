@@ -1,9 +1,0 @@
-# Local development: plain HTTP on :8080, no TLS/certs. Applied automatically by `docker compose`.
-# On the server, run with `docker compose -f docker-compose.yml ...` to skip this file.
-services:
-  nginx:
-    ports: !override
-      - "8080:80"
-    volumes:
-      - static:/static:ro
-      - ./deploy/nginx.local.conf:/etc/nginx/templates/default.conf.template:ro
