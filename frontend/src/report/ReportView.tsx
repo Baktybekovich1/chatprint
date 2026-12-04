@@ -18,6 +18,7 @@ import Night from "./sections/Night";
 import Overview from "./sections/Overview";
 import Response from "./sections/Response";
 import Volume from "./sections/Volume";
+import { useStoryExport } from "../share/useStoryExport";
 import type { Report } from "./types";
 
 export type ReportMode = "owner" | "public" | "demo";
@@ -45,6 +46,7 @@ const SECTIONS = [
 export default function ReportView({ report, mode }: { report: Report; mode: ReportMode }) {
   const { t, i18n } = useTranslation();
   const people = usePeople(report);
+  const story = useStoryExport(report);
   const { meta } = report;
   return (
     <article className="report" data-mode={mode}>
@@ -69,8 +71,9 @@ export default function ReportView({ report, mode }: { report: Report; mode: Rep
         ))}
       </nav>
       {SECTIONS.map(({ key, C }) => (
-        <C key={key} report={report} people={people} />
+        <C key={key} report={report} people={people} onExport={mode === "public" ? undefined : story.exportStory} />
       ))}
+      {story.host}
     </article>
   );
 }

@@ -4,12 +4,12 @@ import { personOf } from "../people";
 import { Card, Section } from "../ui";
 import type { SectionProps } from "./types";
 
-const ICONS: Record<string, string> = {
+export const AWARD_ICONS: Record<string, string> = {
   chatterbox: "💬", initiator: "🚀", speedrunner: "⚡", night_owl: "🦉", voice_king: "🎙️",
   reply_master: "↩️", emoji_lord: "😎", laugh_maker: "😂", sweetheart: "💖", caller: "📞",
 };
 
-export default function Awards({ report, people }: SectionProps) {
+export default function Awards({ report, people, onExport }: SectionProps) {
   const { t, i18n } = useTranslation();
   const awards = report.sections.awards ?? [];
   const fmt = (key: string, v: number) => (key === "speedrunner" ? fmtDuration(v, t) : fmtNumber(v, i18n.language));
@@ -25,7 +25,7 @@ export default function Awards({ report, people }: SectionProps) {
             return (
               <Card key={a.key}>
                 <div className="rp-award">
-                  <div className="rp-award-icon" aria-hidden>{ICONS[a.key] ?? "🏆"}</div>
+                  <div className="rp-award-icon" aria-hidden>{AWARD_ICONS[a.key] ?? "🏆"}</div>
                   <div className="rp-award-title">{t(`awards.${a.key}.title`, { defaultValue: a.key })}</div>
                   {desc && <div className="rp-hint">{desc}</div>}
                   {winner ? (
@@ -35,6 +35,11 @@ export default function Awards({ report, people }: SectionProps) {
                     </>
                   ) : (
                     <div className="rp-award-winner">{t("report.awards.tie")}</div>
+                  )}
+                  {onExport && (
+                    <button type="button" className="btn rp-dl" onClick={() => onExport({ award: a.key }, `chatprint-${a.key}.png`)}>
+                      {t("share.downloadAward")}
+                    </button>
                   )}
                 </div>
               </Card>

@@ -378,7 +378,24 @@
     }
   },
   "share": {
-    "title": "Share"
+    "title": "Share",
+    "enabled": "Link enabled",
+    "url": "Report link",
+    "copy": "Copy",
+    "copied": "Copied",
+    "showAs": "Show as",
+    "hideName": "Hide name",
+    "save": "Save",
+    "saved": "Saved",
+    "saving": "Saving…",
+    "consent": "The other participant has not given consent — think before you share",
+    "tokenAfterSave": "The link appears after saving",
+    "link_disabled": "This link is disabled or does not exist",
+    "cta": "Analyze your own chat",
+    "downloadSummary": "Download summary image",
+    "downloadAward": "Download",
+    "exporting": "Preparing the image…",
+    "slogan": "The fingerprint of your chat"
   },
   "errors": {
     "not_json": "This file does not look like a Telegram JSON export",

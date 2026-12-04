@@ -1,15 +1,18 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
+import type { Version } from "../api/hooks";
 import { api, ApiError } from "../api/client";
 import ReportView from "../report/ReportView";
 import type { Report } from "../report/types";
+import SharePanel from "../share/SharePanel";
 
 interface VersionResponse {
   status: "pending" | "processing" | "done" | "failed";
   stage?: string | null;
   error_code?: string | null;
   data?: Report | null;
+  share?: Version["share"];
 }
 
 export default function ReportPage() {
@@ -34,5 +37,10 @@ export default function ReportPage() {
   if (!data) return <p>{t("common.loading")}</p>;
   if (data.status === "failed") return <p>{t(`errors.${data.error_code ?? "internal"}`)}</p>;
   if (data.status !== "done" || !data.data) return <p>{t("report.notReady")}</p>;
-  return <ReportView report={data.data} mode="owner" />;
+  return (
+    <>
+      <SharePanel key={`${versionId}-${data.share?.token ?? ""}`} version={{ id: versionId!, ...data } as Version} />
+      <ReportView report={data.data} mode="owner" />
+    </>
+  );
 }

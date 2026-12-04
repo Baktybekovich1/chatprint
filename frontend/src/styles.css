@@ -147,3 +147,15 @@ h2 { font-size: 1.4rem; margin: 0 0 0.5em; }
 .version-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .badge { font-size: 0.8rem; padding: 2px 8px; border-radius: 999px; background: var(--surface-2, rgba(128,128,128,.2)); }
 .badge-failed { color: var(--danger, #e5484d); }
+.public-cta { display: flex; justify-content: center; margin: 32px 0 16px; } .stack { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+
+/* share panel */
+.share-panel { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+.share-panel input:not([type="checkbox"]) {
+  flex: 1; min-width: 0; background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 12px; padding: 8px 12px; font: inherit;
+}
+.share-panel .btn-primary { align-self: flex-start; }
+.share-row { display: flex; align-items: center; gap: 8px; }
+.share-person { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.share-person > input { flex: 1 1 200px; }

@@ -242,7 +242,7 @@ test("renders all section headings from demo fixture", () => {
 - `PublicReport` — `GET /api/public/:token` → `ReportView mode="public"` (без панели шеринга) + CTA «Проанализируй свою переписку» → `/`; 404 → страница `share.link_disabled` + CTA.
 - В отчёте владельца: кнопки «Скачать картинку итога» и «Скачать» на каждой карточке награды.
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```ts
 test("share panel sends aliases with hidden name as null", async () => {
@@ -254,7 +254,7 @@ test("public page 404 shows link-disabled message", async () => {
 test("public page has no share panel", async () => { /* 200 → no element with role region name t("share.title") */ });
 ```
 
-- [ ] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
-- [ ] **Step 5: Manual check** — скачать карточку итога и одну награду с `/demo`: PNG 1080×1920, шрифты и эмодзи отрисованы.
-- [ ] **Step 6: Full suite** `npm test` → PASS; `npm run build` → без ошибок TypeScript.
-- [ ] **Step 7: Commit** `feat(web): sharing, public report, story cards`
+- [x] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
+- [x] **Step 5: Manual check** — скачать карточку итога и одну награду с `/demo`: PNG 1080×1920, шрифты и эмодзи отрисованы.
+- [x] **Step 6: Full suite** `npm test` → PASS; `npm run build` → без ошибок TypeScript.
+- [x] **Step 7: Commit** `feat(web): sharing, public report, story cards`
