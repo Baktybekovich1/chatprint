@@ -24,3 +24,4 @@ certs/
 .idea/
 .vscode/
 .DS_Store
+*.tsbuildinfo

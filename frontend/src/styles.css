@@ -1,0 +1,74 @@
+/* Theme foundation: CSS variables for dark/light, toggled via data-theme on <html>. */
+:root {
+  color-scheme: dark;
+  --bg: #0e0f13;
+  --surface: #181a21;
+  --surface-2: #21242d;
+  --text: #f3f4f7;
+  --text-muted: #9aa0ad;
+  --border: #2b2f3a;
+  --accent: #7c6cff;
+  --p1: #ff7a59; /* participant 1 */
+  --p2: #2fc4b2; /* participant 2 */
+  --radius: 20px;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #f5f6fa;
+    --surface: #ffffff;
+    --surface-2: #eef0f6;
+    --text: #15171c;
+    --text-muted: #5f6675;
+    --border: #e1e4ec;
+    --accent: #5a48f0;
+    --p1: #e8542d;
+    --p2: #0f9f8e;
+    --shadow: 0 8px 28px rgba(30, 40, 80, 0.1);
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f6fa;
+  --surface: #ffffff;
+  --surface-2: #eef0f6;
+  --text: #15171c;
+  --text-muted: #5f6675;
+  --border: #e1e4ec;
+  --accent: #5a48f0;
+  --p1: #e8542d;
+  --p2: #0f9f8e;
+  --shadow: 0 8px 28px rgba(30, 40, 80, 0.1);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: hidden; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+a { color: var(--accent); }
+h1 { font-size: clamp(1.8rem, 6vw, 3rem); line-height: 1.15; margin: 0 0 0.5em; }
+h2 { font-size: 1.4rem; margin: 0 0 0.5em; }
+
+.app-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 16px; border-bottom: 1px solid var(--border);
+}
+.app-header .brand { font-weight: 700; color: var(--text); text-decoration: none; }
+.app-header .tools { display: flex; align-items: center; gap: 8px; }
+.app-main { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+}
+.btn, .lang-switcher button, .theme-toggle {
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 999px; padding: 6px 12px; cursor: pointer; font: inherit;
+}
+.lang-switcher { display: flex; gap: 4px; }
+.lang-switcher button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.big-number { font-size: clamp(2.2rem, 10vw, 4rem); font-weight: 800; line-height: 1; }

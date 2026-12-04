@@ -68,7 +68,7 @@ backend/scripts/make_demo_report.py              # writes frontend/src/test/fixt
   - `vite.config.ts`: dev-proxy `/api → http://localhost:8000`.
   - `make_demo_report.py [--messages N] [--export-only]`: по умолчанию строит правдоподобный чат на ~3000 сообщений за 6 месяцев; `--export-only` печатает в stdout сам JSON-экспорт (для нагрузочной проверки в Плане 4) и ничего не анализирует. (смесь ru/ky/en, эмодзи, голосовые, звонки, реакции, реплаи) через `tests/engine/factory`-подобные билдеры, прогоняет `engine.run_all`, пишет JSON в оба пути. Имена участников: «Бакыт» и «Айгуль».
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```ts
 // src/i18n.test.ts
@@ -91,10 +91,10 @@ test("sends csrf header and parses error code", async () => {
 });
 ```
 
-- [ ] **Step 2: Run** `npm test` → FAIL.
-- [ ] **Step 3: Implement.** Ключи локалей с самого начала разбить на `common.*`, `landing.*`, `upload.*`, `processing.*`, `reports.*`, `report.*` (включая `report.sections.<key>.title`), `share.*`, `errors.*`, `awards.<key>.{title,desc}`. Кыргызский текст — исполнитель пишет черновой перевод, владелец вычитает.
-- [ ] **Step 4: Run** `npm test` → PASS; `python backend/scripts/make_demo_report.py` → файлы созданы.
-- [ ] **Step 5: Commit** `feat(web): scaffold, i18n, api client, demo report`
+- [x] **Step 2: Run** `npm test` → FAIL.
+- [x] **Step 3: Implement.** Ключи локалей с самого начала разбить на `common.*`, `landing.*`, `upload.*`, `processing.*`, `reports.*`, `report.*` (включая `report.sections.<key>.title`), `share.*`, `errors.*`, `awards.<key>.{title,desc}`. Кыргызский текст — исполнитель пишет черновой перевод, владелец вычитает.
+- [x] **Step 4: Run** `npm test` → PASS; `python backend/scripts/make_demo_report.py` → файлы созданы.
+- [x] **Step 5: Commit** `feat(web): scaffold, i18n, api client, demo report`
 
 ---
 

@@ -1,0 +1,115 @@
+{
+  "common": {
+    "appName": "Chatprint",
+    "loading": "Loading…",
+    "back": "Back",
+    "retry": "Retry",
+    "language": "Language",
+    "theme": "Theme",
+    "themeToggle": "Toggle theme",
+    "signOut": "Sign out",
+    "myReports": "My reports",
+    "notFound": "Page not found",
+    "toHome": "Back to home"
+  },
+  "landing": {
+    "title": "The fingerprint of your chat",
+    "subtitle": "Upload a Telegram chat export and see how you really talk",
+    "demo": "See an example",
+    "start": "Get started"
+  },
+  "upload": {
+    "title": "Upload a chat"
+  },
+  "processing": {
+    "title": "Processing your chat"
+  },
+  "reports": {
+    "title": "My reports"
+  },
+  "report": {
+    "title": "Report",
+    "participant": "Participant {{n}}",
+    "sections": {
+      "overview": {
+        "title": "Overview"
+      },
+      "volume": {
+        "title": "Volume"
+      },
+      "activity": {
+        "title": "Activity"
+      },
+      "words": {
+        "title": "Words"
+      },
+      "media": {
+        "title": "Media"
+      },
+      "calls": {
+        "title": "Calls"
+      }
+    }
+  },
+  "share": {
+    "title": "Share"
+  },
+  "errors": {
+    "not_json": "This file does not look like a Telegram JSON export",
+    "full_account_export": "This is a full account export — pick a single chat",
+    "unsupported_chat_type": "This chat type is not supported",
+    "group_not_supported_yet": "Group chats are not supported yet",
+    "empty_chat": "The chat has too few messages",
+    "too_large": "The file is too large",
+    "busy": "The server is busy, please try again shortly",
+    "daily_limit": "Daily upload limit reached",
+    "no_file": "No file selected",
+    "timeout": "Processing took too long",
+    "internal": "Something went wrong",
+    "invalid_token": "This link is not valid",
+    "not_ready": "The report is not ready yet",
+    "bad_alias": "Invalid link address"
+  },
+  "awards": {
+    "chatterbox": {
+      "title": "Chatterbox",
+      "desc": "Sent the most messages"
+    },
+    "initiator": {
+      "title": "Initiator",
+      "desc": "Started conversations more often"
+    },
+    "speedrunner": {
+      "title": "Speedrunner",
+      "desc": "Replies the fastest"
+    },
+    "night_owl": {
+      "title": "Night owl",
+      "desc": "Writes at night most"
+    },
+    "reply_master": {
+      "title": "Reply master",
+      "desc": "Replies to messages most"
+    },
+    "laugh_maker": {
+      "title": "Comedian",
+      "desc": "Makes the other laugh most"
+    },
+    "emoji_lord": {
+      "title": "Emoji king",
+      "desc": "Used the most emoji"
+    },
+    "voice_king": {
+      "title": "Voice lover",
+      "desc": "Sent the most voice messages"
+    },
+    "caller": {
+      "title": "Caller",
+      "desc": "Calls more often"
+    },
+    "sweetheart": {
+      "title": "Sweetheart",
+      "desc": "Most tender words"
+    }
+  }
+}
