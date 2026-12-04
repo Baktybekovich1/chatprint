@@ -146,7 +146,7 @@ def test_delete_account(client_auth, user):
 - Ошибки: нет файла → 400 `{"code": "no_file"}`; > 500 МБ → 413 `{"code": "too_large"}`; есть версия этого пользователя в `pending|processing` → 429 `{"code": "busy"}`; ≥ 20 версий за 24 ч → 429 `{"code": "daily_limit"}`.
 - Файл сохраняется как `UPLOAD_DIR/<uuid>.json` (переместить `TemporaryUploadedFile` через `shutil.move(f.temporary_file_path(), ...)`, для in-memory — записать чанками).
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```python
 from unittest.mock import patch
@@ -181,8 +181,8 @@ def test_too_large(task, client_auth, settings_tmp_upload, monkeypatch):
     assert r.status_code == 413 and r.json() == {"code": "too_large"}
 ```
 
-- [ ] **Step 2: FAIL** → **Step 3: Implement** (+ `makemigrations reports`) → **Step 4: PASS.**
-- [ ] **Step 5: Commit** `feat(api): report models and upload endpoint`
+- [x] **Step 2: FAIL** → **Step 3: Implement** (+ `makemigrations reports`) → **Step 4: PASS.**
+- [x] **Step 5: Commit** `feat(api): report models and upload endpoint`
 
 ---
 
