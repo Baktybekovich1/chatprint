@@ -1,8 +1,9 @@
 from django.conf import settings
 from django.contrib.auth import get_user_model, login, logout
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.http import HttpResponse
 from django.middleware.csrf import get_token
+from google.auth.exceptions import TransportError
 from google.auth.transport import requests as google_requests
 from google.oauth2 import id_token
 from rest_framework.authentication import SessionAuthentication
@@ -50,12 +51,23 @@ def _google_login(request):
         info = verify_google_token(credential)
     except ValueError:
         return _invalid_token()
+    except TransportError:
+        return Response({"code": "internal"}, status=503)
     sub = info.get("sub")
     email = info.get("email")
     if info.get("email_verified") is not True or not sub or not email:
         return _invalid_token()
     name = info.get("given_name") or info.get("name") or email.split("@")[0]
 
+    try:
+        user = _get_or_create_user(sub, email, name)
+    except IntegrityError:
+        return _invalid_token()
+    login(request, user, backend="django.contrib.auth.backends.ModelBackend")
+    return Response(_user_payload(user))
+
+
+def _get_or_create_user(sub, email, name):
     with transaction.atomic():
         user = User.objects.filter(google_sub=sub).first()
         if user is None:
@@ -69,8 +81,7 @@ def _google_login(request):
         user.email = email
         user.first_name = name
         user.save()
-    login(request, user, backend="django.contrib.auth.backends.ModelBackend")
-    return Response(_user_payload(user))
+    return user
 
 
 @api_view(["POST"])

@@ -26,16 +26,22 @@ def analyze_version(version_id: str) -> None:
     # Updates go through .update() so the polling API sees them mid-run.
     qs = ReportVersion.objects.filter(pk=version.pk)
     path = version.upload_path
+    stage = "parse"
     try:
         with open(path, "rb") as f:
             chat = parse_export(f)
         chat_obj, _ = Chat.objects.get_or_create(
             owner=version.owner,
             tg_chat_id=chat.chat_id,
-            defaults={"title": chat.name},
+            defaults={"title": (chat.name or "")[:200]},
         )
         qs.update(chat=chat_obj)
-        report = run_all(chat, on_stage=lambda stage: qs.update(stage=stage))
+        def on_stage(s):
+            nonlocal stage
+            stage = s
+            qs.update(stage=s)
+
+        report = run_all(chat, on_stage=on_stage)
         meta = report["meta"]
         qs.update(
             status="done",
@@ -49,9 +55,9 @@ def analyze_version(version_id: str) -> None:
     except SoftTimeLimitExceeded:
         logger.error("analyze_version timed out for %s", version.pk)
         qs.update(status="failed", error_code="timeout")
-    except Exception:
-        # Never log message text; the traceback only.
-        logger.exception("analyze_version failed for %s", version.pk)
+    except Exception as e:
+        # No traceback: it may carry words from the chat.
+        logger.error("analysis failed: version=%s stage=%s error=%s", version.pk, stage, type(e).__name__)
         qs.update(status="failed", error_code="internal")
     finally:
         try:

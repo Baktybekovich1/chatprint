@@ -1,3 +1,4 @@
+import json
 import pathlib
 
 FIX = pathlib.Path(__file__).parent / "fixtures" / "small_export.json"
@@ -95,3 +96,24 @@ def test_soft_time_limit(user, tmp_path, monkeypatch):
     v.refresh_from_db()
     assert v.status == "failed" and v.error_code == "timeout"
     assert not (tmp_path / "u.json").exists() and v.upload_path == ""
+
+
+def test_unexpected_error_logs_no_traceback(user, tmp_path, monkeypatch, caplog):
+    from reports import tasks
+
+    monkeypatch.setattr(tasks, "run_all", lambda *a, **k: 1 / 0)
+    v = make_version(user, tmp_path)
+    tasks.analyze_version(str(v.pk))
+    rec = [r for r in caplog.records if "analysis failed" in r.getMessage()]
+    assert rec and "ZeroDivisionError" in rec[0].getMessage() and rec[0].exc_info is None
+
+
+def test_long_chat_name_truncated_in_title(user, tmp_path):
+    from reports.tasks import analyze_version
+
+    data = json.loads(FIX.read_bytes())
+    data["name"] = "N" * 300
+    v = make_version(user, tmp_path, json.dumps(data).encode())
+    analyze_version(str(v.pk))
+    v.refresh_from_db()
+    assert v.status == "done" and len(v.chat.title) == 200

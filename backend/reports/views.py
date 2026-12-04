@@ -142,12 +142,14 @@ def version_share(request, pk):
     enabled = body.get("enabled")
     if not isinstance(enabled, bool):
         return Response({"code": "bad_request"}, status=400)
-    aliases = _valid_aliases(body.get("aliases", {}), v.data)
-    if aliases is None:
-        return Response({"code": "bad_alias"}, status=400)
     share, _ = ShareLink.objects.get_or_create(version=v)
     share.enabled = enabled
-    share.aliases = aliases
+    # A missing "aliases" key keeps the stored ones; an explicit {} clears them.
+    if "aliases" in body:
+        aliases = _valid_aliases(body["aliases"], v.data)
+        if aliases is None:
+            return Response({"code": "bad_alias"}, status=400)
+        share.aliases = aliases
     share.save(update_fields=["enabled", "aliases"])
     return Response({"enabled": share.enabled, "token": str(share.token), "aliases": share.aliases})
 
@@ -162,7 +164,8 @@ def public_report(request, token):
     )
     data = apply_aliases(share.version.data, share.aliases)
     data["meta"].pop("chat_id", None)
-    # A hidden participant could be identifiable via the chat name, so drop it.
-    if any(a is None for a in share.aliases.values()):
+    # Renaming or hiding a participant must also hide the chat name (usually the other person's name).
+    original = {p.get("id"): p.get("name") for p in share.version.data["meta"]["participants"]}
+    if any(a is None or a != original.get(pid) for pid, a in share.aliases.items()):
         data["meta"]["chat_name"] = None
     return Response({"data": data})

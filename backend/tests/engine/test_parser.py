@@ -90,3 +90,19 @@ def test_missing_message_fields_are_not_json(drop):
     with pytest.raises(ExportError) as e:
         parse_export(io.BytesIO(payload))
     assert e.value.code == "not_json"
+
+
+def test_non_int_reply_to_is_dropped():
+    from engine import run_all
+    msgs = [msg(A, "2024-01-01T10:00:00", "x", reply_to_message_id=[1, 2]),
+            msg(B, "2024-01-01T10:01:00", "y", reply_to_message_id=True)] * 10
+    c = chat(msgs)
+    assert all(m.reply_to is None for m in c.messages)
+    run_all(c)
+
+
+def test_non_numeric_header_id_is_not_json():
+    payload = export([msg(A, "2024-01-01T10:00:00", "x")] * 20, chat_id="abc")
+    with pytest.raises(ExportError) as e:
+        parse_export(io.BytesIO(payload))
+    assert e.value.code == "not_json"

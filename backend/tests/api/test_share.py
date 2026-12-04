@@ -63,3 +63,40 @@ def test_public_hidden_participant_drops_chat_name(client_auth, client, user):
                             format="json").json()["token"]
     pub = client.get(f"/api/public/{token}").json()["data"]
     assert pub["meta"]["participants"][1]["name"] == "#2" and pub["meta"]["chat_name"] is None
+
+
+def _share(client_auth, v, body):
+    return client_auth.put(f"/api/versions/{v.pk}/share", body, format="json")
+
+
+def test_public_string_alias_drops_chat_name(client_auth, client, user):
+    from reports.models import ReportVersion
+    v = ReportVersion.objects.create(owner=user, status="done", data=DATA)
+    token = _share(client_auth, v, {"enabled": True, "aliases": {"user2": "Она"}}).json()["token"]
+    assert client.get(f"/api/public/{token}").json()["data"]["meta"]["chat_name"] is None
+
+
+def test_public_no_aliases_keeps_chat_name(client_auth, client, user):
+    from reports.models import ReportVersion
+    v = ReportVersion.objects.create(owner=user, status="done", data=DATA)
+    token = _share(client_auth, v, {"enabled": True, "aliases": {}}).json()["token"]
+    assert client.get(f"/api/public/{token}").json()["data"]["meta"]["chat_name"] == "Aiperi"
+
+
+def test_public_404_when_version_not_done(client_auth, client, user):
+    from reports.models import ReportVersion, ShareLink
+    v = ReportVersion.objects.create(owner=user, status="done", data=DATA)
+    token = _share(client_auth, v, {"enabled": True, "aliases": {}}).json()["token"]
+    ReportVersion.objects.filter(pk=v.pk).update(status="processing")
+    assert ShareLink.objects.get(version=v).enabled
+    assert client.get(f"/api/public/{token}").status_code == 404
+
+
+def test_share_put_without_aliases_keeps_them(client_auth, user):
+    from reports.models import ReportVersion
+    v = ReportVersion.objects.create(owner=user, status="done", data=DATA)
+    _share(client_auth, v, {"enabled": True, "aliases": {"user2": "Она"}})
+    r = _share(client_auth, v, {"enabled": False})
+    assert r.json()["aliases"] == {"user2": "Она"}
+    r = _share(client_auth, v, {"enabled": True, "aliases": {}})
+    assert r.json()["aliases"] == {}

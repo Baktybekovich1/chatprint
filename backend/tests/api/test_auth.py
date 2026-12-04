@@ -44,3 +44,18 @@ def test_google_login_enforces_csrf(db):
     assert r.status_code == 403
     assert c.get("/api/auth/csrf").status_code == 204
     assert "csrftoken" in c.cookies
+
+
+@patch("accounts.views.verify_google_token", return_value={**INFO, "sub": "g-2"})
+def test_google_login_integrity_error_is_invalid_token(_v, client, db):
+    from django.db import IntegrityError
+    with patch("accounts.views.User.save", side_effect=IntegrityError("dup")):
+        r = client.post("/api/auth/google", {"credential": "t"}, content_type="application/json")
+    assert r.status_code == 400 and r.json() == {"code": "invalid_token"}
+
+
+def test_google_login_transport_error_is_503(client, db):
+    from google.auth.exceptions import TransportError
+    with patch("accounts.views.verify_google_token", side_effect=TransportError("down")):
+        r = client.post("/api/auth/google", {"credential": "t"}, content_type="application/json")
+    assert r.status_code == 503 and r.json() == {"code": "internal"}

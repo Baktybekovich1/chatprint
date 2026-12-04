@@ -113,6 +113,10 @@ def _iter_messages(fp: BinaryIO, header: dict):
         raise ExportError("not_json")
 
 
+def _reply_id(v):
+    return v if isinstance(v, int) and not isinstance(v, bool) else None
+
+
 def parse_export(fp: BinaryIO) -> ParsedChat:
     header: dict = {}
     names: dict[str, str] = {}
@@ -148,7 +152,7 @@ def parse_export(fp: BinaryIO) -> ParsedChat:
             messages.append(Message(
                 id=int(m["id"]), author=author, ts=datetime.fromisoformat(m["date"]),
                 text=text, lemmas=lemmas(text),
-                reply_to=m.get("reply_to_message_id"),
+                reply_to=_reply_id(m.get("reply_to_message_id")),
                 edited="edited" in m,
                 forwarded_from=m.get("forwarded_from"),
                 media=_media(m),
@@ -161,13 +165,17 @@ def parse_export(fp: BinaryIO) -> ParsedChat:
             AttributeError) as e:
         raise ExportError("not_json") from e
     _check_type(header.get("type"))
+    try:
+        chat_id = int(header.get("id", 0))
+    except (ValueError, TypeError, OverflowError) as e:
+        raise ExportError("not_json") from e
     if len(order) > MAX_PARTICIPANTS:
         raise ExportError("group_not_supported_yet")
     if len(messages) < MIN_MESSAGES:
         raise ExportError("empty_chat")
     messages.sort(key=lambda x: (x.ts, x.id))
     return ParsedChat(
-        chat_id=int(header.get("id", 0)), name=str(header.get("name") or ""),
+        chat_id=chat_id, name=str(header.get("name") or ""),
         chat_type=str(header.get("type") or ""),
         participants=[Participant(a, names[a] or DELETED_NAME) for a in order],
         messages=messages, calls=calls)

@@ -113,3 +113,19 @@ CELERY_BEAT_SCHEDULE = {
 }
 # UPLOAD_DIR is created lazily (and mounted as a volume in deploy), so it may not exist at check time.
 SILENCED_SYSTEM_CHECKS = ["files.E001"]
+
+# Console logging only; never log request bodies or tracebacks carrying chat text.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {"plain": {"format": "%(asctime)s %(levelname)s %(name)s %(message)s"}},
+    "handlers": {"console": {"class": "logging.StreamHandler", "formatter": "plain"}},
+    "root": {"handlers": ["console"], "level": "INFO"},
+    "loggers": {
+        "django": {"level": "WARNING"},
+        "django.request": {"level": "ERROR"},
+        "reports": {"level": "INFO"},
+        "accounts": {"level": "INFO"},
+        "celery": {"level": "INFO"},
+    },
+}
