@@ -13,10 +13,33 @@ def per_pid(ctx: Context, default: Any = 0) -> dict[str, Any]:
 
 
 # Imported at the bottom to avoid a circular import (modules import per_pid from here).
-from engine.analyzers import volume, initiative, response  # noqa: E402
+from engine.analyzers import (  # noqa: E402
+    activity, affection, awards, calls, contagious, dynamics, emoji_, initiative, laughter, media,
+    night, radar, reactions, records, replies, response, style, volume, words)
 
+# Spec §6.3 order; keys are the report section keys.
 BASE_ANALYZERS: dict[str, Callable[[Context], dict]] = {
     "volume": volume.analyze,
     "initiative": initiative.analyze,
     "response": response.analyze,
+    "activity": activity.analyze,
+    "night": night.analyze,
+    "words": words.analyze,
+    "contagious": contagious.analyze,
+    "emoji": emoji_.analyze,
+    "laughter": laughter.analyze,
+    "affection": affection.analyze,
+    "style": style.analyze,
+    "media": media.analyze,
+    "calls": calls.analyze,
+    "reactions": reactions.analyze,
+    "replies": replies.analyze,
+    "dynamics": dynamics.analyze,
+    "records": records.analyze,
+}
+
+# Derived from the finished sections: derive(sections, pids).
+DERIVED_ANALYZERS: dict[str, Callable[[dict, list[str]], Any]] = {
+    "awards": awards.derive,
+    "radar": radar.derive,
 }

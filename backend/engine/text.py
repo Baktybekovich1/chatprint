@@ -28,7 +28,7 @@ _RAW_STOPWORDS = (
 KY_COMMON = _read_words("ky_common.txt")
 
 LAUGH_RE = re.compile(
-    r"(?:а?х[аеи]){2,}|ха{2,}|\b(?:lol|lmao|kek)\b|(?:ha){2,}|😂|🤣|\){3,}",
+    r"(?:а?х[аеи]){2,}|(?:ах){2,}|ха{2,}|\b(?:lol|lmao|kek)\b|(?:ha){2,}|😂|🤣|\){3,}",
     re.IGNORECASE,
 )
 
