@@ -38,6 +38,12 @@ LAUGH = ["ахах", "хахаха", "ахахах очень смешно", "к
 EMOJI = ["😂", "❤", "😍", "🔥", "👍", "😘", "🥺", "😅"]
 REACT = ["❤", "👍", "😂", "🔥", "😍"]
 STICKERS = ["😂", "❤", "😴", "🥰", "😎"]
+PERSONAL = {A: ["кароче", "братан", "го"], B: ["жаным", "ой", "капец"]}
+AFFECTION = ["люблю тебя ❤", "скучаю по тебе", "сагындым сени", "целую 😘", "ты лучшая"]
+# Reply-gap pools (seconds): Aigul answers fast, Bakyt slower with a long tail.
+GAPS = {A: [90, 240, 400, 480, 600, 600, 900, 1500, 3600, 7200],
+        B: [10, 20, 30, 45, 60, 60, 90, 120, 240, 900]}
+FWD = {A: ["Новости KG", "Мемы дня"], B: ["Рецепты", "Кино и сериалы", "Мемы дня"]}
 LINKS = ["https://youtube.com/watch?v=abc", "https://instagram.com/p/xyz",
          "https://www.tiktok.com/@a/video/1", "https://news.example.org/story"]
 
@@ -69,8 +75,16 @@ def build_export(total: int, seed: int = 42) -> bytes:
             t = rng.choice(LAUGH)
         else:
             t = rng.choice(RU) + " " + rng.choice(EMOJI)
+        if author == B and rng.random() < 0.12:
+            t = rng.choice(LAUGH)  # Aigul laughs more
+        if author == A and rng.random() < 0.10:
+            t += " " + rng.choice(EMOJI) + rng.choice(EMOJI)  # Bakyt uses emoji
         if rng.random() < 0.15:
             t += " " + rng.choice(EMOJI)
+        if rng.random() < 0.07:
+            t += " " + rng.choice(PERSONAL[author])
+        if rng.random() < (0.05 if author == B else 0.015):
+            t = rng.choice(AFFECTION)
         # Contagious slang: Bakyt coins it early, Aigul adopts it much later.
         if author == A and rng.random() < 0.06:
             t += " " + SLANG
@@ -87,12 +101,15 @@ def build_export(total: int, seed: int = 42) -> bytes:
             n_today = int(n_today * 2.2)  # busy days -> records
         if n_today == 0:
             continue
-        first = A if rng.random() < 0.55 else B
+        first = B if rng.random() < 0.68 else A  # Aigul starts most chats
         # one to three sessions per day
         sessions = rng.choice([1, 1, 2, 3])
         per_session = max(1, n_today // sessions)
         hours = sorted(rng.sample(range(8, 23), sessions))
-        if rng.random() < 0.12:
+        if first == A and rng.random() < 0.35:  # Bakyt is the night owl
+            hours[0] = rng.choice([0, 1, 2, 3, 23])
+            hours.sort()
+        elif rng.random() < 0.03:
             hours[0] = rng.choice([0, 1, 2, 3])  # night chat
             hours.sort()
         for si, h in enumerate(hours):
@@ -100,28 +117,34 @@ def build_export(total: int, seed: int = 42) -> bytes:
             author = first if si == 0 else rng.choice([A, B])
             last_id = None
             for _ in range(per_session):
-                ts += timedelta(seconds=rng.choice([20, 45, 90, 180, 400, 900, 1800]))
                 if rng.random() < 0.7:
                     author = other(author)
+                if ts.hour < 5 and rng.random() < 0.6:
+                    author = A  # Bakyt dominates night chats
+                ts += timedelta(seconds=rng.choice(GAPS[author]))
                 r = rng.random()
                 extra: dict = {}
                 text = ""
-                if r < 0.05:
+                vr = 0.09 if author == B else 0.02
+                sr = 0.12 if author == B else 0.01
+                if r < vr:
                     extra = {"media_type": "voice_message", "duration_seconds": rng.randrange(3, 90)}
-                elif r < 0.07:
+                elif r < vr + 0.02:
                     extra = {"media_type": "video_message", "duration_seconds": rng.randrange(3, 40)}
-                elif r < 0.12:
+                elif r < vr + 0.02 + sr:
                     extra = {"media_type": "sticker", "sticker_emoji": rng.choice(STICKERS)}
-                elif r < 0.14:
+                elif r < vr + sr + 0.04:
                     extra = {"media_type": "animation"}
-                elif r < 0.18:
+                elif r < vr + sr + 0.08:
                     extra = {"photo": "photos/p.jpg"}
-                elif r < 0.20:
+                elif r < vr + sr + 0.10:
                     url = rng.choice(LINKS)
                     text = [rng.choice(RU) + " ", {"type": "link", "text": url}]
                     extra = {"text_entities": [{"type": "link", "text": url}]}
                 else:
                     text = text_for(author, day)
+                if text and rng.random() < 0.02:
+                    extra["forwarded_from"] = rng.choice(FWD[author])
                 if last_id and rng.random() < 0.10:
                     extra["reply_to_message_id"] = last_id
                 if rng.random() < 0.03:
@@ -135,7 +158,7 @@ def build_export(total: int, seed: int = 42) -> bytes:
                 last_id = m["id"]
         # calls: roughly every third day
         if day % 3 == 0:
-            caller = rng.choice([A, B])
+            caller = A if rng.random() < 0.7 else B
             cts = START + timedelta(days=day, hours=rng.randrange(9, 23), minutes=rng.randrange(60))
             missed = rng.random() < 0.3
             counter[0] += 1
