@@ -20,13 +20,14 @@ export default function Awards({ report, people }: SectionProps) {
       ) : (
         <div className="rp-grid-2">
           {awards.map((a) => {
+            const desc = t(`awards.${a.key}.desc`, { defaultValue: "" });
             const winner = a.winner != null ? personOf(people, a.winner) : null;
             return (
               <Card key={a.key}>
                 <div className="rp-award">
                   <div className="rp-award-icon" aria-hidden>{ICONS[a.key] ?? "🏆"}</div>
                   <div className="rp-award-title">{t(`awards.${a.key}.title`, { defaultValue: a.key })}</div>
-                  <div className="rp-hint">{t(`awards.${a.key}.desc`, { defaultValue: "" })}</div>
+                  {desc && <div className="rp-hint">{desc}</div>}
                   {winner ? (
                     <>
                       <div className="rp-award-winner" style={{ color: winner.color }}>{winner.name}</div>

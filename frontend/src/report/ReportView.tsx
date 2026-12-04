@@ -22,7 +22,7 @@ import type { Report } from "./types";
 
 export type ReportMode = "owner" | "public" | "demo";
 
-// Section order follows spec section 8; 
+// Section order follows spec section 8.
 const SECTIONS = [
   { key: "overview", C: Overview },
   { key: "volume", C: Volume },

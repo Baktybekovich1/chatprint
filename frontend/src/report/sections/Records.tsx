@@ -9,7 +9,8 @@ export default function Records({ report, people }: SectionProps) {
   const lng = i18n.language;
   const ls = r.longest_session;
   const peak = r.peak_hour;
-  const peakDate = peak?.hour_start ? new Date(peak.hour_start.length === 10 ? peak.hour_start + "T00:00:00" : peak.hour_start) : null;
+  // Hour is sliced from "YYYY-MM-DDTHH:..." so no timezone conversion can shift it.
+  const peakHour = peak?.hour_start?.slice(11, 13) ?? "";
   return (
     <Section id="records" title={t("report.sections.records.title")}>
       <div className="rp-tiles">
@@ -33,14 +34,14 @@ export default function Records({ report, people }: SectionProps) {
             />
           );
         })}
-        {peak && peakDate && !Number.isNaN(peakDate.getTime()) && (
+        {peak && /^\d{2}$/.test(peakHour) && (
           <Tile
             icon="🔥"
             label={t("report.records.peak")}
             value={t("report.records.peakValue", { n: fmtNumber(peak.count, lng) })}
             hint={t("report.records.peakHint", {
               date: fmtDate(peak.hour_start, lng),
-              time: `${String(peakDate.getHours()).padStart(2, "0")}:00`,
+              time: `${peakHour}:00`,
             })}
           />
         )}

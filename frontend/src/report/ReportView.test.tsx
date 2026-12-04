@@ -82,3 +82,12 @@ test("empty lists and nulls do not crash the new sections", () => {
   render(<ReportView report={r} mode="owner" />);
   expect(screen.getByRole("heading", { name: t("report.sections.dynamics.title") })).toBeInTheDocument();
 });
+
+test("media grid labels per-person numbers with participant names", () => {
+  render(<ReportView report={fixture as unknown as Report} mode="owner" />);
+  const media = document.getElementById("sec-media")!;
+  const grid = media.querySelector(".rp-tiles")!.closest(".rp-card")!;
+  expect(grid.textContent).toContain("Бакыт");
+  expect(grid.textContent).toContain("Айгуль");
+  expect(grid.querySelector(".rp-nums")!.textContent).toMatch(/Б\s*\d/);
+});

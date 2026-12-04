@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { fmtDuration, fmtNumber } from "../format";
-import { Card, PeopleColumns, Section, Tile, TopList } from "../ui";
+import { Card, Legend, PeopleColumns, Section, Tile, TopList } from "../ui";
 import type { SectionProps } from "./types";
 
 const GRID = [
@@ -17,11 +17,12 @@ export default function Media({ report, people }: SectionProps) {
   return (
     <Section id="media" title={t("report.sections.media.title")}>
       <Card title={t("report.media.grid")}>
+        <Legend people={people} />
         <div className="rp-tiles">
           {GRID.map(([k, icon]) => (
             <Tile key={k} icon={icon} label={t(`report.media.${k}`)}>
               <div className="rp-nums">
-                {people.map((p) => <span key={p.pid} style={{ color: p.color }}>{n(m[k][p.pid])}</span>)}
+                {people.map((p) => <span key={p.pid} style={{ color: p.color }}>{Array.from(p.name)[0]} {n(m[k][p.pid])}</span>)}
               </div>
             </Tile>
           ))}

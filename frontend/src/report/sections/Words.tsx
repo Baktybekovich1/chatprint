@@ -54,7 +54,7 @@ export default function Words({ report, people }: SectionProps) {
             );
           })}
         </div>
-        <button type="button" className="rp-linkbtn" onClick={() => setExpanded((v) => !v)}>
+        <button type="button" className="rp-linkbtn" aria-expanded={expanded} onClick={() => setExpanded((v) => !v)}>
           {expanded ? t("report.words.showLess") : t("report.words.showMore")}
         </button>
       </Card>
