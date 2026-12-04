@@ -55,3 +55,15 @@ def test_stopwords_match_normalized_english_forms():
 def test_lexicon_matches_normalized_english_forms():
     assert matches("thanks", normalize_word("thanks"))
     assert matches("miss", normalize_word("missing"))
+
+
+def test_laugh_ahah_not_inside_words():
+    for t in ["страхах", "монахах"]:
+        assert not is_laugh(t), t
+    for t in ["ахах", "ахахах", "ахаха", "АХАХ", "ну ахах"]:
+        assert is_laugh(t), t
+
+
+def test_url_tokens_are_stopwords():
+    left = [l for l in lemmas("https www example com") if not is_stop(l)]
+    assert left == ["example"]
