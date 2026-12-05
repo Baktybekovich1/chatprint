@@ -1,0 +1,35 @@
+# Override for servers that already run a reverse proxy (nginx container) on 80/443.
+# Chatprint nginx publishes no host ports; the outer proxy reaches it as chatprint-nginx:80
+# over the external network chatprint_edge (docker network create chatprint_edge).
+# Enable via .env: COMPOSE_FILE=docker-compose.yml:deploy/docker-compose.shared-proxy.yml
+services:
+  nginx:
+    ports: !reset []
+    volumes:
+      - static:/static:ro
+      - ./deploy/nginx.inner.conf:/etc/nginx/templates/default.conf.template:ro
+    networks:
+      default: {}
+      chatprint_edge:
+        aliases:
+          - chatprint-nginx
+    mem_limit: 64m
+
+  web:
+    mem_limit: 400m
+
+  worker:
+    mem_limit: 1g
+
+  beat:
+    mem_limit: 200m
+
+  db:
+    mem_limit: 300m
+
+  redis:
+    mem_limit: 100m
+
+networks:
+  chatprint_edge:
+    external: true

@@ -27,7 +27,7 @@ curl -s localhost:8080/api/health     # {"ok": true}
 ## 1. Сервер
 
 - VPS: Ubuntu 24.04, не менее 2 vCPU, 4 ГБ RAM, 40 ГБ диска.
-- **Оперативная память.** Пик worker при разборе файла на 300 тысяч сообщений около 0,5 ГБ; для worker задан `mem_limit: 3g`, concurrency = 1 (один анализ за раз). Остальным сервисам (postgres, redis, 3 процесса gunicorn, nginx) нужно ещё около 1 ГБ. 4 ГБ RAM достаточно; на 2 ГБ рискуете получить OOM-kill во время анализа (при необходимости добавьте swap).
+- **Оперативная память.** Пик worker при разборе файла на 300 тысяч сообщений около 0,5 ГБ, на экспорте в 1,5 млн сообщений (270 МБ) около 1 ГБ; для worker задан `mem_limit: 3g`, concurrency = 1 (один анализ за раз). Остальным сервисам (postgres, redis, 3 процесса gunicorn, nginx) нужно ещё около 1 ГБ. 4 ГБ RAM достаточно; на 2 ГБ рискуете получить OOM-kill во время анализа (при необходимости добавьте swap).
 - **Диск.** Загруженный файл может быть до 500 МБ. Он лежит в томе `uploads` (`/data/uploads`) только на время анализа и после обработки удаляется; зависшие файлы чистит beat каждые 15 минут. Nginx не буферизует тело запроса на диск (`proxy_request_buffering off`), временные файлы Django тоже пишутся в `UPLOAD_DIR`. Оставляйте запас хотя бы на несколько одновременных загрузок (несколько ГБ свободного места) плюс место под базу и образы Docker.
 - Установите Docker Engine и compose plugin по официальной инструкции https://docs.docker.com/engine/install/ubuntu/ (репозиторий Docker, пакеты `docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin`). Проверка: `docker --version && docker compose version`.
 - Файрвол:
@@ -185,13 +185,16 @@ sudo tee /usr/local/bin/chatprint-backup.sh >/dev/null <<'SH'
 #!/bin/sh
 set -e
 cd /path/to/chatprint
-. ./.env
+# Переменные читаем из контейнера db: не нужно source-ить .env
+# (значения с пробелами, $ или # ломают `. ./.env`).
 OUT=/var/backups/chatprint/chatprint-$(date +%F).sql.gz
-docker compose exec -T db pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB" | gzip > "$OUT"
+docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" --clean --if-exists "$POSTGRES_DB"' | gzip > "$OUT"
 find /var/backups/chatprint -name 'chatprint-*.sql.gz' -mtime +7 -delete
 SH
 sudo chmod +x /usr/local/bin/chatprint-backup.sh
 ```
+
+(Если всё же нужен `.env` в shell, используйте `set -a; . ./.env; set +a` и только если в значениях нет пробелов и спецсимволов. Надёжнее читать переменные через `docker compose exec db env`.)
 
 Cron (`sudo crontab -e`, ежедневно в 03:15):
 
@@ -199,11 +202,15 @@ Cron (`sudo crontab -e`, ежедневно в 03:15):
 15 3 * * * /usr/local/bin/chatprint-backup.sh
 ```
 
-Хранение 7 дней обеспечивает строка с `find ... -mtime +7 -delete`. Проверьте вручную один раз: `sudo /usr/local/bin/chatprint-backup.sh && ls -lh /var/backups/chatprint`. Восстановление:
+Хранение 7 дней обеспечивает строка с `find ... -mtime +7 -delete`. Проверьте вручную один раз: `sudo /usr/local/bin/chatprint-backup.sh && ls -lh /var/backups/chatprint`.
+
+Восстановление: дамп сделан с `--clean --if-exists`, поэтому его можно лить и в работающую базу (объекты пересоздаются), и в пустую. Значения `POSTGRES_USER`/`POSTGRES_DB` берём из контейнера, а не вписываем вручную:
 
 ```bash
-gunzip -c /var/backups/chatprint/chatprint-YYYY-MM-DD.sql.gz | docker compose exec -T db psql -U chatprint chatprint
+gunzip -c /var/backups/chatprint/chatprint-YYYY-MM-DD.sql.gz | docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 ```
+
+Дамп, снятый без `--clean`, лейте только в пустую базу (`docker compose exec db sh -c 'dropdb -U "$POSTGRES_USER" "$POSTGRES_DB" && createdb -U "$POSTGRES_USER" "$POSTGRES_DB"'` при остановленных `web worker beat`), иначе будут ошибки «already exists» и дубли данных.
 
 Хорошо бы периодически копировать каталог бэкапов за пределы сервера.
 
@@ -218,6 +225,26 @@ curl https://$DOMAIN/api/health
 ```
 
 Миграции выполнит `web` при старте. Если менялись только фронтенд или `VITE_*`, достаточно пересобрать `nginx`. Во время анализа лучше не обновлять: перезапуск `worker` прервёт текущую задачу.
+
+## Сервер с общим прокси
+
+Если на сервере уже работает reverse proxy (nginx в контейнере `proxy`, занимает 80/443 и ведёт чужие сайты), Chatprint ставится как дополнительный сайт, а не вместо него. Так развёрнут chatprint.makalabox.com на сервере 5.59.233.66. Боевой `deploy/nginx.conf` и `./certs` при этом не используются.
+
+1. **Override-файл.** `deploy/docker-compose.shared-proxy.yml`: nginx Chatprint не публикует порты на хосте, использует HTTP-конфиг `deploy/nginx.inner.conf` (как `nginx.local.conf`, но берёт схему из `X-Forwarded-Proto` внешнего прокси, доверяет `X-Forwarded-For` из docker-сетей через `set_real_ip_from` + `real_ip_header`; HSTS добавляет внешний прокси) и подключается к внешней сети `chatprint_edge` с алиасом `chatprint-nginx`. Лимиты памяти: worker 1 ГБ (concurrency 1), web 400 МБ, beat 200 МБ, db 300 МБ, redis 100 МБ, nginx 64 МБ. Число процессов gunicorn задаётся `GUNICORN_WORKERS` (по умолчанию 3).
+2. **Сеть:** `docker network create chatprint_edge`.
+3. **`.env`** (обычные значения из раздела 5, плюс):
+
+   ```
+   COMPOSE_FILE=docker-compose.yml:deploy/docker-compose.shared-proxy.yml
+   GUNICORN_WORKERS=2
+   ```
+
+   Затем `docker compose up -d --build`. `GOOGLE_CLIENT_ID` и `VITE_GOOGLE_CLIENT_ID` можно оставить пустыми: кнопка входа будет неактивна; после получения Client ID впишите его и выполните `docker compose up -d --build` (фронтенд собирается с ним).
+4. **Подключение прокси к сети.** Перед правкой сделайте копии файлов (`cp f f.bak-$(date +%s)`). В compose внешнего прокси добавлена сеть `chatprint_edge` (external) в `networks` сервиса и в корневой раздел, чтобы она переживала пересоздание контейнера; для уже запущенного контейнера: `docker network connect chatprint_edge proxy`.
+5. **Сертификат.** Домен добавлен в `server_name` порта 80 в `nginx.conf` прокси; `nginx -t`, `nginx -s reload`; затем `certbot certonly --webroot -w /root/backend/proxy/www -d chatprint.makalabox.com`. В `/etc/letsencrypt/renewal-hooks/deploy/copy-certs.sh` добавлен блок копирования `live/chatprint.makalabox.com/*.pem` в `proxy/ssl/`.
+6. **Server-блок 443** в `nginx.conf` прокси: переменный upstream `set $upstream_chatprint chatprint-nginx:80;` (резолвится через docker DNS), HSTS, `X-Forwarded-Proto https`, а для `location = /api/uploads` ещё `client_max_body_size 500m`, `proxy_request_buffering off`, таймауты 600 с.
+7. **Проверка:** `docker exec proxy wget -qO- --header 'Host: chatprint.makalabox.com' http://chatprint-nginx/api/health`, затем `curl https://chatprint.makalabox.com/api/health`. Всегда делайте `docker exec proxy nginx -t` перед `nginx -s reload`.
+8. **Память.** Пик worker около 1 ГБ на экспорте в 1,5 млн сообщений, около 0,5 ГБ на 300 тысячах; лимит worker 1 ГБ рассчитан на файлы такого размера. Если анализ упирается в лимит, увеличьте `mem_limit` у worker (при наличии свободной памяти на сервере).
 
 ## 8. Свой домен позже
 
