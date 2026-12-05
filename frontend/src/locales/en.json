@@ -543,5 +543,25 @@
       "h": "Contact",
       "p": "For questions about your data, contact the owner of the service."
     }
+  },
+  "story": {
+    "unit": {
+      "chatterbox": "messages sent",
+      "initiator": "conversations started",
+      "speedrunner": "median reply time",
+      "night_owl": "night messages",
+      "voice_king": "voice messages",
+      "reply_master": "replies made",
+      "emoji_lord": "emoji sent",
+      "laugh_maker": "laughs caused",
+      "sweetheart": "warm words",
+      "caller": "calls started"
+    },
+    "highlight": {
+      "word": "Contagious word",
+      "wordFrom": "{{from}} → {{to}}",
+      "streak": "Longest streak",
+      "streakValue": "{{n}} in a row"
+    }
   }
 }
