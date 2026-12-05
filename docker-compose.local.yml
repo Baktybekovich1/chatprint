@@ -1,0 +1,10 @@
+# Local development: plain HTTP on :8080, no TLS/certs. NOT applied automatically; use:
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
+# (or set COMPOSE_FILE=docker-compose.yml:docker-compose.local.yml in the local .env)
+services:
+  nginx:
+    ports: !override
+      - "8080:80"
+    volumes:
+      - static:/static:ro
+      - ./deploy/nginx.local.conf:/etc/nginx/templates/default.conf.template:ro

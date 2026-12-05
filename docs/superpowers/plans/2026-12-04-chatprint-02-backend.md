@@ -53,11 +53,11 @@ backend/
 - Produces: `accounts.User(AbstractUser)` с полями `google_sub: CharField(64, unique, null)`, `email` unique; `AUTH_USER_MODEL = "accounts.User"`. Фикстуры в `conftest.py`: `user` (создаёт User), `client_auth` (DRF `APIClient` с `force_login(user)` и `enforce_csrf_checks=False`), `other_user`, `settings_tmp_upload` (подменяет `UPLOAD_DIR` на `tmp_path`), `celery_eager` (`CELERY_TASK_ALWAYS_EAGER=True`).
 - `GET /api/health` → `{"ok": true}`.
 
-- [ ] **Step 1: Failing test** `tests/api/test_auth.py::test_health`: `client.get("/api/health").json() == {"ok": True}`.
-- [ ] **Step 2: Run — FAIL.**
-- [ ] **Step 3: Implement** settings: `INSTALLED_APPS` + `rest_framework`, `accounts`, `reports`; `REST_FRAMEWORK = {"DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.SessionAuthentication"], "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"]}`; `SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = not DEBUG`; `SESSION_COOKIE_SAMESITE = "Lax"`; `CSRF_TRUSTED_ORIGINS = [SITE_URL]`; `DATA_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024`; `FILE_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024` (большие файлы — во временный файл на диске); `FILE_UPLOAD_TEMP_DIR = UPLOAD_DIR`; Celery: `config/celery.py` стандартный, `CELERY_BROKER_URL = REDIS_URL`. `pytest.ini_options`: `DJANGO_SETTINGS_MODULE = "config.settings"`.
-- [ ] **Step 4: Run — PASS**, `python manage.py makemigrations accounts` → миграция создана.
-- [ ] **Step 5: Commit** `feat(api): django skeleton, custom user`
+- [x] **Step 1: Failing test** `tests/api/test_auth.py::test_health`: `client.get("/api/health").json() == {"ok": True}`.
+- [x] **Step 2: Run — FAIL.**
+- [x] **Step 3: Implement** settings: `INSTALLED_APPS` + `rest_framework`, `accounts`, `reports`; `REST_FRAMEWORK = {"DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.SessionAuthentication"], "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"]}`; `SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = not DEBUG`; `SESSION_COOKIE_SAMESITE = "Lax"`; `CSRF_TRUSTED_ORIGINS = [SITE_URL]`; `DATA_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024`; `FILE_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024` (большие файлы — во временный файл на диске); `FILE_UPLOAD_TEMP_DIR = UPLOAD_DIR`; Celery: `config/celery.py` стандартный, `CELERY_BROKER_URL = REDIS_URL`. `pytest.ini_options`: `DJANGO_SETTINGS_MODULE = "config.settings"`.
+- [x] **Step 4: Run — PASS**, `python manage.py makemigrations accounts` → миграция создана.
+- [x] **Step 5: Commit** `feat(api): django skeleton, custom user`
 
 ---
 
@@ -73,7 +73,7 @@ backend/
 - `DELETE /api/auth/me` → 204, удаляет пользователя (каскадом всё), разлогинивает.
 - Внутренний хелпер: `accounts.views.verify_google_token(credential: str) -> dict` (обёртка над `google.oauth2.id_token.verify_oauth2_token(credential, google.auth.transport.requests.Request(), settings.GOOGLE_CLIENT_ID)`), мокается в тестах.
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```python
 from unittest.mock import patch
@@ -102,9 +102,9 @@ def test_delete_account(client_auth, user):
     assert not User.objects.filter(pk=user.pk).exists()
 ```
 
-- [ ] **Step 2: Run — FAIL.**
-- [ ] **Step 3: Implement.** `email_verified` != True → `invalid_token`. Пользователь ищется по `google_sub`; `username = "g_" + sub`. После `login()` вызвать `rotate_token(request)` не нужно — Django делает это сам.
-- [ ] **Step 4: Run — PASS.** - [ ] **Step 5: Commit** `feat(api): google sign-in`
+- [x] **Step 2: Run — FAIL.**
+- [x] **Step 3: Implement.** `email_verified` != True → `invalid_token`. Пользователь ищется по `google_sub`; `username = "g_" + sub`. После `login()` вызвать `rotate_token(request)` не нужно — Django делает это сам.
+- [x] **Step 4: Run — PASS.** - [x] **Step 5: Commit** `feat(api): google sign-in`
 
 ---
 
@@ -146,7 +146,7 @@ def test_delete_account(client_auth, user):
 - Ошибки: нет файла → 400 `{"code": "no_file"}`; > 500 МБ → 413 `{"code": "too_large"}`; есть версия этого пользователя в `pending|processing` → 429 `{"code": "busy"}`; ≥ 20 версий за 24 ч → 429 `{"code": "daily_limit"}`.
 - Файл сохраняется как `UPLOAD_DIR/<uuid>.json` (переместить `TemporaryUploadedFile` через `shutil.move(f.temporary_file_path(), ...)`, для in-memory — записать чанками).
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```python
 from unittest.mock import patch
@@ -181,8 +181,8 @@ def test_too_large(task, client_auth, settings_tmp_upload, monkeypatch):
     assert r.status_code == 413 and r.json() == {"code": "too_large"}
 ```
 
-- [ ] **Step 2: FAIL** → **Step 3: Implement** (+ `makemigrations reports`) → **Step 4: PASS.**
-- [ ] **Step 5: Commit** `feat(api): report models and upload endpoint`
+- [x] **Step 2: FAIL** → **Step 3: Implement** (+ `makemigrations reports`) → **Step 4: PASS.**
+- [x] **Step 5: Commit** `feat(api): report models and upload endpoint`
 
 ---
 
@@ -200,8 +200,8 @@ def test_too_large(task, client_auth, settings_tmp_upload, monkeypatch):
   5. `except ExportError as e` → `failed`, `error_code=e.code`; `except Exception` → `failed`, `error_code="internal"` + логирование.
   6. `finally`: удалить файл (игнорировать `FileNotFoundError`), `upload_path=""`.
 
-- [ ] **Step 1: Generate fixture** — скрипт в тесте/conftest: `export([...40 messages between A and B...], chat_id=777, name="Aiperi")` из `tests/engine/factory.py`, записать в `tests/api/fixtures/small_export.json` (коммитится).
-- [ ] **Step 2: Failing tests**
+- [x] **Step 1: Generate fixture** — скрипт в тесте/conftest: `export([...40 messages between A and B...], chat_id=777, name="Aiperi")` из `tests/engine/factory.py`, записать в `tests/api/fixtures/small_export.json` (коммитится).
+- [x] **Step 2: Failing tests**
 
 ```python
 import shutil, pathlib
@@ -241,8 +241,8 @@ def test_unexpected_error(user, tmp_path, monkeypatch):
     assert not (tmp_path / "u.json").exists()
 ```
 
-- [ ] **Step 3: FAIL** → **Step 4: Implement** → **Step 5: PASS.**
-- [ ] **Step 6: Commit** `feat(api): celery analysis task`
+- [x] **Step 3: FAIL** → **Step 4: Implement** → **Step 5: PASS.**
+- [x] **Step 6: Commit** `feat(api): celery analysis task`
 
 ---
 
@@ -257,7 +257,7 @@ def test_unexpected_error(user, tmp_path, monkeypatch):
 - `PATCH /api/chats/<id> {"title"}` (1–200 символов) → 200 чат; `DELETE /api/chats/<id>` → 204.
 - Всё только своё: чужое → 404 (фильтрация queryset по `owner=request.user`).
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```python
 def test_version_detail_and_404_for_other(client_auth, user, other_user):
@@ -283,8 +283,8 @@ def test_chats_list_rename_delete(client_auth, user):
     assert not Chat.objects.filter(pk=c.pk).exists()     # last version deleted -> chat removed
 ```
 
-- [ ] **Step 2: FAIL** → **Step 3: Implement** (ViewSet-ы или APIView — на выбор исполнителя) → **Step 4: PASS.**
-- [ ] **Step 5: Commit** `feat(api): versions and chats endpoints`
+- [x] **Step 2: FAIL** → **Step 3: Implement** (ViewSet-ы или APIView — на выбор исполнителя) → **Step 4: PASS.**
+- [x] **Step 5: Commit** `feat(api): versions and chats endpoints`
 
 ---
 
@@ -297,7 +297,7 @@ def test_chats_list_rename_delete(client_auth, user):
 - `GET /api/public/<token>` (AllowAny) → 200 `{"data": ...}` с применёнными алиасами; выключена или нет → 404.
 - `reports.services.apply_aliases(data: dict, aliases: dict[str, str | None]) -> dict` — глубокая копия; меняет **только** `meta.participants[].name`: строка → эта строка; `None` → `"#1"`, `"#2"` по порядку участника (фронт переводит `#n` в «Участник n»). `pid`-ключи в секциях не меняются. Публичный ответ дополнительно убирает `meta.chat_id`.
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```python
 DATA = {"schema": 1, "meta": {"chat_id": 5, "chat_name": "Aiperi",
@@ -333,8 +333,8 @@ def test_unknown_token_404(client, db):
     assert client.get("/api/public/00000000-0000-0000-0000-000000000000").status_code == 404
 ```
 
-- [ ] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
-- [ ] **Step 5: Commit** `feat(api): share links with aliases`
+- [x] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
+- [x] **Step 5: Commit** `feat(api): share links with aliases`
 
 ---
 
@@ -345,7 +345,7 @@ def test_unknown_token_404(client, db):
 **Interfaces:**
 - `reports.tasks.cleanup_uploads() -> int` — удаляет файлы в `UPLOAD_DIR` старше 1 часа (по mtime); версии в `pending|processing` старше 1 часа → `failed`, `error_code="timeout"`. Возвращает число удалённых файлов. Расписание: каждые 15 минут.
 
-- [ ] **Step 1: Failing test**
+- [x] **Step 1: Failing test**
 
 ```python
 import os, time
@@ -358,6 +358,6 @@ def test_cleanup(settings_tmp_upload, user):
 ```
 (`settings_tmp_upload` возвращает `pathlib.Path` каталога.)
 
-- [ ] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
-- [ ] **Step 5: Full suite** `pytest -q` → all PASS.
-- [ ] **Step 6: Commit** `feat(api): periodic upload cleanup`
+- [x] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
+- [x] **Step 5: Full suite** `pytest -q` → all PASS.
+- [x] **Step 6: Commit** `feat(api): periodic upload cleanup`

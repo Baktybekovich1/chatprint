@@ -1,0 +1,30 @@
+/* Off-screen 1080x1920 share cards. Fixed dark palette so exports look the same in every theme. */
+.story-host { position: fixed; left: -10000px; top: 0; pointer-events: none; }
+.story-card {
+  --bg: #0e0f13; --surface: #181a21; --text: #f3f4f7; --text-muted: #9aa0ad; --border: #343948;
+  --p1: #ff7a59; --p2: #2fc4b2; --accent: #7c6cff;
+  display: flex; flex-direction: column; overflow: hidden; color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Color Emoji", "Apple Color Emoji", sans-serif;
+  background:
+    radial-gradient(90% 50% at 0% 0%, rgba(255, 122, 89, 0.35), transparent 70%),
+    radial-gradient(90% 50% at 100% 100%, rgba(47, 196, 178, 0.30), transparent 70%),
+    var(--bg);
+}
+.sc-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 120px 80px 0; text-align: center; }
+.sc-names { margin: 0; font-size: 92px; line-height: 1.1; font-weight: 800; overflow-wrap: anywhere; }
+.sc-amp { color: var(--text-muted); }
+.sc-period { margin: 24px 0 0; font-size: 36px; color: var(--text-muted); }
+.sc-radar { margin: 40px 0 20px; }
+.sc-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; width: 100%; }
+.sc-stat { background: rgba(255, 255, 255, 0.06); border: 2px solid var(--border); border-radius: 40px; padding: 36px 20px; }
+.sc-num { font-size: 108px; font-weight: 800; line-height: 1; }
+.sc-label { margin-top: 12px; font-size: 34px; color: var(--text-muted); }
+.sc-award { display: grid; gap: 28px; justify-items: center; }
+.sc-award-icon { font-size: 360px; line-height: 1; }
+.sc-award-title { font-size: 110px; font-weight: 800; }
+.sc-award-desc { font-size: 44px; color: var(--text-muted); max-width: 800px; }
+.sc-award-winner { margin-top: 40px; font-size: 100px; font-weight: 800; overflow-wrap: anywhere; }
+.sc-award-value { font-size: 180px; font-weight: 800; line-height: 1; }
+.sc-brand { padding: 60px 0 100px; text-align: center; }
+.sc-logo { font-size: 64px; font-weight: 800; letter-spacing: 0.02em; }
+.sc-slogan { margin-top: 8px; font-size: 36px; color: var(--text-muted); }

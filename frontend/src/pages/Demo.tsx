@@ -1,0 +1,35 @@
+import { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
+import ReportView from "../report/ReportView";
+import type { Report } from "../report/types";
+
+async function loadDemo(): Promise<Report> {
+  const res = await fetch("/demo-report.json");
+  if (!res.ok) throw new Error("demo");
+  return res.json();
+}
+
+export default function Demo() {
+  const { t } = useTranslation();
+  const [data, setData] = useState<Report | null>(null);
+  const [isError, setError] = useState(false);
+  const load = useCallback(() => {
+    setError(false);
+    loadDemo().then(setData, () => setError(true));
+  }, []);
+  useEffect(load, [load]);
+  return (
+    <>
+      <div className="demo-banner">
+        <strong>{t("report.demoBanner")}</strong>
+        <Link className="btn" to="/upload">{t("report.demoCta")}</Link>
+      </div>
+      {data && <ReportView report={data} mode="demo" />}
+      {isError && (
+        <p>{t("errors.internal")} <button className="btn" onClick={() => load()}>{t("common.retry")}</button></p>
+      )}
+      {!data && !isError && <p>{t("common.loading")}</p>}
+    </>
+  );
+}

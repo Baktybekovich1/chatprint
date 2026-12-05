@@ -68,7 +68,7 @@ backend/scripts/make_demo_report.py              # writes frontend/src/test/fixt
   - `vite.config.ts`: dev-proxy `/api → http://localhost:8000`.
   - `make_demo_report.py [--messages N] [--export-only]`: по умолчанию строит правдоподобный чат на ~3000 сообщений за 6 месяцев; `--export-only` печатает в stdout сам JSON-экспорт (для нагрузочной проверки в Плане 4) и ничего не анализирует. (смесь ru/ky/en, эмодзи, голосовые, звонки, реакции, реплаи) через `tests/engine/factory`-подобные билдеры, прогоняет `engine.run_all`, пишет JSON в оба пути. Имена участников: «Бакыт» и «Айгуль».
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```ts
 // src/i18n.test.ts
@@ -91,10 +91,10 @@ test("sends csrf header and parses error code", async () => {
 });
 ```
 
-- [ ] **Step 2: Run** `npm test` → FAIL.
-- [ ] **Step 3: Implement.** Ключи локалей с самого начала разбить на `common.*`, `landing.*`, `upload.*`, `processing.*`, `reports.*`, `report.*` (включая `report.sections.<key>.title`), `share.*`, `errors.*`, `awards.<key>.{title,desc}`. Кыргызский текст — исполнитель пишет черновой перевод, владелец вычитает.
-- [ ] **Step 4: Run** `npm test` → PASS; `python backend/scripts/make_demo_report.py` → файлы созданы.
-- [ ] **Step 5: Commit** `feat(web): scaffold, i18n, api client, demo report`
+- [x] **Step 2: Run** `npm test` → FAIL.
+- [x] **Step 3: Implement.** Ключи локалей с самого начала разбить на `common.*`, `landing.*`, `upload.*`, `processing.*`, `reports.*`, `report.*` (включая `report.sections.<key>.title`), `share.*`, `errors.*`, `awards.<key>.{title,desc}`. Кыргызский текст — исполнитель пишет черновой перевод, владелец вычитает.
+- [x] **Step 4: Run** `npm test` → PASS; `python backend/scripts/make_demo_report.py` → файлы созданы.
+- [x] **Step 5: Commit** `feat(web): scaffold, i18n, api client, demo report`
 
 ---
 
@@ -108,9 +108,9 @@ test("sends csrf header and parses error code", async () => {
 - `RequireAuth` — пока `me` грузится: спиннер; `null` → `<Navigate to="/" state={{from: location.pathname, login: true}}>`.
 - Layout: справа меню пользователя (имя, «Мои отчёты», «Выйти», «Удалить аккаунт» с подтверждением).
 
-- [ ] **Step 1: Failing test** `RequireAuth.test.tsx`: при `/api/auth/me` → 403 рендер защищённого маршрута редиректит на `/`; при 200 — показывает дочерний элемент.
-- [ ] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
-- [ ] **Step 5: Commit** `feat(web): google sign-in`
+- [x] **Step 1: Failing test** `RequireAuth.test.tsx`: при `/api/auth/me` → 403 рендер защищённого маршрута редиректит на `/`; при 200 — показывает дочерний элемент.
+- [x] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
+- [x] **Step 5: Commit** `feat(web): google sign-in`
 
 ---
 
@@ -120,9 +120,9 @@ test("sends csrf header and parses error code", async () => {
 
 - Лендинг: заголовок + слоган, 3–4 «вау»-цифры из демо-отчёта (превью), блок «Как сделать экспорт» — 4 шага (Telegram Desktop → чат → ⋮ → Export chat history → снять галочки медиа → JSON) с местом под скриншоты (`public/howto/1..4.webp`, исполнитель кладёт заглушки), блок «Приватность» (не храним переписку, удаляем сразу, без ИИ), кнопка «Войти через Google» / «Загрузить» (если вошёл), ссылка «Посмотреть пример» → `/demo`.
 
-- [ ] **Step 1: Failing test** `Landing.test.tsx`: неавторизованный видит `GoogleButton`, авторизованный — ссылку на `/upload`; все 4 шага инструкции отрендерены.
-- [ ] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
-- [ ] **Step 5: Commit** `feat(web): landing and demo`
+- [x] **Step 1: Failing test** `Landing.test.tsx`: неавторизованный видит `GoogleButton`, авторизованный — ссылку на `/upload`; все 4 шага инструкции отрендерены.
+- [x] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
+- [x] **Step 5: Commit** `feat(web): landing and demo`
 
 ---
 
@@ -136,7 +136,7 @@ test("sends csrf header and parses error code", async () => {
 - Upload: drag-and-drop + выбор файла; клиентская проверка: расширение `.json`, размер ≤ 500 МБ (иначе `errors.too_large`); после старта → `navigate(/processing/:id)`.
 - Processing: 4 этапа (`parse`, `count`, `words`, `charts`) с отметками; `pending` = до первого этапа; `done` → `navigate(/reports/:id, {replace: true})`; `failed` → `ErrorBox` с `errors.<error_code>` + кнопка «Загрузить другой файл».
 
-- [ ] **Step 1: Failing tests** `Processing.test.tsx` (с замоканным `fetch` и fake timers):
+- [x] **Step 1: Failing tests** `Processing.test.tsx` (с замоканным `fetch` и fake timers):
 
 ```ts
 test("polls until done and redirects", async () => { /* responses: processing/words → done; expect navigation to /reports/ID */ });
@@ -146,8 +146,8 @@ test("shows translated export error", async () => {
 ```
 `Upload.test.tsx`: файл 600 МБ (`new File([], "r.json")` + `Object.defineProperty(size)`) → сообщение `errors.too_large`, `fetch` не вызывался.
 
-- [ ] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
-- [ ] **Step 5: Commit** `feat(web): upload and processing`
+- [x] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
+- [x] **Step 5: Commit** `feat(web): upload and processing`
 
 ---
 
@@ -157,9 +157,9 @@ test("shows translated export error", async () => {
 
 - Список карточек чатов: название (редактируется по клику, Enter — сохранить), количество версий, даты периода последней версии, кнопка «Открыть» (последняя `done` версия), раскрывающийся список версий («Загружено 4 дек 2026 · 48 213 сообщений»), удаление версии/чата с подтверждением. Пусто → `EmptyState` с кнопкой «Загрузить переписку».
 
-- [ ] **Step 1: Failing test** `Reports.test.tsx`: рендер двух чатов из мок-ответа; переименование шлёт `PATCH /api/chats/1 {"title":"Зая"}`; пустой список → `EmptyState`.
-- [ ] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
-- [ ] **Step 5: Commit** `feat(web): my reports`
+- [x] **Step 1: Failing test** `Reports.test.tsx`: рендер двух чатов из мок-ответа; переименование шлёт `PATCH /api/chats/1 {"title":"Зая"}`; пустой список → `EmptyState`.
+- [x] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
+- [x] **Step 5: Commit** `feat(web): my reports`
 
 ---
 
@@ -180,7 +180,7 @@ test("shows translated export error", async () => {
   - **Activity** — heatmap 7×24 на каждого (переключатель участника или суммарно); calendar heatmap (ECharts `calendar`, по году — переключатель годов); stacked bar по месяцам; цифры: самый активный день, самая длинная серия; хронотип каждого (иконки сова/жаворонок/солнце); line «оба онлайн по часам».
   - **Night** — bar ночных сообщений; два «счётчика»: кто последний перед сном / кто первый утром.
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```ts
 // report/format.test.ts
@@ -203,8 +203,8 @@ test("renders all section headings from demo fixture", () => {
 ```
 (`echarts-for-react` в jsdom мокается в `test/setup.ts` — рендерит `<div data-testid="chart" />`.) `peopleOf(report, t)` — чистая функция, которую использует хук `usePeople`.
 
-- [ ] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
-- [ ] **Step 5: Commit** `feat(web): report shell and first sections`
+- [x] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
+- [x] **Step 5: Commit** `feat(web): report shell and first sections`
 
 ---
 
@@ -223,10 +223,10 @@ test("renders all section headings from demo fixture", () => {
 - **Records** — плитки рекордов.
 - **Awards** — сетка карточек наград (иконка, `awards.<key>.title`, победитель, значение); `winner: null` → «Ничья».
 
-- [ ] **Step 1: Failing tests** `ReportView.test.tsx` (дополнить): все 16 заголовков секций из демо-фикстуры; `Calls` с `initiated` нулями → текст `report.calls.empty`; `Contagious` с `[]` → `report.contagious.empty`; `Awards` c `winner: null` → `report.awards.tie`.
-- [ ] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
-- [ ] **Step 5: Visual check** `npm run dev`, открыть `/demo` на ширине 1280 и 360 px: нет горизонтального скролла страницы (heatmap/calendar скроллятся в своей карточке), подписи не налезают, оба цвета участников консистентны во всех графиках. Сделать скриншоты в `docs/screens/` для владельца.
-- [ ] **Step 6: Commit** `feat(web): remaining report sections`
+- [x] **Step 1: Failing tests** `ReportView.test.tsx` (дополнить): все 16 заголовков секций из демо-фикстуры; `Calls` с `initiated` нулями → текст `report.calls.empty`; `Contagious` с `[]` → `report.contagious.empty`; `Awards` c `winner: null` → `report.awards.tie`.
+- [x] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
+- [x] **Step 5: Visual check** `npm run dev`, открыть `/demo` на ширине 1280 и 360 px: нет горизонтального скролла страницы (heatmap/calendar скроллятся в своей карточке), подписи не налезают, оба цвета участников консистентны во всех графиках. Сделать скриншоты в `docs/screens/` для владельца.
+- [x] **Step 6: Commit** `feat(web): remaining report sections`
 
 ---
 
@@ -242,7 +242,7 @@ test("renders all section headings from demo fixture", () => {
 - `PublicReport` — `GET /api/public/:token` → `ReportView mode="public"` (без панели шеринга) + CTA «Проанализируй свою переписку» → `/`; 404 → страница `share.link_disabled` + CTA.
 - В отчёте владельца: кнопки «Скачать картинку итога» и «Скачать» на каждой карточке награды.
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```ts
 test("share panel sends aliases with hidden name as null", async () => {
@@ -254,7 +254,7 @@ test("public page 404 shows link-disabled message", async () => {
 test("public page has no share panel", async () => { /* 200 → no element with role region name t("share.title") */ });
 ```
 
-- [ ] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
-- [ ] **Step 5: Manual check** — скачать карточку итога и одну награду с `/demo`: PNG 1080×1920, шрифты и эмодзи отрисованы.
-- [ ] **Step 6: Full suite** `npm test` → PASS; `npm run build` → без ошибок TypeScript.
-- [ ] **Step 7: Commit** `feat(web): sharing, public report, story cards`
+- [x] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
+- [x] **Step 5: Manual check** — скачать карточку итога и одну награду с `/demo`: PNG 1080×1920, шрифты и эмодзи отрисованы.
+- [x] **Step 6: Full suite** `npm test` → PASS; `npm run build` → без ошибок TypeScript.
+- [x] **Step 7: Commit** `feat(web): sharing, public report, story cards`

@@ -94,13 +94,13 @@ backend/
   - `engine.lexicon.CATEGORIES: dict[str, tuple[frozenset[str], tuple[str, ...]]]` — ключи `love, miss, thanks, sorry, tender, profanity` → (точные леммы, префиксы).
   - `engine.lexicon.matches(category: str, lemma: str) -> bool`.
 
-- [ ] **Step 1: pyproject**
+- [x] **Step 1: pyproject**
 
 `backend/pyproject.toml`: проект `chatprint-backend`, `requires-python = ">=3.12"`, зависимости `ijson>=3.3`, `pymorphy3>=2.0`, `pymorphy3-dicts-ru`, `emoji>=2.12`; dev: `pytest>=8`. `[tool.pytest.ini_options] testpaths=["tests"]`, `markers=["slow: long-running"]`, `addopts="-m 'not slow'"`.
 
 Run: `cd backend && pip install -e '.[dev]' && pytest -q` → Expected: `no tests ran`.
 
-- [ ] **Step 2: Write the failing tests**
+- [x] **Step 2: Write the failing tests**
 
 ```python
 # tests/engine/test_text.py
@@ -153,18 +153,18 @@ def test_lexicon():
     assert not matches("love", "пицца")
 ```
 
-- [ ] **Step 3: Run — FAIL** `pytest tests/engine/test_text.py -v` → ImportError.
+- [x] **Step 3: Run — FAIL** `pytest tests/engine/test_text.py -v` → ImportError.
 
-- [ ] **Step 4: Implement**
+- [x] **Step 4: Implement**
 
 - `text.py`: один `pymorphy3.MorphAnalyzer()` на модуль. `normalize_word`: если есть символ из `"ңөү"` → вернуть как есть; если все буквы латинские → правило §6.2 (снять `'s`; `-ing` если остаток ≥3; `-s` если остаток ≥3 и слово не на `ss`); иначе если `morph.word_is_known(word)` → `morph.parse(word)[0].normal_form.replace("ё", "е")`; иначе слово как есть. Стоп-слова читаются из трёх файлов `data/` в один `frozenset` при импорте.
 - `LAUGH_RE` (re.IGNORECASE): `(?:а?х[аеи]){2,}|ха{2,}|\b(?:lol|lmao|kek)\b|(?:ha){2,}|😂|🤣|\){3,}`. `is_laugh = bool(LAUGH_RE.search(text))`.
 - Стоп-слова: ru — стандартный список NLTK-размера (~150 слов, включая местоимения, предлоги, союзы, частицы, «это», «вот», «ну», «да», «нет», «ага»); en — ~150 (NLTK); ky — минимум: `жана, менен, үчүн, бул, ал, мен, сен, биз, силер, алар, эмес, да, де, го, бир, ошол, ушул, эле, деп, бар, жок, ооба, ии, мага, сага, ага, ким, эмне, кайда, качан, кантип, анан, бирок, же, дагы, эч, ар, болуп, болот` (и т.п. — исполнитель может дополнить).
 - `lexicon.py` — списки из §6.4; profanity — корни русского мата (6–10 префиксов), английские `fuck`, `shit`, `bitch`; кыргызские — по желанию исполнителя. `matches`: `lemma in exact or lemma.startswith(prefixes)`.
 
-- [ ] **Step 5: Run — PASS** `pytest tests/engine/test_text.py -v`. В `text.py` обязательно множество `KY_COMMON` (`engine/data/ky_common.txt`, ~200 частых кыргызских слов без ң/ө/ү: салам, кандай, жакшы, рахмат, кана, бала, ата, апа, эже, байке, кайда, азыр, эртең, кечээ, и т.п.) — они пропускают лемматизацию. Проверено: pymorphy3 превращает «салам» в «сало»; «кандай», «жакшы», «кароч», «имба» он не знает и оставляет как есть.
+- [x] **Step 5: Run — PASS** `pytest tests/engine/test_text.py -v`. В `text.py` обязательно множество `KY_COMMON` (`engine/data/ky_common.txt`, ~200 частых кыргызских слов без ң/ө/ү: салам, кандай, жакшы, рахмат, кана, бала, ата, апа, эже, байке, кайда, азыр, эртең, кечээ, и т.п.) — они пропускают лемматизацию. Проверено: pymorphy3 превращает «салам» в «сало»; «кандай», «жакшы», «кароч», «имба» он не знает и оставляет как есть.
 
-- [ ] **Step 6: Commit** `git add backend && git commit -m "feat(engine): text normalization, stopwords, lexicon"`
+- [x] **Step 6: Commit** `git add backend && git commit -m "feat(engine): text normalization, stopwords, lexicon"`
 
 ---
 
@@ -215,9 +215,9 @@ def test_lexicon():
   def parse_export(fp: BinaryIO) -> ParsedChat
   ```
 
-- [ ] **Step 1: Write the factory** (`tests/engine/factory.py`, по описанию в начале плана).
+- [x] **Step 1: Write the factory** (`tests/engine/factory.py`, по описанию в начале плана).
 
-- [ ] **Step 2: Write the failing tests**
+- [x] **Step 2: Write the failing tests**
 
 ```python
 # tests/engine/test_parser.py
@@ -292,9 +292,9 @@ def test_three_authors_in_personal_chat_rejected():
     assert e.value.code == "group_not_supported_yet"
 ```
 
-- [ ] **Step 3: Run — FAIL.**
+- [x] **Step 3: Run — FAIL.**
 
-- [ ] **Step 4: Implement `parse_export`**
+- [x] **Step 4: Implement `parse_export`**
 
 Читать заголовок и `messages` за один проход `ijson.parse`/`ijson.kvitems` нельзя одновременно, поэтому: `fp.seek(0)` + `ijson.items(fp, "type")`-подобные вызовы дороги. Алгоритм: один проход `ijson.parse(fp, use_float=True)`, вручную собирать верхнеуровневые скаляры (`name`, `type`, `id`), при встрече ключа `chats` → `full_account_export`, а элементы `messages.item` собирать через `ijson.ObjectBuilder` по событиям префикса `messages.item`. Любое `ijson.JSONError`/`UnicodeDecodeError` → `not_json`. Отсутствие `messages` → `not_json`.
 - Неподдерживаемые типы: `saved_messages`, `bot_chat`, `private_channel`, `public_channel` → `unsupported_chat_type`; `private_group`, `private_supergroup`, `public_supergroup` → `group_not_supported_yet`.
@@ -307,8 +307,8 @@ def test_three_authors_in_personal_chat_rejected():
 - `lemmas` заполнять через `engine.text.lemmas(text)` при создании `Message`.
 - `engine/__init__.py`: `from .parser import parse_export; from .errors import ExportError; from .runner import run_all` (runner появится в Task 11 — до тех пор импорт runner закомментирован или ленивый).
 
-- [ ] **Step 5: Run — PASS** `pytest tests/engine/test_parser.py -v`.
-- [ ] **Step 6: Commit** `feat(engine): streaming Telegram export parser`
+- [x] **Step 5: Run — PASS** `pytest tests/engine/test_parser.py -v`.
+- [x] **Step 6: Commit** `feat(engine): streaming Telegram export parser`
 
 ---
 
@@ -344,7 +344,7 @@ def test_three_authors_in_personal_chat_rejected():
   ```
 - `responses` — по §6.4 «Ответ»: сообщение `p`, идущее сразу за сообщением другого в той же сессии.
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```python
 from engine.context import build_context
@@ -374,8 +374,8 @@ def test_median():
     assert median_int([1, 2, 10]) == 2
 ```
 
-- [ ] **Step 2: Run — FAIL.** - [ ] **Step 3: Implement.** - [ ] **Step 4: Run — PASS.**
-- [ ] **Step 5: Commit** `feat(engine): sessions, responses, time helpers`
+- [x] **Step 2: Run — FAIL.** - [x] **Step 3: Implement.** - [x] **Step 4: Run — PASS.**
+- [x] **Step 5: Commit** `feat(engine): sessions, responses, time helpers`
 
 ---
 
@@ -389,7 +389,7 @@ def test_median():
 - Consumes: `Context`, `timeutil`.
 - Produces: каждый модуль `analyze(ctx: Context) -> dict` с формой секции из спеки §6.3 (`volume`, `initiative`, `response`). Хелпер в `analyzers/__init__.py`: `def per_pid(ctx, default) -> dict[str, Any]` — словарь со всеми pid. Реестр `BASE_ANALYZERS: dict[str, Callable[[Context], dict]]` дополняется по мере задач (порядок = порядок секций в спеке).
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```python
 from engine.context import build_context
@@ -431,9 +431,9 @@ def test_response_when_one_never_replies():
     assert r["longest_ignore"][A] is None
 ```
 
-- [ ] **Step 2: Run — FAIL.**
-- [ ] **Step 3: Implement** по определениям §6.4. `words` = `len(tokenize(text))`, `chars` = `len(text)`, `avg_words` округлять до 2 знаков, `share` — до 4. `by_hour` — медиана ответов по часу сообщения-ответа. `longest_ignore` — пробег по всем сообщениям (не только внутри сессии); `date` — `date_key` сообщения другого.
-- [ ] **Step 4: Run — PASS.** - [ ] **Step 5: Commit** `feat(engine): volume, initiative, response analyzers`
+- [x] **Step 2: Run — FAIL.**
+- [x] **Step 3: Implement** по определениям §6.4. `words` = `len(tokenize(text))`, `chars` = `len(text)`, `avg_words` округлять до 2 знаков, `share` — до 4. `by_hour` — медиана ответов по часу сообщения-ответа. `longest_ignore` — пробег по всем сообщениям (не только внутри сессии); `date` — `date_key` сообщения другого.
+- [x] **Step 4: Run — PASS.** - [x] **Step 5: Commit** `feat(engine): volume, initiative, response analyzers`
 
 ---
 
@@ -443,7 +443,7 @@ def test_response_when_one_never_replies():
 
 **Interfaces:** `activity.analyze(ctx) -> dict`, `night.analyze(ctx) -> dict` — формы из §6.3.
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```python
 def test_heatmap_calendar_monthly_busiest():
@@ -478,8 +478,8 @@ def test_night():
     assert n["last_before_sleep"][B] == 3
 ```
 
-- [ ] **Step 2–4:** FAIL → implement (streak — по `date_key`, а не `day_key`; heatmap — `ts.weekday()`, `ts.hour`) → PASS.
-- [ ] **Step 5: Commit** `feat(engine): activity and night analyzers`
+- [x] **Step 2–4:** FAIL → implement (streak — по `date_key`, а не `day_key`; heatmap — `ts.weekday()`, `ts.hour`) → PASS.
+- [x] **Step 5: Commit** `feat(engine): activity and night analyzers`
 
 ---
 
@@ -489,7 +489,7 @@ def test_night():
 
 **Interfaces:** `words.analyze(ctx) -> dict` (§6.3 `words`). Внутренне экспортирует `def counters(ctx) -> dict[str, Counter[str]]` (не-стоп леммы по pid) — переиспользуется в `contagious`.
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```python
 def test_top_unique_vocab():
@@ -511,8 +511,8 @@ def test_phrases_questions_profanity_monthly():
     assert "утро" in w["monthly_top"] and w["monthly_top"]["утро"]["2024-01"] == {A: 4, B: 0}
 ```
 
-- [ ] **Step 2–4:** FAIL → implement (`top` 50, `unique` 20 с порогом ≥3, `phrases` 20 с порогом ≥3, n-граммы по `lemmas` с исключением тех, где все элементы стоп-слова; `monthly_top` — объединение топ-50 всех участников; profanity — `lexicon.matches("profanity", lemma)` счётом сообщений) → PASS.
-- [ ] **Step 5: Commit** `feat(engine): words analyzer`
+- [x] **Step 2–4:** FAIL → implement (`top` 50, `unique` 20 с порогом ≥3, `phrases` 20 с порогом ≥3, n-граммы по `lemmas` с исключением тех, где все элементы стоп-слова; `monthly_top` — объединение топ-50 всех участников; profanity — `lexicon.matches("profanity", lemma)` счётом сообщений) → PASS.
+- [x] **Step 5: Commit** `feat(engine): words analyzer`
 
 ---
 
@@ -522,7 +522,7 @@ def test_phrases_questions_profanity_monthly():
 
 **Interfaces:** `contagious.analyze(ctx) -> list[dict]` (§6.3, ≤20, сортировка по `adopter_uses` desc, затем `word`).
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```python
 def test_word_spreads_from_b_to_a():
@@ -540,8 +540,8 @@ def test_not_contagious_if_too_soon_or_rare():
     assert contagious.analyze(ctx_of(ms)) == []
 ```
 
-- [ ] **Step 2–4:** FAIL → implement по §6.4 (одним проходом: первые употребления и счётчики «до момента» по каждому pid; для N участников — origin = первый, adopter — каждый последующий, удовлетворяющий порогам; одна запись на пару (word, adopter)) → PASS.
-- [ ] **Step 5: Commit** `feat(engine): contagious words analyzer`
+- [x] **Step 2–4:** FAIL → implement по §6.4 (одним проходом: первые употребления и счётчики «до момента» по каждому pid; для N участников — origin = первый, adopter — каждый последующий, удовлетворяющий порогам; одна запись на пару (word, adopter)) → PASS.
+- [x] **Step 5: Commit** `feat(engine): contagious words analyzer`
 
 ---
 
@@ -551,7 +551,7 @@ def test_not_contagious_if_too_soon_or_rare():
 
 **Interfaces:** `analyze(ctx) -> dict` в каждом; ключи секций `emoji`, `laughter`, `affection`, `style`.
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```python
 def test_emoji_section():
@@ -583,8 +583,8 @@ def test_style():
            {"caps": 1, "exclaim": 1, "ellipsis": 1, "brackets": 1, "edited": 1}
 ```
 
-- [ ] **Step 2–4:** FAIL → implement (§6.4) → PASS. Счётчики affection — по сообщениям (сообщение с двумя словами love = 1).
-- [ ] **Step 5: Commit** `feat(engine): emoji, laughter, affection, style analyzers`
+- [x] **Step 2–4:** FAIL → implement (§6.4) → PASS. Счётчики affection — по сообщениям (сообщение с двумя словами love = 1).
+- [x] **Step 5: Commit** `feat(engine): emoji, laughter, affection, style analyzers`
 
 ---
 
@@ -594,7 +594,7 @@ def test_style():
 
 **Interfaces:** `analyze(ctx) -> dict`; ключи `media`, `calls`, `reactions`, `replies`. Для `replies.longest_thread` — `date` = `date_key` первого сообщения ветки.
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```python
 def test_media():
@@ -636,8 +636,8 @@ def test_reactions_and_replies():
     assert rp["longest_thread"] == {"length": 4, "date": "2024-01-01"}
 ```
 
-- [ ] **Step 2–4:** FAIL → implement → PASS. `avg_seconds` — среднее по состоявшимся (`completed`) звонкам, 0 если их нет; `total_seconds` — сумма их длительностей. (Реплай на отсутствующее в экспорте сообщение не учитывается в `received`, но учитывается в `made`.)
-- [ ] **Step 5: Commit** `feat(engine): media, calls, reactions, replies analyzers`
+- [x] **Step 2–4:** FAIL → implement → PASS. `avg_seconds` — среднее по состоявшимся (`completed`) звонкам, 0 если их нет; `total_seconds` — сумма их длительностей. (Реплай на отсутствующее в экспорте сообщение не учитывается в `received`, но учитывается в `made`.)
+- [x] **Step 5: Commit** `feat(engine): media, calls, reactions, replies analyzers`
 
 ---
 
@@ -647,7 +647,7 @@ def test_reactions_and_replies():
 
 **Interfaces:** `dynamics.analyze(ctx) -> dict`, `records.analyze(ctx) -> dict` (§6.3).
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```python
 def test_dynamics():
@@ -671,8 +671,8 @@ def test_records():
 
 > `pauses.days` — целые полные сутки (`(end_ts - start_ts).days`); `start`/`end` — `date_key` сообщений по краям паузы. `longest_session.minutes` — целые минуты. `peak_hour.hour_start` — `"YYYY-MM-DDTHH:00:00"`.
 
-- [ ] **Step 2–4:** FAIL → implement → PASS.
-- [ ] **Step 5: Commit** `feat(engine): dynamics and records analyzers`
+- [x] **Step 2–4:** FAIL → implement → PASS.
+- [x] **Step 5: Commit** `feat(engine): dynamics and records analyzers`
 
 ---
 
@@ -690,7 +690,7 @@ def test_records():
   - `runner.run_all(chat: ParsedChat, on_stage: Callable[[str], None] | None = None) -> dict` — вызывает `on_stage("count")` перед volume…media/calls/reactions/replies, `on_stage("words")` перед words/contagious/emoji/laughter/affection/style, `on_stage("charts")` перед dynamics/records/awards/radar. Возвращает `{"schema": 1, "meta": {...}, "sections": {...}}` — все 20 ключей секций §6.3.
   - Результат должен проходить `json.dumps(report, ensure_ascii=False)` без кастомного encoder.
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```python
 import json
@@ -729,10 +729,10 @@ def test_one_sided_chat_no_crash():
     assert r["sections"]["calls"]["longest"] is None
 ```
 
-- [ ] **Step 2: Run — FAIL.**
-- [ ] **Step 3: Implement** awards (§6.4, ничья/все нули → `winner: null`, `value` — значение победителя), radar (§6.4: при сумме 0 — равные доли; speed: `1/median` если median не `None` и > 0, иначе 0), runner, `meta` (`days_span` = `(last - first).days + 1`).
-- [ ] **Step 4: Run — PASS.**
-- [ ] **Step 5: Perf test (slow)**
+- [x] **Step 2: Run — FAIL.**
+- [x] **Step 3: Implement** awards (§6.4, ничья/все нули → `winner: null`, `value` — значение победителя), radar (§6.4: при сумме 0 — равные доли; speed: `1/median` если median не `None` и > 0, иначе 0), runner, `meta` (`days_span` = `(last - first).days + 1`).
+- [x] **Step 4: Run — PASS.**
+- [x] **Step 5: Perf test (slow)**
 
 ```python
 # tests/engine/test_perf.py
@@ -746,5 +746,5 @@ def test_300k_messages_under_90s():
 
 Run: `pytest -m slow -v` → PASS. Если медленно — профилировать (`cProfile`), главные кандидаты: `normalize_word` (кэш), повторные проходы по сообщениям в анализаторах.
 
-- [ ] **Step 6: Full suite** `pytest -q` → all PASS.
-- [ ] **Step 7: Commit** `feat(engine): awards, radar, runner; end-to-end report`
+- [x] **Step 6: Full suite** `pytest -q` → all PASS.
+- [x] **Step 7: Commit** `feat(engine): awards, radar, runner; end-to-end report`
