@@ -1,6 +1,10 @@
 import { useTranslation } from "react-i18next";
+import type { ReactNode } from "react";
 import "./report.css";
 import { fmtDate, fmtNumber } from "./format";
+import Toc, { ToTop } from "./Toc";
+import { Avatar } from "./ui";
+import { SECTION_IDS } from "./sectionIds";
 import { usePeople } from "./people";
 import Words from "./sections/Words";
 import Contagious from "./sections/Contagious";
@@ -23,56 +27,59 @@ import type { Report } from "./types";
 
 export type ReportMode = "owner" | "public" | "demo";
 
-// Section order follows spec section 8.
-const SECTIONS = [
-  { key: "overview", C: Overview },
-  { key: "volume", C: Volume },
-  { key: "initiative", C: Initiative },
-  { key: "response", C: Response },
-  { key: "activity", C: Activity },
-  { key: "night", C: Night },
-  { key: "words", C: Words },
-  { key: "contagious", C: Contagious },
-  { key: "emojiLaughter", C: EmojiLaughter },
-  { key: "affection", C: AffectionStyle },
-  { key: "media", C: Media },
-  { key: "calls", C: Calls },
-  { key: "reactions", C: ReactionsReplies },
-  { key: "dynamics", C: Dynamics },
-  { key: "records", C: Records },
-  { key: "awards", C: Awards },
-] as const;
+// Display order is SECTION_IDS (spec section 8); this maps each id to its component.
+const COMPONENTS = {
+  overview: Overview, volume: Volume, initiative: Initiative, response: Response, activity: Activity,
+  night: Night, words: Words, contagious: Contagious, emoji: EmojiLaughter, affection: AffectionStyle,
+  media: Media, calls: Calls, reactions: ReactionsReplies, dynamics: Dynamics, records: Records, awards: Awards,
+} as const;
 
-export default function ReportView({ report, mode }: { report: Report; mode: ReportMode }) {
+export default function ReportView({ report, mode, afterHero }: { report: Report; mode: ReportMode; afterHero?: ReactNode }) {
   const { t, i18n } = useTranslation();
   const people = usePeople(report);
   const story = useStoryExport(report);
   const { meta } = report;
+  const lng = i18n.language;
+  const calls = Object.values(report.sections.calls?.initiated ?? {}).reduce((a, b) => a + b, 0);
+  const perDay = meta.days_span > 0 ? Math.round(meta.message_count / meta.days_span) : null;
+  const onExport = mode === "public" ? undefined : story.exportStory;
   return (
     <article className="report" data-mode={mode}>
       <header className="rp-hero">
+        <div className="rp-avatars" role="img" aria-label={t("report.hero.avatarsLabel")}>
+          {people.slice(0, 4).map((p) => <Avatar key={p.pid} person={p} />)}
+        </div>
         <h1 className="rp-title">
           {people.map((p, i) => (
             <span key={p.pid}>
               {i > 0 && <span className="rp-amp"> &amp; </span>}
-              <span style={{ color: p.color }}>{p.name}</span>
+              <span style={{ color: p.text }}>{p.name}</span>
             </span>
           ))}
         </h1>
-        <p className="rp-period">
-          {fmtDate(meta.first_date, i18n.language)} — {fmtDate(meta.last_date, i18n.language)}
-          <span className="rp-sep"> · </span>
-          {fmtNumber(meta.message_count, i18n.language)} {t("report.stats.messages").toLowerCase()}
-        </p>
+        <div className="rp-hero-big">
+          <div className="rp-hero-num">{fmtNumber(meta.message_count, lng)}</div>
+          <div className="rp-hero-label">{t("report.stats.messages").toLowerCase()}</div>
+        </div>
+        <p className="rp-period">{fmtDate(meta.first_date, lng)} — {fmtDate(meta.last_date, lng)}</p>
+        <dl className="rp-facts">
+          <div><dt>{t("report.stats.days")}</dt><dd>{fmtNumber(meta.days_span, lng)}</dd></div>
+          <div><dt>{t("report.stats.calls")}</dt><dd>{fmtNumber(calls, lng)}</dd></div>
+          {perDay != null && <div><dt>{t("report.hero.perDay")}</dt><dd>{fmtNumber(perDay, lng)}</dd></div>}
+        </dl>
+        {onExport && (
+          <button type="button" className="btn btn-primary rp-hero-btn" onClick={() => onExport("summary", "chatprint-summary.png")}>
+            {t("share.downloadSummary")}
+          </button>
+        )}
       </header>
-      <nav className="rp-toc" aria-label={t("report.toc")}>
-        {SECTIONS.map(({ key }) => (
-          <a key={key} href={`#sec-${key}`}>{t(`report.sections.${key}.title`)}</a>
-        ))}
-      </nav>
-      {SECTIONS.map(({ key, C }) => (
-        <C key={key} report={report} people={people} onExport={mode === "public" ? undefined : story.exportStory} />
-      ))}
+      {afterHero}
+      <Toc />
+      {SECTION_IDS.map((id) => {
+        const C = COMPONENTS[id];
+        return <C key={id} report={report} people={people} onExport={onExport} />;
+      })}
+      <ToTop />
       {story.host}
     </article>
   );

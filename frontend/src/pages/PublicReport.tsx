@@ -3,6 +3,8 @@ import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 import { isClientError } from "../api/client";
 import { usePublicReport } from "../api/hooks";
+import Notice from "../report/Notice";
+import ReportSkeleton from "../report/Skeleton";
 import ReportView from "../report/ReportView";
 
 export default function PublicReport() {
@@ -22,16 +24,27 @@ export default function PublicReport() {
   if (error) {
     const gone = isClientError(error);
     return (
-      <div className="stack">
-        <p>{gone ? t("share.link_disabled") : t("errors.internal")}</p>
-        {!gone && <button className="btn" onClick={() => refetch()}>{t("common.retry")}</button>}
-        {cta}
-      </div>
+      <Notice
+        role="alert"
+        title={gone ? t("share.unavailableTitle") : t("share.errorTitle")}
+        actions={
+          <>
+            {!gone && <button className="btn" onClick={() => refetch()}>{t("common.retry")}</button>}
+            {cta}
+          </>
+        }
+      >
+        {gone ? t("share.link_disabled") : t("errors.internal")}
+      </Notice>
     );
   }
-  if (!data) return <p>{t("common.loading")}</p>;
+  if (!data) return <ReportSkeleton />;
   return (
     <>
+      <div className="rp-banner">
+        <p><strong>{t("share.banner")}</strong>{t("share.bannerText")}</p>
+        {cta}
+      </div>
       <ReportView report={data.data} mode="public" />
       <div className="public-cta">{cta}</div>
     </>

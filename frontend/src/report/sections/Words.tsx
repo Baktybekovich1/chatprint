@@ -6,7 +6,7 @@ import { fmtNumber } from "../format";
 import { Card, Duel, Legend, PeopleColumns, Section, TopList } from "../ui";
 import type { SectionProps } from "./types";
 
-const TOP_COLLAPSED = 15;
+const TOP_COLLAPSED = 7;
 const TOP_EXPANDED = 50;
 
 export default function Words({ report, people }: SectionProps) {
@@ -70,7 +70,7 @@ export default function Words({ report, people }: SectionProps) {
               <div className="rp-cloud" aria-label={t("report.words.cloudFor", { name: p.name })}>
                 {items.map(([k, c]) => {
                   const scale = max > min ? (c - min) / (max - min) : 0.5;
-                  return <span key={k} style={{ color: p.color, fontSize: `${(0.9 + scale * 1.1).toFixed(2)}rem` }}>{k}</span>;
+                  return <span key={k} style={{ color: p.text, fontSize: `${(0.9 + scale * 1.1).toFixed(2)}rem` }}>{k}</span>;
                 })}
               </div>
             );

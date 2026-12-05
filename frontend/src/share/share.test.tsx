@@ -87,7 +87,21 @@ test("public page has no share panel and no download buttons", async () => {
   expect(await screen.findByRole("heading", { name: t("report.sections.overview.title") })).toBeInTheDocument();
   expect(screen.queryByRole("region", { name: t("share.title") })).toBeNull();
   expect(screen.queryByRole("button", { name: t("share.downloadSummary") })).toBeNull();
+  for (const l of screen.getAllByRole("link", { name: t("share.cta") })) expect(l).toHaveAttribute("href", "/");
+});
+
+test("public page 404 has a heading and the CTA", async () => {
+  publicPage(404, { code: "not_found" });
+  expect(await screen.findByRole("heading", { level: 1, name: t("share.unavailableTitle") })).toBeInTheDocument();
   expect(screen.getByRole("link", { name: t("share.cta") })).toHaveAttribute("href", "/");
+});
+
+test("collapsible share panel is closed by default and opens on click", () => {
+  render(wrap(<SharePanel version={version} collapsible />));
+  expect(screen.queryByRole("checkbox", { name: t("share.enabled") })).toBeNull();
+  const toggle = screen.getByRole("button", { expanded: false });
+  fireEvent.click(toggle);
+  expect(screen.getByRole("checkbox", { name: t("share.enabled") })).toBeInTheDocument();
 });
 
 test("owner and demo reports have summary and award download buttons; public has none", () => {

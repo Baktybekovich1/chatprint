@@ -1,15 +1,20 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { fmtDate } from "../format";
 import { personOf } from "../people";
-import { Card, Section } from "../ui";
+import { Card, Section, ShowMore } from "../ui";
 import type { SectionProps } from "./types";
+
+const SHOWN = 4;
 
 export default function Contagious({ report, people }: SectionProps) {
   const { t, i18n } = useTranslation();
-  const list = report.sections.contagious ?? [];
+  const all = report.sections.contagious ?? [];
+  const [open, setOpen] = useState(false);
+  const list = open ? all : all.slice(0, SHOWN);
   return (
     <Section id="contagious" title={t("report.sections.contagious.title")}>
-      {list.length === 0 ? (
+      {all.length === 0 ? (
         <Card><p className="rp-empty">{t("report.contagious.empty")}</p></Card>
       ) : (
         <>
@@ -25,9 +30,9 @@ export default function Contagious({ report, people }: SectionProps) {
                   <div className="rp-contagion">
                     <div className="rp-contagion-word">{c.word}</div>
                     <div>
-                      <span style={{ color: o.color, fontWeight: 700 }}>{o.name}</span>
+                      <span style={{ color: o.text, fontWeight: 700 }}>{o.name}</span>
                       {" → "}
-                      <span style={{ color: a.color, fontWeight: 700 }}>{a.name}</span>
+                      <span style={{ color: a.text, fontWeight: 700 }}>{a.name}</span>
                     </div>
                     <div className="rp-hint">
                       {t("report.contagious.firstUse", { date: fmtDate(c.origin_first, i18n.language) })}
@@ -47,6 +52,7 @@ export default function Contagious({ report, people }: SectionProps) {
               );
             })}
           </div>
+          <ShowMore total={all.length} shown={SHOWN} expanded={open} onToggle={() => setOpen((v) => !v)} />
         </>
       )}
     </Section>

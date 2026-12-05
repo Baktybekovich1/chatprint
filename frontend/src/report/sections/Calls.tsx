@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
 import Chart from "../Chart";
 import { alpha, axisStyle } from "../chartTheme";
-import { fmtDate, fmtDuration, fmtNumber } from "../format";
+import { fmtDate, fmtNumber } from "../format";
 import { personOf } from "../people";
-import { Card, Duel, Section, Stat } from "../ui";
+import { Card, Duel, Duration, Section, Stat } from "../ui";
 import type { SectionProps } from "./types";
 
 const OUTCOMES = ["completed", "missed", "busy"] as const;
@@ -26,11 +26,11 @@ export default function Calls({ report, people }: SectionProps) {
     <Section id="calls" title={t("report.sections.calls.title")}>
       <div className="rp-grid-4">
         <Card><Stat value={n(total)} label={t("report.calls.total")} /></Card>
-        <Card><Stat value={fmtDuration(c.total_seconds, t)} label={t("report.calls.totalDuration")} /></Card>
-        <Card><Stat value={fmtDuration(c.avg_seconds, t)} label={t("report.calls.avg")} /></Card>
+        <Card><Stat value={<Duration seconds={c.total_seconds} />} label={t("report.calls.totalDuration")} /></Card>
+        <Card><Stat value={<Duration seconds={c.avg_seconds} />} label={t("report.calls.avg")} /></Card>
         <Card>
           <Stat
-            value={longest ? fmtDuration(longest.seconds, t) : "—"}
+            value={longest ? <Duration seconds={longest.seconds} /> : "—"}
             label={t("report.calls.longest")}
             hint={longest ? t("report.calls.longestHint", { name: personOf(people, longest.by).name, date: fmtDate(longest.date, i18n.language) }) : undefined}
           />
