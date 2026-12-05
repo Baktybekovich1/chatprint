@@ -14,7 +14,7 @@ test("renders at pixelRatio 1 and downloads when sharing files is unavailable", 
   const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
   const node = document.createElement("div");
   await exportImage(node, "a.png");
-  expect(toPng).toHaveBeenCalledWith(node, { pixelRatio: 1, cacheBust: true });
+  expect(toPng).toHaveBeenCalledWith(node, { pixelRatio: 1, cacheBust: true, width: 1080, height: 1920 });
   expect(click).toHaveBeenCalledTimes(1);
 });
 

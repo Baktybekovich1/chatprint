@@ -162,3 +162,22 @@ test("story card renders a hidden participant as a numbered placeholder", () => 
   expect(screen.getByText(t("report.participant", { n: 2 }))).toBeInTheDocument();
   expect(document.querySelector("svg")!.outerHTML).not.toContain("var(--");
 });
+
+test("story cards: brand site, tie text, long names, highlight and unit", async () => {
+  const edge = JSON.parse(JSON.stringify(rep)) as Report;
+  edge.meta.participants[1].name = "Александра-Магдалина 😀😀😀 Длиннофамильная";
+  edge.sections.awards = [{ key: "night_owl", winner: null, value: null }, { key: "speedrunner", winner: "user1", value: 45000 }];
+  const { rerender } = render(<StoryCard report={edge} kind={{ award: "night_owl" }} />);
+  expect(screen.getByText("chatprint.makalabox.com")).toBeInTheDocument();
+  expect(screen.getByText(t("report.awards.tie"))).toBeInTheDocument();
+  expect(screen.getByText(t("awards.night_owl.desc"))).toBeInTheDocument();
+  rerender(<StoryCard report={edge} kind={{ award: "speedrunner" }} />);
+  expect(screen.getByText(t("story.unit.speedrunner"))).toBeInTheDocument();
+  expect(screen.getByText("12 ч 30 мин")).toBeInTheDocument();
+  rerender(<StoryCard report={edge} kind="summary" />);
+  expect(screen.getByText(t("story.highlight.word"))).toBeInTheDocument();
+  expect(screen.getByText(/…$/)).toBeInTheDocument();
+  edge.sections.contagious = [];
+  rerender(<StoryCard report={edge} kind="summary" />);
+  expect(screen.getByText(t("story.highlight.streak"))).toBeInTheDocument();
+});
