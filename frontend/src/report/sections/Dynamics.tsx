@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import Chart from "../Chart";
-import { alpha, axisStyle } from "../chartTheme";
-import { fmtDate } from "../format";
+import { alpha, axisStyle, completeMonths, gradient, monthAxis } from "../chartTheme";
+import { fmtDate, fmtMonth } from "../format";
 import { personOf } from "../people";
 import { Card, Legend, Section, Stat } from "../ui";
 import type { SectionProps } from "./types";
@@ -11,8 +11,10 @@ export default function Dynamics({ report, people }: SectionProps) {
   const d = report.sections.dynamics;
   const bal = d.balance_monthly ?? {};
   const resp = d.response_monthly ?? {};
-  const balMonths = Object.keys(bal).sort();
-  const respMonths = Object.keys(resp).sort();
+  // A first/last month with only a few observed days would draw a false spike or collapse: drop it.
+  const balMonths = completeMonths(Object.keys(bal), report.meta).keys;
+  const respMonths = completeMonths(Object.keys(resp), report.meta).keys;
+  const lng = i18n.language;
   const pauses = d.pauses ?? [];
   const first = d.first_message;
   const fd = (iso: string) => fmtDate(iso, i18n.language);
@@ -24,20 +26,19 @@ export default function Dynamics({ report, people }: SectionProps) {
           <Chart
             label={t("report.dynamics.balance")}
             height={260}
-            minWidth={balMonths.length > 10 ? balMonths.length * 40 : undefined}
             build={(tk) => ({
               tooltip: { trigger: "axis", valueFormatter: (x: number) => `${x}%` },
               grid: { left: 8, right: 16, top: 12, bottom: 8, containLabel: true },
-              xAxis: { type: "category", data: balMonths, boundaryGap: false, ...axisStyle(tk), splitLine: { show: false } },
-              yAxis: { type: "value", min: 0, max: 100, ...axisStyle(tk), axisLabel: { color: tk.muted, formatter: "{value}%" } },
+              xAxis: monthAxis(balMonths, lng, fmtMonth, tk),
+              yAxis: { type: "value", min: 0, max: 100, interval: 25, ...axisStyle(tk), axisLabel: { color: tk.muted, fontSize: tk.fs, formatter: "{value}%" } },
               series: people.map((p) => ({
                 name: p.name,
                 type: "line",
                 stack: "balance",
-                smooth: true,
+                smooth: 0.3,
                 showSymbol: false,
                 lineStyle: { width: 2, color: tk.person(p.index) },
-                areaStyle: { color: alpha(tk.person(p.index), 0.55) },
+                areaStyle: { color: alpha(tk.person(p.index), 0.6) },
                 data: balMonths.map((m) => Math.round((bal[m]?.[p.pid] ?? 0) * 1000) / 10),
               })),
             })}
@@ -50,19 +51,20 @@ export default function Dynamics({ report, people }: SectionProps) {
           <Chart
             label={t("report.dynamics.response")}
             height={240}
-            minWidth={respMonths.length > 10 ? respMonths.length * 40 : undefined}
             build={(tk) => ({
               tooltip: { trigger: "axis", valueFormatter: (x: number | null) => (x == null ? "—" : `${x} ${t("report.dynamics.responseUnit")}`) },
               grid: { left: 8, right: 16, top: 12, bottom: 8, containLabel: true },
-              xAxis: { type: "category", data: respMonths, boundaryGap: false, ...axisStyle(tk), splitLine: { show: false } },
-              yAxis: { type: "value", name: t("report.dynamics.responseUnit"), nameTextStyle: { color: tk.muted }, ...axisStyle(tk) },
+              xAxis: monthAxis(respMonths, lng, fmtMonth, tk),
+              yAxis: { type: "value", name: t("report.dynamics.responseUnit"), nameTextStyle: { color: tk.muted, fontSize: tk.fs, align: "left" }, ...axisStyle(tk) },
               series: people.map((p) => ({
                 name: p.name,
                 type: "line",
-                smooth: true,
+                smooth: 0.3,
                 connectNulls: false,
+                showSymbol: respMonths.length < 4,
                 lineStyle: { width: 3, color: tk.person(p.index) },
                 itemStyle: { color: tk.person(p.index) },
+                areaStyle: { color: gradient(tk.person(p.index)) },
                 data: respMonths.map((m) => {
                   const x = resp[m]?.[p.pid];
                   return x == null ? null : Math.round((x / 60) * 10) / 10;

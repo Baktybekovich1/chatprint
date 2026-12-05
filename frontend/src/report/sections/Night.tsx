@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import Chart from "../Chart";
-import { axisStyle } from "../chartTheme";
+import { axisStyle, catAxis } from "../chartTheme";
 import { fmtNumber } from "../format";
 import { Card, Duel, Section } from "../ui";
 import type { SectionProps } from "./types";
@@ -19,14 +19,14 @@ export default function Night({ report, people }: SectionProps) {
             tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
             grid: { left: 8, right: 32, top: 8, bottom: 8, containLabel: true },
             xAxis: { type: "value", ...axisStyle(tk) },
-            yAxis: { type: "category", inverse: true, data: people.map((p) => p.name), ...axisStyle(tk), splitLine: { show: false } },
+            yAxis: { type: "category", inverse: true, data: people.map((p) => p.name), ...catAxis(tk) },
             series: [{
               type: "bar",
               barMaxWidth: 30,
-              label: { show: true, position: "right", color: tk.text },
+              label: { show: true, position: "right", color: tk.text, fontSize: tk.fs + 1, fontWeight: 600 },
               data: people.map((p) => ({
                 value: s.messages[p.pid] ?? 0,
-                itemStyle: { color: tk.person(p.index), borderRadius: [0, 8, 8, 0] },
+                itemStyle: { color: tk.person(p.index), borderRadius: [0, 6, 6, 0] },
               })),
             }],
           })}

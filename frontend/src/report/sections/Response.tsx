@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import Chart from "../Chart";
-import { alpha, axisStyle } from "../chartTheme";
+import { axisStyle, catAxis, gradient, mix } from "../chartTheme";
 import { fmtDate, fmtDuration } from "../format";
 import type { BucketKey } from "../types";
 import { Card, Duel, Legend, PersonDot, Section } from "../ui";
@@ -27,16 +27,18 @@ export default function Response({ report, people }: SectionProps) {
           height={120 + people.length * 44}
           build={(tk) => ({
             tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
-            legend: { bottom: 0, textStyle: { color: tk.muted }, itemWidth: 12, itemHeight: 12 },
+            legend: { bottom: 0, textStyle: { color: tk.muted, fontSize: tk.fs }, itemWidth: 12, itemHeight: 12, icon: "roundRect" },
             grid: { left: 8, right: 16, top: 8, bottom: 56, containLabel: true },
-            xAxis: { type: "value", max: 100, ...axisStyle(tk), axisLabel: { color: tk.muted, formatter: "{value}%" } },
-            yAxis: { type: "category", inverse: true, data: people.map((p) => p.name), ...axisStyle(tk), splitLine: { show: false } },
+            xAxis: { type: "value", max: 100, ...axisStyle(tk), axisLabel: { color: tk.muted, fontSize: tk.fs, formatter: "{value}%" } },
+            yAxis: { type: "category", inverse: true, data: people.map((p) => p.name), ...catAxis(tk) },
             series: BUCKETS.map((b, i) => ({
               name: t(`report.response.${b}`),
               type: "bar",
               stack: "all",
               barMaxWidth: 30,
-              itemStyle: { color: alpha(tk.accent, 0.25 + i * 0.19) },
+              // Sequential ramp of one hue: fast replies light, slow replies saturated.
+              itemStyle: { color: mix(tk.accent, tk.text, 0.5 - i * 0.125), borderColor: tk.surface, borderWidth: 1 },
+              label: { show: true, fontSize: tk.fs, color: i < 2 ? tk.surface : "#fff", formatter: (x: { value: number }) => (x.value >= 9 ? `${Math.round(x.value)}%` : "") },
               emphasis: { focus: "series" },
               // Percent of each participant's replies falling in the bucket.
               data: people.map((p) => {
@@ -53,20 +55,20 @@ export default function Response({ report, people }: SectionProps) {
         <Chart
           label={t("report.response.byHour")}
           height={260}
-          minWidth={520}
-          build={(tk) => ({
+          build={(tk, { compact }) => ({
             tooltip: { trigger: "axis", valueFormatter: (x: number | null) => (x == null ? "—" : `${x} ${t("report.response.byHourUnit")}`) },
             grid: { left: 8, right: 16, top: 16, bottom: 8, containLabel: true },
-            xAxis: { type: "category", data: hours, boundaryGap: false, ...axisStyle(tk), splitLine: { show: false } },
-            yAxis: { type: "value", name: t("report.response.byHourUnit"), nameTextStyle: { color: tk.muted }, ...axisStyle(tk) },
+            xAxis: { type: "category", data: hours, boundaryGap: false, ...catAxis(tk), axisLabel: { color: tk.muted, fontSize: tk.fs, interval: (i: number) => i % (compact ? 3 : 2) === 0 } },
+            yAxis: { type: "value", name: t("report.response.byHourUnit"), nameTextStyle: { color: tk.muted, fontSize: tk.fs, align: "left" }, ...axisStyle(tk) },
             series: people.map((p) => ({
               name: p.name,
               type: "line",
-              smooth: true,
+              smooth: 0.3,
               connectNulls: false, // null hours leave a gap
               showSymbol: false,
               lineStyle: { width: 3, color: tk.person(p.index) },
               itemStyle: { color: tk.person(p.index) },
+              areaStyle: { color: gradient(tk.person(p.index)) },
               data: hours.map((_, h) => {
                 const x = r.by_hour[p.pid]?.[h];
                 return x == null ? null : Math.round((x / 60) * 10) / 10;

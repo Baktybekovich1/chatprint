@@ -409,7 +409,11 @@
     "notFoundTitle": "Отчёт не найден",
     "errorTitle": "Не удалось загрузить отчёт",
     "failedTitle": "Не удалось обработать чат",
-    "notReadyTitle": "Отчёт ещё готовится"
+    "notReadyTitle": "Отчёт ещё готовится",
+    "charts": {
+      "total": "сообщений",
+      "partial": "неполный месяц"
+    }
   },
   "share": {
     "title": "Поделиться",

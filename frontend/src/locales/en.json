@@ -409,7 +409,11 @@
     "notFoundTitle": "Report not found",
     "errorTitle": "Could not load the report",
     "failedTitle": "Could not process the chat",
-    "notReadyTitle": "The report is still being prepared"
+    "notReadyTitle": "The report is still being prepared",
+    "charts": {
+      "total": "messages",
+      "partial": "partial month"
+    }
   },
   "share": {
     "title": "Share",

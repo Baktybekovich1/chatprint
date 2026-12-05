@@ -24,16 +24,18 @@ export default function Overview({ report, people }: SectionProps) {
         <Legend people={people} />
         <Chart
           label={t("report.radar.title")}
-          height={320}
-          build={(tk) => ({
+          height={({ compact }) => (compact ? 300 : 360)}
+          build={(tk, { compact }) => ({
             tooltip: {},
             radar: {
-              radius: "62%",
+              radius: compact ? "60%" : "62%",
+              center: ["50%", "52%"],
+              nameGap: compact ? 6 : 14,
               indicator: axes.map((a) => ({ name: t(`report.radar.${a}`), max: 100 })),
-              axisName: { color: tk.text },
-              splitLine: { lineStyle: { color: tk.border } },
+              axisName: { color: tk.text, fontSize: tk.fs + 1 },
+              splitLine: { lineStyle: { color: tk.border, opacity: 0.6, type: "dashed" } },
               splitArea: { show: false },
-              axisLine: { lineStyle: { color: tk.border } },
+              axisLine: { lineStyle: { color: tk.border, opacity: 0.6 } },
             },
             series: [{
               type: "radar",
