@@ -6,7 +6,6 @@ import { useChats, useDeleteChat, useDeleteVersion, useRenameChat } from "../api
 import type { Chat, ChatVersion } from "../api/hooks";
 import ConfirmDialog from "../components/ConfirmDialog";
 import EmptyState from "../components/EmptyState";
-import ErrorBox from "../components/ErrorBox";
 
 type Pending = { kind: "chat"; id: number } | { kind: "version"; id: string };
 
@@ -141,9 +140,12 @@ export default function Reports() {
   if (chats.isPending) content = <p className="muted">{t("common.loading")}</p>;
   else if (chats.isError) {
     content = (
-      <ErrorBox message={t("reports.loadError")}>
-        <button type="button" className="btn" onClick={() => chats.refetch()}>{t("common.retry")}</button>
-      </ErrorBox>
+      <EmptyState
+        variant="error"
+        role="alert"
+        title={t("reports.loadError")}
+        actions={<button type="button" className="btn btn-primary" onClick={() => chats.refetch()}>{t("common.retry")}</button>}
+      />
     );
   } else if (chats.data.length === 0) {
     content = (

@@ -94,7 +94,7 @@ export default function Dynamics({ report, people }: SectionProps) {
       {first && (
         <Card title={t("report.dynamics.first")}>
           <Stat
-            value={<span style={{ color: personOf(people, first.by).color }}>{personOf(people, first.by).name}</span>}
+            value={<span style={{ color: personOf(people, first.by).text }}>{personOf(people, first.by).name}</span>}
             label={t("report.dynamics.first")}
             hint={t("report.dynamics.firstHint", { date: fd(first.date) })}
           />

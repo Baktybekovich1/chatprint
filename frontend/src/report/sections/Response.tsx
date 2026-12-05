@@ -84,7 +84,7 @@ export default function Response({ report, people }: SectionProps) {
             return (
               <div className="rp-duel-item" key={p.pid}>
                 <div className="rp-duel-name"><PersonDot person={p} />{p.name}</div>
-                <div className="big-number rp-duel-num" style={{ color: p.color }}>{dur(ig?.seconds)}</div>
+                <div className="big-number rp-duel-num" style={{ color: p.text }}>{dur(ig?.seconds)}</div>
                 {ig && <div className="rp-hint">{t("report.response.ignoreHint", { date: fmtDate(ig.date, i18n.language) })}</div>}
               </div>
             );

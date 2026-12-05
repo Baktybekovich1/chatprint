@@ -108,7 +108,7 @@ export default function Activity({ report, people }: SectionProps) {
                 <div className="rp-duel-name"><PersonDot person={p} />{p.name}</div>
                 <div className="rp-chrono">
                   <span className="rp-chrono-icon" aria-hidden>{c ? ICON[c] : ""}</span>
-                  <span className="rp-chrono-name" style={{ color: p.color }}>{c ? t(`report.activity.${c}`) : "—"}</span>
+                  <span className="rp-chrono-name" style={{ color: p.text }}>{c ? t(`report.activity.${c}`) : "—"}</span>
                 </div>
               </div>
             );

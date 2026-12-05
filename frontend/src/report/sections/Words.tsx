@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import Chart from "../Chart";
-import { axisStyle } from "../chartTheme";
-import { fmtNumber } from "../format";
+import { axisStyle, completeMonths, monthAxis } from "../chartTheme";
+import { fmtMonth, fmtNumber } from "../format";
 import { Card, Duel, Legend, PeopleColumns, Section, TopList } from "../ui";
 import type { SectionProps } from "./types";
 
@@ -20,7 +20,7 @@ export default function Words({ report, people }: SectionProps) {
   const word = picked && wordKeys.includes(picked) ? picked : wordKeys[0];
   const limit = expanded ? TOP_EXPANDED : TOP_COLLAPSED;
   const series = word ? w.monthly_top[word] : {};
-  const months = Object.keys(series).sort();
+  const months = completeMonths(Object.keys(series), report.meta).keys;
 
   return (
     <Section id="words" title={t("report.sections.words.title")}>
@@ -114,11 +114,10 @@ export default function Words({ report, people }: SectionProps) {
           <Chart
             label={t("report.words.wordTime")}
             height={240}
-            minWidth={months.length > 12 ? months.length * 40 : undefined}
             build={(tk) => ({
               tooltip: { trigger: "axis" },
               grid: { left: 8, right: 16, top: 16, bottom: 8, containLabel: true },
-              xAxis: { type: "category", data: months, boundaryGap: false, ...axisStyle(tk), splitLine: { show: false } },
+              xAxis: monthAxis(months, i18n.language, fmtMonth, tk),
               yAxis: { type: "value", minInterval: 1, ...axisStyle(tk) },
               series: people.map((p) => ({
                 name: p.name,

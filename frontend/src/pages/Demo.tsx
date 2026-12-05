@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import Notice from "../report/Notice";
+import EmptyState from "../components/EmptyState";
 import ReportSkeleton from "../report/Skeleton";
 import ReportView from "../report/ReportView";
 import type { Report } from "../report/types";
@@ -29,13 +29,14 @@ export default function Demo() {
       </div>
       {data && <ReportView report={data} mode="demo" />}
       {isError && (
-        <Notice
+        <EmptyState
+        page
+        variant="error"
           role="alert"
           title={t("report.errorTitle")}
           actions={<button className="btn btn-primary" onClick={() => load()}>{t("common.retry")}</button>}
-        >
-          {t("errors.internal")}
-        </Notice>
+        text={t("errors.internal")}
+        />
       )}
       {!data && !isError && <ReportSkeleton />}
     </>

@@ -17,12 +17,24 @@ export interface ChartTokens {
   fs: number;
 }
 
-const FALLBACK = {
-  text: "#f3f4f7", muted: "#9aa0ad", border: "#2b2f3a", surface: "#181a21",
-  surface2: "#21242d", accent: "#7c6cff", p1: "#ff7a59", p2: "#2fc4b2",
+// Used only when CSS variables are unavailable (tests/SSR); mirrors the tokens in styles.css.
+const FALLBACK_DARK = {
+  text: "#f3f4f7", muted: "#9aa0ad", border: "#2a2e39", surface: "#15171d",
+  surface2: "#1d2028", accent: "#6d5bf6", p1: "#ff7a59", p2: "#2fc4b2",
+};
+const FALLBACK_LIGHT = {
+  text: "#15171c", muted: "#5f6675", border: "#e1e4ec", surface: "#ffffff",
+  surface2: "#eef0f6", accent: "#5a48f0", p1: "#c2381a", p2: "#0b7a6c",
 };
 
+function isLight(): boolean {
+  const forced = document.documentElement.getAttribute("data-theme");
+  if (forced) return forced === "light";
+  return !!window.matchMedia?.("(prefers-color-scheme: light)").matches;
+}
+
 function read(): ChartTokens {
+  const FALLBACK = isLight() ? FALLBACK_LIGHT : FALLBACK_DARK;
   const cs = getComputedStyle(document.documentElement);
   const v = (name: string, fb: string) => cs.getPropertyValue(name).trim() || fb;
   const p1 = v("--p1", FALLBACK.p1);

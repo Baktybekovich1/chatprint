@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import Chart from "../Chart";
-import { alpha, axisStyle } from "../chartTheme";
-import { fmtDate, fmtNumber } from "../format";
+import { alpha, axisStyle, completeMonths, monthAxis } from "../chartTheme";
+import { fmtDate, fmtMonth, fmtNumber } from "../format";
 import { personOf } from "../people";
 import { Card, Duel, Duration, Section, Stat } from "../ui";
 import type { SectionProps } from "./types";
@@ -20,7 +20,7 @@ export default function Calls({ report, people }: SectionProps) {
       </Section>
     );
   }
-  const months = Object.keys(c.monthly ?? {}).sort();
+  const months = completeMonths(Object.keys(c.monthly ?? {}), report.meta).keys;
   const longest = c.longest;
   return (
     <Section id="calls" title={t("report.sections.calls.title")}>
@@ -66,11 +66,10 @@ export default function Calls({ report, people }: SectionProps) {
           <Chart
             label={t("report.calls.monthly")}
             height={240}
-            minWidth={months.length > 10 ? months.length * 40 : undefined}
             build={(tk) => ({
               tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
               grid: { left: 8, right: 16, top: 16, bottom: 8, containLabel: true },
-              xAxis: { type: "category", data: months, ...axisStyle(tk), splitLine: { show: false } },
+              xAxis: monthAxis(months, i18n.language, fmtMonth, tk, true),
               yAxis: { type: "value", minInterval: 1, ...axisStyle(tk) },
               series: [{ type: "bar", barMaxWidth: 34, itemStyle: { color: tk.accent, borderRadius: [8, 8, 0, 0] }, data: months.map((m) => c.monthly[m]) }],
             })}

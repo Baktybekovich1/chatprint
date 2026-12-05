@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { errorMessage } from "../api/errorMessage";
 import { useVersion } from "../api/hooks";
-import ErrorBox from "../components/ErrorBox";
+import EmptyState from "../components/EmptyState";
 
 const STAGES = ["parse", "count", "words", "charts"] as const;
 
@@ -23,18 +23,16 @@ export default function Processing() {
 
   if (error) {
     return (
-      <div className="processing">
-        <h1>{t("processing.failedTitle")}</h1>
-        <ErrorBox message={errText(error)} hint={t("processing.retryHint")}>{retry}</ErrorBox>
-      </div>
+      <EmptyState page variant="error" role="alert" title={t("processing.failedTitle")} text={errText(error)} actions={retry}>
+        <p className="muted">{t("processing.retryHint")}</p>
+      </EmptyState>
     );
   }
   if (data?.status === "failed") {
     return (
-      <div className="processing">
-        <h1>{t("processing.failedTitle")}</h1>
-        <ErrorBox message={errText(data.error_code)} hint={t("processing.retryHint")}>{retry}</ErrorBox>
-      </div>
+      <EmptyState page variant="error" role="alert" title={t("processing.failedTitle")} text={errText(data.error_code)} actions={retry}>
+        <p className="muted">{t("processing.retryHint")}</p>
+      </EmptyState>
     );
   }
 

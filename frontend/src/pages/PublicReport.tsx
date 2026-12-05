@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 import { isClientError } from "../api/client";
 import { usePublicReport } from "../api/hooks";
-import Notice from "../report/Notice";
+import EmptyState from "../components/EmptyState";
 import ReportSkeleton from "../report/Skeleton";
 import ReportView from "../report/ReportView";
 
@@ -24,7 +24,9 @@ export default function PublicReport() {
   if (error) {
     const gone = isClientError(error);
     return (
-      <Notice
+      <EmptyState
+        page
+        variant={gone ? "unavailable" : "error"}
         role="alert"
         title={gone ? t("share.unavailableTitle") : t("share.errorTitle")}
         actions={
@@ -33,9 +35,8 @@ export default function PublicReport() {
             {cta}
           </>
         }
-      >
-        {gone ? t("share.link_disabled") : t("errors.internal")}
-      </Notice>
+        text={gone ? t("share.link_disabled") : t("errors.internal")}
+      />
     );
   }
   if (!data) return <ReportSkeleton />;

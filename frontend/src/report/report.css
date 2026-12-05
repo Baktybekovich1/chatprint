@@ -98,7 +98,6 @@
 .rp-bar span { display: block; height: 100%; border-radius: 99px; }
 .rp-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; margin: 0 0 8px; padding: 0; font-size: 0.9rem; }
 .rp-legend li { display: flex; align-items: center; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
-.chart-scroll { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
 .rp-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .rp-pill {
   border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
@@ -134,7 +133,7 @@
 .rp-emoji { text-align: center; padding: 8px 4px; border-radius: 12px; background: var(--surface-2); min-width: 0; }
 .rp-emoji b { display: block; font-size: 1.6rem; font-weight: 400; line-height: 1.2; }
 .rp-emoji small { color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.rp-select { font: inherit; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); max-width: 100%; margin-bottom: 10px; }
+.rp-select { font: inherit; padding: 6px 10px; min-height: 40px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); max-width: 100%; margin-bottom: 10px; }
 .rp-contagion { display: grid; gap: 8px; }
 .rp-contagion-word { font-size: 1.4rem; font-weight: 800; overflow-wrap: anywhere; }
 .rp-strip { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: var(--surface-2); }
@@ -177,12 +176,6 @@
 }
 .rp-banner p { margin: 0; flex: 1 1 220px; font-size: 0.9rem; }
 .rp-banner strong { display: block; }
-.rp-notice { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 56px 16px; }
-.rp-notice h1 { margin: 0; font-size: clamp(1.5rem, 6vw, 2rem); }
-.rp-notice p { margin: 0; color: var(--text-muted); max-width: 30em; }
-.rp-notice-icon { width: 72px; height: 72px; color: var(--text-muted); }
-.rp-notice-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
-.rp-notice .btn { min-height: 44px; display: inline-flex; align-items: center; }
 
 /* skeleton */
 .rp-skel { display: grid; gap: 12px; }

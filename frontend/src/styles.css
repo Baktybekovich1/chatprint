@@ -329,7 +329,7 @@ h3 { font-size: var(--fs-md); margin: 0 0 var(--sp-1); font-weight: 600; }
 .reports-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-4); }
 .reports-head h1 { margin: 0; }
 .chat-list { display: grid; gap: var(--sp-3); }
-.chat-title { background: none; border: 0; padding: 0; min-height: 32px; font: inherit; font-size: var(--fs-lg); font-weight: 800; letter-spacing: -0.01em; color: inherit; cursor: text; text-align: left; overflow-wrap: anywhere; }
+.chat-title { background: none; border: 0; padding: 0; min-height: 40px; font: inherit; font-size: var(--fs-lg); font-weight: 800; letter-spacing: -0.01em; color: inherit; cursor: text; text-align: left; overflow-wrap: anywhere; }
 .chat-title-input { font: inherit; font-size: var(--fs-md); width: 100%; max-width: 100%; box-sizing: border-box; min-height: 44px; }
 .chat-card { display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; }
 .chat-card p { margin: 0; }
@@ -376,6 +376,8 @@ h3 { font-size: var(--fs-md); margin: 0 0 var(--sp-1); font-weight: 600; }
 .empty-state h1 { font-size: var(--fs-xl); }
 .empty-state p { margin: 0; max-width: 32em; font-size: var(--fs-md); }
 .empty-state .btn { margin-top: var(--sp-2); }
+.empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2); margin-top: var(--sp-2); }
+.empty-actions .btn { margin-top: 0; min-height: 44px; display: inline-flex; align-items: center; }
 .empty-art { width: 140px; height: auto; display: block; margin-bottom: var(--sp-2); }
 .google-button { display: flex; align-items: center; min-height: 40px; max-width: 100%; }
 .rp-pauses { display: grid; gap: var(--sp-3); }

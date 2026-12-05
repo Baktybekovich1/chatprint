@@ -43,16 +43,20 @@ type Props = {
   variant?: EmptyVariant;
   /** Render the title as <h1> (full-page states) instead of <h2>. */
   page?: boolean;
+  role?: "alert" | "status";
+  /** Row of buttons under the text. */
+  actions?: ReactNode;
 };
 
-export default function EmptyState({ title, text, children, variant = "empty", page = false }: Props) {
+export default function EmptyState({ title, text, children, variant = "empty", page = false, role, actions }: Props) {
   const Heading = page ? "h1" : "h2";
   return (
-    <div className="card empty-state">
+    <div className="card empty-state" role={role}>
       <EmptyArt variant={variant} />
       <Heading>{title}</Heading>
       {text && <p className="muted">{text}</p>}
       {children}
+      {actions && <div className="empty-actions">{actions}</div>}
     </div>
   );
 }

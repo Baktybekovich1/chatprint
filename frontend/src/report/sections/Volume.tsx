@@ -63,7 +63,7 @@ export default function Volume({ report, people }: SectionProps) {
         <ul className="cp-donut-legend">
           {people.map((p) => (
             <li key={p.pid}>
-              <span className="cp-donut-pct" style={{ color: p.index === 0 ? "var(--p1-text, var(--p1))" : p.index === 1 ? "var(--p2-text, var(--p2))" : p.color }}>
+              <span className="cp-donut-pct" style={{ color: p.text }}>
                 {total ? fmtNumber(Math.round(((v.messages[p.pid] ?? 0) / total) * 100), i18n.language) : 0}%
               </span>
               <span className="cp-donut-name"><span className="rp-dot" style={{ background: p.color }} aria-hidden />{p.name}</span>

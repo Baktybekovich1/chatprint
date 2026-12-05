@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { ApiError } from "../api/client";
 import { useVersion } from "../api/hooks";
 import { errorMessage } from "../api/errorMessage";
-import Notice from "../report/Notice";
+import EmptyState from "../components/EmptyState";
 import ReportSkeleton from "../report/Skeleton";
 import ReportView from "../report/ReportView";
 import SharePanel from "../share/SharePanel";
@@ -15,7 +15,9 @@ export default function ReportPage() {
   if (error) {
     const notFound = error instanceof ApiError && error.status === 404;
     return (
-      <Notice
+      <EmptyState
+        page
+        variant={notFound ? "notfound" : "error"}
         role="alert"
         title={notFound ? t("report.notFoundTitle") : t("report.errorTitle")}
         actions={
@@ -24,31 +26,33 @@ export default function ReportPage() {
             <Link className="btn" to="/reports">{t("common.myReports")}</Link>
           </>
         }
-      >
-        {notFound ? t("report.notFound") : errorMessage(t, i18n, error)}
-      </Notice>
+        text={notFound ? t("report.notFound") : errorMessage(t, i18n, error)}
+      />
     );
   }
   if (!data) return <ReportSkeleton />;
   if (data.status === "failed") {
     return (
-      <Notice
+      <EmptyState
+        page
+        variant="error"
         role="alert"
         title={t("report.failedTitle")}
         actions={<Link className="btn btn-primary" to="/upload">{t("processing.another")}</Link>}
-      >
-        {errorMessage(t, i18n, data.error_code || "internal")}
-      </Notice>
+        text={errorMessage(t, i18n, data.error_code || "internal")}
+      />
     );
   }
   if (data.status !== "done" || !data.data) {
     return (
-      <Notice
+      <EmptyState
+        page
+        variant="empty"
+        role="status"
         title={t("report.notReadyTitle")}
         actions={<Link className="btn btn-primary" to={`/processing/${versionId ?? data.id}`}>{t("report.openProgress")}</Link>}
-      >
-        {t("report.notReady")}
-      </Notice>
+        text={t("report.notReady")}
+      />
     );
   }
   return (
