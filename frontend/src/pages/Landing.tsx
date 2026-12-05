@@ -104,6 +104,7 @@ export default function Landing() {
             <li key={k}>{t(`landing.privacy.${k}`)}</li>
           ))}
         </ul>
+        <p><Link to="/privacy">{t("privacy.more")}</Link></p>
       </section>
     </div>
   );

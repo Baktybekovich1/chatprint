@@ -7,6 +7,7 @@ import Upload from "./pages/Upload";
 import Processing from "./pages/Processing";
 import Reports from "./pages/Reports";
 import RequireAuth from "./auth/RequireAuth";
+import Privacy from "./pages/Privacy";
 import NotFound from "./pages/NotFound";
 
 // Report pages pull in echarts and html-to-image: load them on demand.
@@ -26,6 +27,7 @@ export const routes: RouteObject[] = [
     element: <Layout />,
     children: [
       { path: "/", element: <Landing /> },
+      { path: "/privacy", element: <Privacy /> },
       { path: "/demo", element: lazyEl(<Demo />) },
       { path: "/upload", element: <RequireAuth><Upload /></RequireAuth> }, // *
       { path: "/processing/:id", element: <RequireAuth><Processing /></RequireAuth> }, // *

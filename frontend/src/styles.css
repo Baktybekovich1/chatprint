@@ -187,3 +187,8 @@ h2 { font-size: 1.4rem; margin: 0 0 0.5em; }
   padding: 10px 12px; border-radius: 12px; background: var(--surface-2);
   border: 1px solid var(--border); border-left: 4px solid var(--p1); color: var(--text);
 }
+
+.app-footer { max-width: 960px; margin: 0 auto; padding: 16px; font-size: 0.875rem; text-align: center; }
+.privacy-page { max-width: 720px; }
+.privacy-page h2 { font-size: 1.1rem; margin: 20px 0 6px; }
+.muted { color: var(--text-muted); }

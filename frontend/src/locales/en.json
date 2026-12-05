@@ -469,5 +469,40 @@
     "deleteTitle": "Delete account?",
     "deleteBody": "All your reports and data will be permanently deleted.",
     "deleteConfirm": "Delete forever"
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "updated": "Effective December 5, 2026",
+    "more": "Learn more",
+    "footerLink": "Privacy Policy",
+    "intro": "Chatprint analyzes an exported Telegram chat and shows you statistics. This page explains, briefly and in plain language, what we do with your data.",
+    "signin": {
+      "h": "Signing in with Google",
+      "p": "We use Google Sign-In only to identify your account. We receive your Google account ID, email address and name. We do not request anything else from your Google account."
+    },
+    "upload": {
+      "h": "The file you upload",
+      "p": "Your Telegram export is processed on our server and deleted right after the analysis, whether it succeeds or fails. An hourly cleanup job also removes any leftover files."
+    },
+    "stored": {
+      "h": "What we store",
+      "p": "We never store message text. We keep only aggregated statistics: message counts, dates, and frequency lists of words, phrases and emoji. Reports are kept until you delete them or delete your account. Deleting your account deletes everything."
+    },
+    "sharing": {
+      "h": "Sharing a report",
+      "p": "By default a report is visible only to you. You turn the share link on yourself and can turn it off at any time. Before sharing you can rename participants or hide their names."
+    },
+    "nothird": {
+      "h": "What we do not do",
+      "p": "We do not use AI or language models, we do not use third-party analytics, and we do not sell or share your data with third parties."
+    },
+    "cookies": {
+      "h": "Cookies",
+      "p": "We use only essential cookies: the sign-in session and a CSRF protection token. There are no advertising or analytics cookies."
+    },
+    "contact": {
+      "h": "Contact",
+      "p": "For questions about your data, contact the owner of the service."
+    }
   }
 }

@@ -19,6 +19,9 @@ export default function Layout() {
       <main className="app-main">
         <Outlet />
       </main>
+      <footer className="app-footer">
+        <Link to="/privacy">{t("privacy.footerLink")}</Link>
+      </footer>
     </>
   );
 }
