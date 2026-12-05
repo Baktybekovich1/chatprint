@@ -29,7 +29,7 @@ export default function Records({ report, people }: SectionProps) {
               key={p.pid}
               icon="📜"
               label={`${t("report.records.message")} · ${p.name}`}
-              value={m ? <span style={{ color: p.color }}>{t("report.records.messageValue", { n: fmtNumber(m.words, lng) })}</span> : "—"}
+              value={m ? <span style={{ color: p.text }}>{t("report.records.messageValue", { n: fmtNumber(m.words, lng) })}</span> : "—"}
               hint={m ? fmtDate(m.date, lng) : undefined}
             />
           );

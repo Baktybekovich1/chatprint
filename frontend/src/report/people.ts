@@ -8,6 +8,8 @@ export interface Person {
   name: string;
   /** CSS color (a theme variable for the first two participants). */
   color: string;
+  /** Text-safe variant of `color` (AA contrast on the surface); use it for coloured TEXT. */
+  text: string;
   index: number;
 }
 
@@ -19,6 +21,18 @@ export function colorOf(index: number): string {
   if (index === 0) return "var(--p1)";
   if (index === 1) return "var(--p2)";
   return EXTRA[(index - 2) % EXTRA.length];
+}
+
+/** Text-safe colour: package A defines --p1-text/--p2-text; falls back to the fill colour before that. */
+export function textColorOf(index: number): string {
+  if (index === 0) return "var(--p1-text, var(--p1))";
+  if (index === 1) return "var(--p2-text, var(--p2))";
+  return colorOf(index);
+}
+
+/** First letter/emoji of a name for avatars. */
+export function initialOf(name: string): string {
+  return (Array.from(name.trim())[0] ?? "?").toUpperCase();
 }
 
 function shorten(name: string): string {
@@ -34,7 +48,7 @@ export function peopleOf(report: Pick<Report, "meta">, t: TFunction): Person[] {
   return report.meta.participants.map((p, index) => {
     const hidden = /^#(\d+)$/.exec(p.name);
     const name = hidden ? t("report.participant", { n: hidden[1] }) : shorten(p.name);
-    return { pid: p.id, name, color: colorOf(index), index };
+    return { pid: p.id, name, color: colorOf(index), text: textColorOf(index), index };
   });
 }
 
@@ -46,5 +60,5 @@ export function usePeople(report: Pick<Report, "meta">): Person[] {
 
 /** Finds a participant by id; unknown ids get a neutral placeholder so sections never crash. */
 export function personOf(people: Person[], pid: Pid): Person {
-  return people.find((p) => p.pid === pid) ?? { pid, name: String(pid), color: "var(--text-muted)", index: people.length };
+  return people.find((p) => p.pid === pid) ?? { pid, name: String(pid), color: "var(--text-muted)", text: "var(--text-muted)", index: people.length };
 }

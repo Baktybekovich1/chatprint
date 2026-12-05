@@ -24,7 +24,7 @@ export default function AffectionStyle({ report, people }: SectionProps) {
                   {WARM.map((k) => (
                     <div className="rp-tile" key={k}>
                       <div className="rp-tile-label">{t(`report.affection.${k}`)}</div>
-                      <div className="big-number rp-tile-value" style={{ color: p.color }}>{n(a[k][p.pid])}</div>
+                      <div className="big-number rp-tile-value" style={{ color: p.text }}>{n(a[k][p.pid])}</div>
                     </div>
                   ))}
                 </div>

@@ -19,10 +19,10 @@ export default function Media({ report, people }: SectionProps) {
       <Card title={t("report.media.grid")}>
         <Legend people={people} />
         <div className="rp-tiles">
-          {GRID.map(([k, icon]) => (
+          {GRID.filter(([k]) => people.some((p) => (m[k][p.pid] ?? 0) > 0)).map(([k, icon]) => (
             <Tile key={k} icon={icon} label={t(`report.media.${k}`)}>
               <div className="rp-nums">
-                {people.map((p) => <span key={p.pid} style={{ color: p.color }}>{Array.from(p.name)[0]} {n(m[k][p.pid])}</span>)}
+                {people.map((p) => <span key={p.pid} style={{ color: p.text }}><i className="rp-nums-who">{Array.from(p.name)[0]}</i> {n(m[k][p.pid])}</span>)}
               </div>
             </Tile>
           ))}
@@ -35,8 +35,9 @@ export default function Media({ report, people }: SectionProps) {
               {(p) => {
                 const v = m[k][p.pid];
                 return (
-                  <div className="big-number rp-tile-value" style={{ color: p.color }}>
-                    {t("report.media.countDuration", { num: n(v?.count), duration: fmtDuration(v?.seconds ?? 0, t) })}
+                  <div>
+                    <div className="big-number rp-tile-value" style={{ color: p.text }}>{n(v?.count)}</div>
+                    <div className="rp-hint">{fmtDuration(v?.seconds ?? 0, t)}</div>
                   </div>
                 );
               }}

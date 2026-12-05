@@ -35,7 +35,7 @@ async function copyText(text: string): Promise<boolean> {
   }
 }
 
-export default function SharePanel({ version }: { version: Version }) {
+export default function SharePanel({ version, collapsible = false }: { version: Version; collapsible?: boolean }) {
   const { t, i18n } = useTranslation();
   const share = useShare(version.id);
   const people = version.data?.meta.participants ?? [];
@@ -49,6 +49,7 @@ export default function SharePanel({ version }: { version: Version }) {
       }),
     ),
   );
+  const [open, setOpen] = useState(!collapsible);
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
   const token = stored?.token;
@@ -78,8 +79,21 @@ export default function SharePanel({ version }: { version: Version }) {
   }
 
   return (
-    <section className="card share-panel" aria-labelledby="share-title">
-      <h2 id="share-title" className="rp-h2">{t("share.title")}</h2>
+    <section className={`card share-panel${collapsible ? " is-collapsible" : ""}`} aria-labelledby="share-title">
+      {collapsible ? (
+        <h2 id="share-title" className="share-head">
+          <button type="button" className="share-toggle" aria-expanded={open} aria-label={`${t("share.title")}. ${t("share.toggle")}`} onClick={() => setOpen((v) => !v)}>
+            <span>{t("share.title")}</span>
+            {stored?.enabled && <span className="badge">{t("share.enabled")}</span>}
+            <svg className="share-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+        </h2>
+      ) : (
+        <h2 id="share-title" className="rp-h2">{t("share.title")}</h2>
+      )}
+      {open && (<>
       <label className="share-row">
         <input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} />
         {t("share.enabled")}
@@ -126,6 +140,7 @@ export default function SharePanel({ version }: { version: Version }) {
       <button type="button" className="btn btn-primary" disabled={share.isPending || invalid} onClick={save}>
         {share.isPending ? t("share.saving") : share.isSuccess ? t("share.saved") : t("share.save")}
       </button>
+      </>)}
     </section>
   );
 }

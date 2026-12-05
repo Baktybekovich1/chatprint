@@ -378,7 +378,26 @@
       "empty": "No awards yet"
     },
     "notFound": "Report not found or deleted",
-    "openProgress": "The report is processing — view progress"
+    "openProgress": "The report is processing — view progress",
+    "hero": {
+      "perDay": "Messages per day",
+      "avatarsLabel": "Participants"
+    },
+    "durationUnit": {
+      "s": "s",
+      "min": "min",
+      "h": "h",
+      "d": "d"
+    },
+    "toTop": "Back to top",
+    "list": {
+      "showAll": "Show all ({{n}})",
+      "showLess": "Show less"
+    },
+    "notFoundTitle": "Report not found",
+    "errorTitle": "Could not load the report",
+    "failedTitle": "Could not process the chat",
+    "notReadyTitle": "The report is still being prepared"
   },
   "share": {
     "title": "Share",
@@ -399,7 +418,12 @@
     "downloadAward": "Download",
     "exporting": "Preparing the image…",
     "slogan": "The fingerprint of your chat",
-    "aliasInvalid": "The name must be 1–40 characters"
+    "aliasInvalid": "The name must be 1–40 characters",
+    "unavailableTitle": "Link unavailable",
+    "errorTitle": "Could not load the report",
+    "banner": "A report shared with you",
+    "bannerText": "A chat analysis made with Chatprint. Want one for your own chat?",
+    "toggle": "Show or hide sharing settings"
   },
   "errors": {
     "not_json": "This file does not look like a Telegram JSON export",

@@ -1,6 +1,7 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import i18n from "../i18n";
 import ReportView from "./ReportView";
+import { Duration } from "./ui";
 import type { Report } from "./types";
 import fixture from "../test/fixtures/report.json";
 
@@ -90,4 +91,31 @@ test("media grid labels per-person numbers with participant names", () => {
   expect(grid.textContent).toContain("Бакыт");
   expect(grid.textContent).toContain("Айгуль");
   expect(grid.querySelector(".rp-nums")!.textContent).toMatch(/Б\s*\d/);
+});
+
+test("TOC links every section and the hero shows the headline number", () => {
+  render(<ReportView report={fixture as unknown as Report} mode="owner" />);
+  const nav = screen.getByRole("navigation", { name: t("report.toc") });
+  const links = nav.querySelectorAll("a");
+  expect(links.length).toBe(KEYS.length);
+  for (const a of links) expect(document.getElementById(a.getAttribute("href")!.slice(1))).not.toBeNull();
+  expect(document.querySelector(".rp-hero-num")!.textContent).toMatch(/\d/);
+});
+
+test("long lists are collapsed behind a show-all toggle", () => {
+  const r: any = structuredClone(fixture);
+  r.sections.awards = Array.from({ length: 9 }, (_, i) => ({ key: "chatterbox", winner: "user1", value: i }));
+  render(<ReportView report={r} mode="owner" />);
+  const awards = document.getElementById("sec-awards")!;
+  expect(awards.querySelectorAll(".rp-award-card").length).toBe(6);
+  fireEvent.click(awards.querySelector(".rp-more")!);
+  expect(awards.querySelectorAll(".rp-award-card").length).toBe(9);
+});
+
+test("durations keep digits and units in separate nowrap parts", () => {
+  render(<Duration seconds={12 * 3600 + 22 * 60} />);
+  const parts = document.querySelectorAll(".rp-dur-part");
+  expect(parts.length).toBe(2);
+  expect(parts[0].textContent).toBe("12" + t("report.durationUnit.h"));
+  expect(parts[1].textContent).toBe("22" + t("report.durationUnit.min"));
 });

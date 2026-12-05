@@ -7,7 +7,7 @@ import type { SectionProps } from "./types";
 
 const sum = (o: Record<string, number> | undefined) => Object.values(o ?? {}).reduce((a, b) => a + b, 0);
 
-export default function Overview({ report, people, onExport }: SectionProps) {
+export default function Overview({ report, people }: SectionProps) {
   const { t, i18n } = useTranslation();
   const { meta, sections: s } = report;
   const n = (v: number) => fmtNumber(v, i18n.language);
@@ -49,11 +49,6 @@ export default function Overview({ report, people, onExport }: SectionProps) {
           })}
         />
       </Card>
-      {onExport && (
-        <button type="button" className="btn btn-primary rp-dl" onClick={() => onExport("summary", "chatprint-summary.png")}>
-          {t("share.downloadSummary")}
-        </button>
-      )}
     </Section>
   );
 }
