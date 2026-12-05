@@ -378,7 +378,11 @@
       "empty": "No awards yet"
     },
     "notFound": "Report not found or deleted",
-    "openProgress": "The report is processing — view progress"
+    "openProgress": "The report is processing — view progress",
+    "charts": {
+      "total": "messages",
+      "partial": "partial month"
+    }
   },
   "share": {
     "title": "Share",

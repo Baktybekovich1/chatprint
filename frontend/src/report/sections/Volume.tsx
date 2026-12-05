@@ -8,6 +8,7 @@ export default function Volume({ report, people }: SectionProps) {
   const { t, i18n } = useTranslation();
   const v = report.sections.volume;
   const metrics = ["messages", "words", "chars"] as const;
+  const total = people.reduce((s, p) => s + (v.messages[p.pid] ?? 0), 0);
   return (
     <Section id="volume" title={t("report.sections.volume.title")}>
       <Card title={t("report.volume.avgWords")} hint={t("report.volume.avgWordsHint")}>
@@ -32,15 +33,25 @@ export default function Volume({ report, people }: SectionProps) {
       <Card title={t("report.volume.share")}>
         <Chart
           label={t("report.volume.share")}
-          height={260}
+          height={220}
           build={(tk) => ({
             tooltip: { trigger: "item", formatter: "{b}: {c} ({d}%)" },
+            title: {
+              text: fmtNumber(total, i18n.language),
+              subtext: t("report.charts.total"),
+              left: "center", top: "center", itemGap: 2,
+              textStyle: { color: tk.text, fontSize: 34, fontWeight: 800 },
+              subtextStyle: { color: tk.muted, fontSize: 12 },
+            },
             series: [{
               type: "pie",
-              radius: ["52%", "76%"],
+              radius: ["62%", "86%"],
+              padAngle: 2,
               avoidLabelOverlap: true,
-              itemStyle: { borderColor: tk.surface, borderWidth: 3, borderRadius: 8 },
-              label: { color: tk.text, formatter: "{b}\n{d}%" },
+              itemStyle: { borderColor: tk.surface, borderWidth: 2, borderRadius: 10 },
+              label: { show: false },
+              labelLine: { show: false },
+              emphasis: { scale: false },
               data: people.map((p) => ({
                 name: p.name,
                 value: v.messages[p.pid] ?? 0,
@@ -49,6 +60,16 @@ export default function Volume({ report, people }: SectionProps) {
             }],
           })}
         />
+        <ul className="cp-donut-legend">
+          {people.map((p) => (
+            <li key={p.pid}>
+              <span className="cp-donut-pct" style={{ color: p.index === 0 ? "var(--p1-text, var(--p1))" : p.index === 1 ? "var(--p2-text, var(--p2))" : p.color }}>
+                {total ? fmtNumber(Math.round(((v.messages[p.pid] ?? 0) / total) * 100), i18n.language) : 0}%
+              </span>
+              <span className="cp-donut-name"><span className="rp-dot" style={{ background: p.color }} aria-hidden />{p.name}</span>
+            </li>
+          ))}
+        </ul>
       </Card>
     </Section>
   );
