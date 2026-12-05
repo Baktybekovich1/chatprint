@@ -180,7 +180,7 @@ test("shows translated export error", async () => {
   - **Activity** — heatmap 7×24 на каждого (переключатель участника или суммарно); calendar heatmap (ECharts `calendar`, по году — переключатель годов); stacked bar по месяцам; цифры: самый активный день, самая длинная серия; хронотип каждого (иконки сова/жаворонок/солнце); line «оба онлайн по часам».
   - **Night** — bar ночных сообщений; два «счётчика»: кто последний перед сном / кто первый утром.
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```ts
 // report/format.test.ts
@@ -203,8 +203,8 @@ test("renders all section headings from demo fixture", () => {
 ```
 (`echarts-for-react` в jsdom мокается в `test/setup.ts` — рендерит `<div data-testid="chart" />`.) `peopleOf(report, t)` — чистая функция, которую использует хук `usePeople`.
 
-- [ ] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
-- [ ] **Step 5: Commit** `feat(web): report shell and first sections`
+- [x] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
+- [x] **Step 5: Commit** `feat(web): report shell and first sections`
 
 ---
 
@@ -223,10 +223,10 @@ test("renders all section headings from demo fixture", () => {
 - **Records** — плитки рекордов.
 - **Awards** — сетка карточек наград (иконка, `awards.<key>.title`, победитель, значение); `winner: null` → «Ничья».
 
-- [ ] **Step 1: Failing tests** `ReportView.test.tsx` (дополнить): все 16 заголовков секций из демо-фикстуры; `Calls` с `initiated` нулями → текст `report.calls.empty`; `Contagious` с `[]` → `report.contagious.empty`; `Awards` c `winner: null` → `report.awards.tie`.
-- [ ] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
-- [ ] **Step 5: Visual check** `npm run dev`, открыть `/demo` на ширине 1280 и 360 px: нет горизонтального скролла страницы (heatmap/calendar скроллятся в своей карточке), подписи не налезают, оба цвета участников консистентны во всех графиках. Сделать скриншоты в `docs/screens/` для владельца.
-- [ ] **Step 6: Commit** `feat(web): remaining report sections`
+- [x] **Step 1: Failing tests** `ReportView.test.tsx` (дополнить): все 16 заголовков секций из демо-фикстуры; `Calls` с `initiated` нулями → текст `report.calls.empty`; `Contagious` с `[]` → `report.contagious.empty`; `Awards` c `winner: null` → `report.awards.tie`.
+- [x] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
+- [x] **Step 5: Visual check** `npm run dev`, открыть `/demo` на ширине 1280 и 360 px: нет горизонтального скролла страницы (heatmap/calendar скроллятся в своей карточке), подписи не налезают, оба цвета участников консистентны во всех графиках. Сделать скриншоты в `docs/screens/` для владельца.
+- [x] **Step 6: Commit** `feat(web): remaining report sections`
 
 ---
 
@@ -242,7 +242,7 @@ test("renders all section headings from demo fixture", () => {
 - `PublicReport` — `GET /api/public/:token` → `ReportView mode="public"` (без панели шеринга) + CTA «Проанализируй свою переписку» → `/`; 404 → страница `share.link_disabled` + CTA.
 - В отчёте владельца: кнопки «Скачать картинку итога» и «Скачать» на каждой карточке награды.
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 
 ```ts
 test("share panel sends aliases with hidden name as null", async () => {
@@ -254,7 +254,7 @@ test("public page 404 shows link-disabled message", async () => {
 test("public page has no share panel", async () => { /* 200 → no element with role region name t("share.title") */ });
 ```
 
-- [ ] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
-- [ ] **Step 5: Manual check** — скачать карточку итога и одну награду с `/demo`: PNG 1080×1920, шрифты и эмодзи отрисованы.
-- [ ] **Step 6: Full suite** `npm test` → PASS; `npm run build` → без ошибок TypeScript.
-- [ ] **Step 7: Commit** `feat(web): sharing, public report, story cards`
+- [x] **Step 2: FAIL** → **Step 3: Implement** → **Step 4: PASS.**
+- [x] **Step 5: Manual check** — скачать карточку итога и одну награду с `/demo`: PNG 1080×1920, шрифты и эмодзи отрисованы.
+- [x] **Step 6: Full suite** `npm test` → PASS; `npm run build` → без ошибок TypeScript.
+- [x] **Step 7: Commit** `feat(web): sharing, public report, story cards`

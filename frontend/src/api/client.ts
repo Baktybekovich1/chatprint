@@ -9,9 +9,19 @@ export class ApiError extends Error {
   }
 }
 
+/** 4xx responses are final (not-found/forbidden/validation): do not retry them. */
+export function isClientError(err: unknown): boolean {
+  return err instanceof ApiError && err.status >= 400 && err.status < 500;
+}
+
+/** react-query retry predicate: retry network/5xx errors a few times, never 4xx. */
+export function retryUnlessClientError(count: number, err: unknown): boolean {
+  return !isClientError(err) && count < 3;
+}
+
 const UNSAFE = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
-function csrfCookie(): string | null {
+export function csrfCookie(): string | null {
   const m = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]*)/);
   return m ? decodeURIComponent(m[1]) : null;
 }

@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { api, ensureCsrf } from "../api/client";
 import ConfirmDialog from "../components/ConfirmDialog";
 import GoogleButton from "./GoogleButton";
-import { ME_KEY, useMe } from "./useMe";
+import { resetSession, useMe } from "./useMe";
 
 export default function UserMenu() {
   const { t } = useTranslation();
@@ -26,7 +26,7 @@ export default function UserMenu() {
       await call();
       setConfirming(false);
       setOpen(false);
-      await qc.invalidateQueries({ queryKey: ME_KEY });
+      await resetSession(qc);
       navigate("/");
     } catch {
       setError(true);

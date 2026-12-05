@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ApiError } from "../api/client";
+import { errorMessage } from "../api/errorMessage";
 import { useChats, useDeleteChat, useDeleteVersion, useRenameChat } from "../api/hooks";
 import type { Chat, ChatVersion } from "../api/hooks";
 import ConfirmDialog from "../components/ConfirmDialog";
@@ -10,15 +10,8 @@ import ErrorBox from "../components/ErrorBox";
 
 type Pending = { kind: "chat"; id: number } | { kind: "version"; id: string };
 
-function errorText(t: (k: string) => string, e: unknown): string {
-  const code = e instanceof ApiError ? e.code : "internal";
-  const key = `errors.${code}`;
-  const msg = t(key);
-  return msg === key ? t("errors.internal") : msg;
-}
-
 function ChatTitle({ chat }: { chat: Chat }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const rename = useRenameChat();
   const [editing, setEditing] = useState(false);
   const [value, setValue] = useState(chat.title);
@@ -30,7 +23,7 @@ function ChatTitle({ chat }: { chat: Chat }) {
     if (title === chat.title) return setEditing(false);
     rename.mutate(
       { id: chat.id, title },
-      { onSuccess: () => { setError(null); setEditing(false); }, onError: (e) => setError(errorText(t, e)) },
+      { onSuccess: () => { setError(null); setEditing(false); }, onError: (e) => setError(errorMessage(t, i18n, e)) },
     );
   }
 
@@ -101,9 +94,9 @@ function ChatCard({ chat, onDelete }: { chat: Chat; onDelete: (p: Pending) => vo
       </p>
       <div className="chat-actions">
         {latestDone ? (
-          <Link className="btn primary" to={`/reports/${latestDone.id}`}>{t("reports.open")}</Link>
+          <Link className="btn btn-primary" to={`/reports/${latestDone.id}`}>{t("reports.open")}</Link>
         ) : (
-          <button type="button" className="btn primary" disabled title={t("reports.noDone")}>{t("reports.open")}</button>
+          <button type="button" className="btn btn-primary" disabled title={t("reports.noDone")}>{t("reports.open")}</button>
         )}
         <button type="button" className="btn" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
           {open ? t("reports.hideVersions") : t("reports.showVersions")}
@@ -122,7 +115,7 @@ function ChatCard({ chat, onDelete }: { chat: Chat; onDelete: (p: Pending) => vo
 }
 
 export default function Reports() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const chats = useChats();
   const delChat = useDeleteChat();
   const delVersion = useDeleteVersion();
@@ -131,7 +124,7 @@ export default function Reports() {
 
   function confirm() {
     if (!pending) return;
-    const opts = { onSuccess: () => { setPending(null); setError(null); }, onError: (e: unknown) => setError(errorText(t, e)) };
+    const opts = { onSuccess: () => { setPending(null); setError(null); }, onError: (e: unknown) => setError(errorMessage(t, i18n, e)) };
     if (pending.kind === "chat") delChat.mutate(pending.id, opts);
     else delVersion.mutate(pending.id, opts);
   }
@@ -147,7 +140,7 @@ export default function Reports() {
   } else if (chats.data.length === 0) {
     content = (
       <EmptyState title={t("reports.emptyTitle")} text={t("reports.emptyText")}>
-        <Link className="btn primary" to="/upload">{t("reports.emptyCta")}</Link>
+        <Link className="btn btn-primary" to="/upload">{t("reports.emptyCta")}</Link>
       </EmptyState>
     );
   } else {

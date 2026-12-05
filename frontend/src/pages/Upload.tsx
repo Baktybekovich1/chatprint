@@ -1,7 +1,7 @@
 import { useRef, useState, type DragEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ApiError } from "../api/client";
+import { errorMessage } from "../api/errorMessage";
 import { useUpload } from "../api/hooks";
 import ErrorBox from "../components/ErrorBox";
 
@@ -13,7 +13,7 @@ export default function Upload() {
   const { start, progress } = useUpload();
   const [uploading, setUploading] = useState(false);
   const [dragOver, setDragOver] = useState(false);
-  const [errorCode, setErrorCode] = useState<string | null>(null);
+  const [errorCode, setErrorCode] = useState<unknown>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   async function handle(file: File | undefined) {
@@ -26,7 +26,7 @@ export default function Upload() {
       const versionId = await start(file);
       navigate(`/processing/${versionId}`);
     } catch (e) {
-      setErrorCode(e instanceof ApiError ? e.code : "internal");
+      setErrorCode(e);
       setUploading(false);
     }
   }
@@ -37,7 +37,6 @@ export default function Upload() {
     void handle(e.dataTransfer.files[0]);
   }
 
-  const errKey = errorCode && `errors.${errorCode}`;
   const pct = Math.round(progress * 100);
 
   return (
@@ -76,8 +75,8 @@ export default function Upload() {
           </div>
         )}
       </div>
-      {errKey && (
-        <ErrorBox message={i18n.exists(errKey) ? t(errKey) : t("errors.internal")} />
+      {errorCode !== null && (
+        <ErrorBox message={errorMessage(t, i18n, errorCode)} />
       )}
     </div>
   );

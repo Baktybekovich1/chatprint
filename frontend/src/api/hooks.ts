@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api, ApiError, ensureCsrf } from "./client";
+import { api, ApiError, csrfCookie, ensureCsrf, retryUnlessClientError } from "./client";
+import type { Report } from "../report/types";
 
 export type VersionStatus = "pending" | "processing" | "done" | "failed";
 export type VersionStage = "" | "parse" | "count" | "words" | "charts";
@@ -15,9 +16,11 @@ export type Version = {
   message_count?: number | null;
   first_date?: string | null;
   last_date?: string | null;
-  data?: unknown;
-  share?: unknown;
+  data?: Report | null;
+  share?: ShareState | null;
 };
+
+export type ShareState = { enabled: boolean; token: string | null; aliases: Record<string, string | null> };
 
 const POLL_MS = 2000;
 
@@ -28,18 +31,12 @@ export function useVersion(id: string | undefined, { poll = true }: { poll?: boo
     queryFn: () => api<Version>(`/versions/${id}`),
     enabled: !!id,
     // 4xx (404/403) is final: show it at once; network/5xx keep a few retries.
-    retry: (count, err) =>
-      !(err instanceof ApiError && err.status >= 400 && err.status < 500) && count < 3,
+    retry: retryUnlessClientError,
     refetchInterval: (query) => {
       const s = query.state.data?.status;
       return poll && (s === "pending" || s === "processing") ? POLL_MS : false;
     },
   });
-}
-
-function csrfCookie(): string | null {
-  const m = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]*)/);
-  return m ? decodeURIComponent(m[1]) : null;
 }
 
 /** Parse an error response like api() does; any 413 means too_large (nginx may answer non-JSON). */
@@ -145,4 +142,27 @@ export function useDeleteChat() {
 /** DELETE /api/versions/:id (the chat disappears with its last version) */
 export function useDeleteVersion() {
   return useChatsMutation((id: string) => api<void>(`/versions/${id}`, { method: "DELETE" }));
+}
+
+/** PUT /api/versions/:id/share; omit `aliases` to keep the stored ones, `{}` clears them. */
+export function useShare(versionId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (body: { enabled: boolean; aliases?: Record<string, string | null> }) => {
+      await ensureCsrf();
+      return api<ShareState>(`/versions/${versionId}/share`, { method: "PUT", json: body });
+    },
+    onSuccess: (share) =>
+      qc.setQueryData<Version>(["version", versionId], (v) => (v ? { ...v, share } : v)),
+  });
+}
+
+/** GET /api/public/:token (no auth); 404 means the link is disabled or unknown. */
+export function usePublicReport(token: string | undefined) {
+  return useQuery<{ data: Report }>({
+    queryKey: ["public", token],
+    queryFn: () => api<{ data: Report }>(`/public/${token}`),
+    enabled: !!token,
+    retry: retryUnlessClientError,
+  });
 }
