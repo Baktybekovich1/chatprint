@@ -1,7 +1,7 @@
 from django.conf import settings
 from django.contrib.auth import get_user_model, login, logout
 from django.db import IntegrityError, transaction
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.middleware.csrf import get_token
 from google.auth.exceptions import TransportError
 from google.auth.transport import requests as google_requests
@@ -93,8 +93,13 @@ def google_login(request):
 
 
 @api_view(["GET", "DELETE"])
-@permission_classes([IsAuthenticated])
+@permission_classes([AllowAny])
 def me(request):
+    if not request.user.is_authenticated:
+        if request.method == "GET":
+            # Anonymous is a normal state: answer 200/null so the console stays clean.
+            return JsonResponse(None, safe=False)
+        return Response({"detail": "Authentication required"}, status=403)
     if request.method == "DELETE":
         user = request.user
         logout(request)

@@ -57,7 +57,8 @@
       "aggregates": "We store only aggregates: numbers and charts, never your messages.",
       "noAi": "No AI: a plain algorithm does the counting, your text is sent nowhere.",
       "delete": "Delete your reports and account any time."
-    }
+    },
+    "exampleBadge": "example"
   },
   "upload": {
     "title": "Upload a chat",
@@ -66,7 +67,13 @@
     "drop": "Drop your result.json here",
     "choose": "Choose file",
     "limit": ".json only, up to 500 MB",
-    "uploading": "Uploading… {{pct}}%"
+    "uploading": "Uploading… {{pct}}%",
+    "dropActive": "Drop the file here",
+    "prepareTitle": "What to prepare",
+    "prep1": "Telegram Desktop on a computer",
+    "prep2": "Export of one personal chat as JSON",
+    "prep3": "No media: photos and videos are not needed",
+    "errorHint": "You need result.json from Telegram Desktop: Export chat history, JSON format."
   },
   "processing": {
     "title": "Processing your chat",
@@ -77,7 +84,11 @@
       "count": "Counting messages",
       "words": "Analysing words",
       "charts": "Building charts"
-    }
+    },
+    "failedTitle": "Could not process the file",
+    "queued": "Queued",
+    "stepOf": "Step {{n}} of {{total}}",
+    "retryHint": "Check the export and try again."
   },
   "reports": {
     "title": "My reports",
@@ -108,7 +119,8 @@
     "loadError": "Could not load reports",
     "emptyTitle": "No reports yet",
     "emptyText": "Upload a chat export and your first report will appear here.",
-    "emptyCta": "Upload a chat"
+    "emptyCta": "Upload a chat",
+    "messagesShort": "messages"
   },
   "report": {
     "title": "Report",
@@ -417,7 +429,10 @@
     "not_ready": "The report is not ready yet",
     "bad_alias": "Invalid link address",
     "bad_title": "The title must be 1–200 characters",
-    "bad_request": "Invalid request"
+    "bad_request": "Invalid request",
+    "notFoundText": "This page does not exist or has moved.",
+    "unavailableTitle": "Link unavailable",
+    "unavailableText": "The owner may have turned it off, or the address has a typo."
   },
   "awards": {
     "chatterbox": {

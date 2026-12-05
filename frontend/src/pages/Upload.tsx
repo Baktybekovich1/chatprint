@@ -43,7 +43,7 @@ export default function Upload() {
     <div className="upload">
       <h1>{t("upload.title")}</h1>
       <p className="muted">
-        {t("upload.hint")} <Link to="/#howto">{t("upload.howto")}</Link>
+        {t("upload.hint")} <Link to="/#howto" className="upload-howto">{t("upload.howto")}</Link>
       </p>
       <div
         className={`card dropzone${dragOver ? " drag-over" : ""}${uploading ? " disabled" : ""}`}
@@ -52,7 +52,12 @@ export default function Upload() {
         onDragLeave={() => setDragOver(false)}
         onDrop={onDrop}
       >
-        <p>{t("upload.drop")}</p>
+        <span className="drop-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 16V4M7 9l5-5 5 5" /><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3" />
+          </svg>
+        </span>
+        <p className="drop-title">{dragOver ? t("upload.dropActive") : t("upload.drop")}</p>
         <button type="button" className="btn btn-primary" disabled={uploading} onClick={() => inputRef.current?.click()}>
           {t("upload.choose")}
         </button>
@@ -76,8 +81,20 @@ export default function Upload() {
         )}
       </div>
       {errorCode !== null && (
-        <ErrorBox message={errorMessage(t, i18n, errorCode)} />
+        <ErrorBox message={errorMessage(t, i18n, errorCode)} hint={t("upload.errorHint")} />
       )}
+      <section className="card prepare">
+        <h2>{t("upload.prepareTitle")}</h2>
+        <ul>
+          {(["prep1", "prep2", "prep3"] as const).map((k) => (
+            <li key={k}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              <span>{t(`upload.${k}`)}</span>
+            </li>
+          ))}
+        </ul>
+        <Link to="/#howto" className="upload-howto">{t("upload.howto")}</Link>
+      </section>
     </div>
   );
 }

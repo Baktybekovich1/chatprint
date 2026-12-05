@@ -25,8 +25,13 @@ def test_google_login_invalid(_v, client, db):
     assert r.status_code == 400 and r.json() == {"code": "invalid_token"}
 
 
-def test_me_requires_login(client, db):
-    assert client.get("/api/auth/me").status_code == 403
+def test_me_anonymous_is_null(client, db):
+    r = client.get("/api/auth/me")
+    assert r.status_code == 200 and r.json() is None
+
+
+def test_delete_me_requires_login(client, db):
+    assert client.delete("/api/auth/me").status_code == 403
 
 
 def test_delete_account(client_auth, user):

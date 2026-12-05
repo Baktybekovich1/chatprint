@@ -86,12 +86,20 @@ function ChatCard({ chat, onDelete }: { chat: Chat; onDelete: (p: Pending) => vo
     ? t("reports.period", { from: df.format(new Date(latestDone.first_date)), to: df.format(new Date(latestDone.last_date)) })
     : null;
   return (
-    <section className="card chat-card">
+    <section className="card chat-card interactive">
       <ChatTitle chat={chat} />
-      <p className="muted">
-        {t("reports.versions", { count: chat.versions.length })}
-        {period && <> · {period}</>}
-      </p>
+      <div className="chat-meta">
+        {latestDone?.message_count != null && (
+          <div className="chat-stat">
+            <b>{new Intl.NumberFormat(i18n.language).format(latestDone.message_count)}</b>
+            <span>{t("reports.messagesShort")}</span>
+          </div>
+        )}
+        <p className="muted">
+          {t("reports.versions", { count: chat.versions.length })}
+          {period && <> · {period}</>}
+        </p>
+      </div>
       <div className="chat-actions">
         {latestDone ? (
           <Link className="btn btn-primary" to={`/reports/${latestDone.id}`}>{t("reports.open")}</Link>
@@ -101,7 +109,7 @@ function ChatCard({ chat, onDelete }: { chat: Chat; onDelete: (p: Pending) => vo
         <button type="button" className="btn" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
           {open ? t("reports.hideVersions") : t("reports.showVersions")}
         </button>
-        <button type="button" className="btn danger" onClick={() => onDelete({ kind: "chat", id: chat.id })}>{t("reports.deleteChat")}</button>
+        <button type="button" className="btn btn-ghost danger-text spacer" onClick={() => onDelete({ kind: "chat", id: chat.id })}>{t("reports.deleteChat")}</button>
       </div>
       {open && (
         <ul className="version-list">
@@ -156,7 +164,10 @@ export default function Reports() {
   const isChat = pending?.kind === "chat";
   return (
     <>
-      <h1>{t("reports.title")}</h1>
+      <div className="reports-head">
+        <h1>{t("reports.title")}</h1>
+        {chats.data && chats.data.length > 0 && <Link className="btn btn-primary" to="/upload">{t("reports.emptyCta")}</Link>}
+      </div>
       {content}
       {pending && (
         <ConfirmDialog

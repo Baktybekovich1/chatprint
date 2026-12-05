@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import GoogleButton from "../auth/GoogleButton";
 import { useMe } from "../auth/useMe";
+import { HOWTO_ART } from "./HowtoArt";
 
 type DemoReport = {
   meta: { message_count: number; days_span: number };
@@ -60,20 +61,39 @@ export default function Landing() {
   return (
     <div className="landing">
       <section className="hero">
-        <h1 className="hero-title">{t("landing.title")}</h1>
-        <p className="hero-sub">{t("landing.subtitle")}</p>
-        <div className="hero-actions">
-          {me.data ? (
-            <Link to="/upload" className="btn btn-primary">{t("landing.upload")}</Link>
-          ) : (
-            !me.isLoading && <GoogleButton />
-          )}
-          <Link to="/demo" className="btn">{t("landing.demo")}</Link>
+        <div>
+          <h1 className="hero-title">{t("landing.title")}</h1>
+          <p className="hero-sub">{t("landing.subtitle")}</p>
+          <div className="hero-actions">
+            {me.data ? (
+              <Link to="/upload" className="btn btn-primary btn-lg">{t("landing.upload")}</Link>
+            ) : (
+              !me.isLoading && <GoogleButton />
+            )}
+            <Link to="/demo" className="btn btn-lg">{t("landing.demo")}</Link>
+          </div>
+        </div>
+        <div className="hero-preview" aria-hidden="true">
+          <div className="phone">
+            <span className="badge badge-accent" style={{ alignSelf: "flex-start" }}>{t("landing.exampleBadge")}</span>
+            <div className="phone-who">
+              <span className="avatar a1">A</span>
+              <span className="avatar a2">B</span>
+              <span className="muted">&amp;</span>
+            </div>
+            <div className="phone-big">{nf.format(demo.data?.messages ?? 3519)}</div>
+            <div className="phone-split"><i /><i /></div>
+            <div className="phone-nums"><span className="n1">54%</span><span className="n2">46%</span></div>
+            <div className="phone-bars">
+              {[30, 44, 70, 38, 56, 90, 48, 62, 34, 76].map((h, i) => <i key={i} style={{ height: `${h}%` }} />)}
+            </div>
+          </div>
         </div>
       </section>
 
       {stats && (
         <section className="stats" aria-label={t("landing.statsTitle")}>
+          <span className="badge badge-accent stats-badge">{t("landing.exampleBadge")}</span>
           {stats.map(([key, value]) => (
             <div key={key} className="card stat" data-testid={`stat-${key}`}>
               <div className="big-number">{nf.format(value)}</div>
@@ -84,24 +104,39 @@ export default function Landing() {
       )}
 
       <section id="howto">
-        <h2>{t("landing.howtoTitle")}</h2>
-        <p className="muted">{t("landing.howtoIntro")}</p>
+        <div className="section-head">
+          <h2>{t("landing.howtoTitle")}</h2>
+          <p className="muted">{t("landing.howtoIntro")}</p>
+        </div>
         <ol className="howto">
-          {STEPS.map((n) => (
-            <li key={n} className="card howto-step" data-testid={`howto-step-${n}`}>
-              <img src={`/howto/${n}.svg`} alt={t(`landing.steps.${n}.alt`)} loading="lazy" />
-              <h3><span className="step-n">{n}</span> {t(`landing.steps.${n}.title`)}</h3>
-              <p className="muted">{t(`landing.steps.${n}.text`)}</p>
-            </li>
-          ))}
+          {STEPS.map((n) => {
+            const Art = HOWTO_ART[n];
+            return (
+              <li key={n} className="card howto-step" data-testid={`howto-step-${n}`}>
+                <Art label={t(`landing.steps.${n}.alt`)} />
+                <div className="howto-body">
+                  <h3><span className="step-n" aria-hidden="true">{n}</span> {t(`landing.steps.${n}.title`)}</h3>
+                  <p className="muted">{t(`landing.steps.${n}.text`)}</p>
+                </div>
+              </li>
+            );
+          })}
         </ol>
       </section>
 
       <section className="card privacy" data-testid="privacy">
-        <h2>{t("landing.privacyTitle")}</h2>
+        <div className="privacy-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="4" y="10.5" width="16" height="10" rx="3" /><path d="M8 10.5V8a4 4 0 018 0v2.5" /><path d="M12 15v2" />
+          </svg>
+          <h2>{t("landing.privacyTitle")}</h2>
+        </div>
         <ul>
           {PRIVACY.map((k) => (
-            <li key={k}>{t(`landing.privacy.${k}`)}</li>
+            <li key={k}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              <span>{t(`landing.privacy.${k}`)}</span>
+            </li>
           ))}
         </ul>
         <p><Link to="/privacy">{t("privacy.more")}</Link></p>

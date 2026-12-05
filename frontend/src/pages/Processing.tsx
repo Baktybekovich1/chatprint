@@ -24,33 +24,62 @@ export default function Processing() {
   if (error) {
     return (
       <div className="processing">
-        <ErrorBox message={errText(error)}>{retry}</ErrorBox>
+        <h1>{t("processing.failedTitle")}</h1>
+        <ErrorBox message={errText(error)} hint={t("processing.retryHint")}>{retry}</ErrorBox>
       </div>
     );
   }
   if (data?.status === "failed") {
     return (
       <div className="processing">
-        <ErrorBox message={errText(data.error_code)}>{retry}</ErrorBox>
+        <h1>{t("processing.failedTitle")}</h1>
+        <ErrorBox message={errText(data.error_code)} hint={t("processing.retryHint")}>{retry}</ErrorBox>
       </div>
     );
   }
 
-  // Index of the active stage; -1 while pending (before the first stage).
-  const active = data?.status === "done" ? STAGES.length : STAGES.indexOf(data?.stage as (typeof STAGES)[number]);
+  // Index of the active stage; a queued (pending) job shows the first stage as waiting-active.
+  const active =
+    data?.status === "done"
+      ? STAGES.length
+      : data?.status === "pending"
+        ? 0
+        : STAGES.indexOf(data?.stage as (typeof STAGES)[number]);
+  const doneCount = Math.max(0, Math.min(active, STAGES.length));
+  const pct = data ? Math.round(((doneCount + (active >= 0 && active < STAGES.length ? 0.5 : 0)) / STAGES.length) * 100) : 0;
 
   return (
     <div className="processing">
-      <h1>{t("processing.title")}</h1>
+      <div className="proc-head">
+        <span className="spinner-dot" aria-hidden="true" />
+        <h1>{t("processing.title")}</h1>
+      </div>
       <p className="muted">{data ? t("processing.hint") : t("common.loading")}</p>
+      <div className="progress" role="progressbar" aria-label={t("processing.title")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+        <div className="progress-bar" style={{ width: `${pct}%` }} />
+      </div>
       <ol className="card stage-list">
         {STAGES.map((s, i) => {
           const state = i < active ? "done" : i === active ? "active" : "pending";
-          const icon = state === "done" ? "✓" : state === "active" ? "…" : "○";
           return (
-            <li key={s} data-testid={`stage-${s}`} data-state={state} className={`stage stage-${state}`}>
-              <span className="stage-icon" aria-hidden="true">{icon}</span>
+            <li
+              key={s}
+              data-testid={`stage-${s}`}
+              data-state={state}
+              className={`stage stage-${state}`}
+              aria-current={state === "active" ? "step" : undefined}
+            >
+              <span className="stage-icon" aria-hidden="true">
+                {state === "done" && (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                )}
+              </span>
               <span>{t(`processing.stages.${s}`)}</span>
+              {state === "active" && (
+                <span className="stage-wait">
+                  {data?.status === "pending" ? t("processing.queued") : t("processing.stepOf", { n: i + 1, total: STAGES.length })}
+                </span>
+              )}
             </li>
           );
         })}

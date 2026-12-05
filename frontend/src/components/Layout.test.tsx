@@ -15,7 +15,8 @@ test("renders layout, switches language and toggles theme", async () => {
     </QueryClientProvider>,
   );
   expect(screen.getByRole("heading")).toHaveTextContent("Страница не найдена");
-  await userEvent.click(screen.getByRole("button", { name: "EN" }));
+  await userEvent.click(screen.getByRole("button", { name: /Язык/ }));
+  await userEvent.click(screen.getByRole("button", { name: "English" }));
   expect(screen.getByRole("heading")).toHaveTextContent("Page not found");
   await userEvent.click(screen.getByRole("button", { name: /theme/i }));
   expect(localStorage.getItem("theme")).toMatch(/dark|light/);

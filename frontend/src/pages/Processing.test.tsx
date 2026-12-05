@@ -71,3 +71,17 @@ test("unknown error code falls back to internal", async () => {
   setup([ver({ status: "failed", error_code: "weird" })]);
   expect(await screen.findByText(i18n.t("errors.internal"))).toBeInTheDocument();
 });
+
+test("queued job shows the first stage as active with a progress bar", async () => {
+  setup([ver({ status: "pending" })]);
+  const first = await screen.findByTestId("stage-parse");
+  expect(first).toHaveAttribute("data-state", "active");
+  expect(first).toHaveAttribute("aria-current", "step");
+  expect(screen.getByRole("progressbar")).toBeInTheDocument();
+});
+
+test("failed state has a page heading", async () => {
+  setup([ver({ status: "failed", error_code: "empty_chat" })]);
+  await screen.findByText(i18n.t("errors.empty_chat"));
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(i18n.t("processing.failedTitle"));
+});

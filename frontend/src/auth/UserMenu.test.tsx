@@ -45,3 +45,21 @@ test("account deletion clears cached chats", async () => {
   await userEvent.click(screen.getByRole("button", { name: i18n.t("auth.deleteConfirm") }));
   await waitFor(() => expect(qc.getQueryData(["chats"])).toBeUndefined());
 });
+
+test("account button falls back to the email local part when the name is empty", async () => {
+  await i18n.changeLanguage("ru");
+  vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ id: 1, email: "bakyt@x.kg", name: "" }), { status: 200 })));
+  const router = createMemoryRouter([{ path: "*", element: <UserMenu /> }], { initialEntries: ["/reports"] });
+  render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><RouterProvider router={router} /></QueryClientProvider>);
+  const btn = await screen.findByRole("button", { name: "bakyt" });
+  expect(btn).toHaveTextContent("b");
+});
+
+test("anonymous /auth/me answers 200 null: no user, no sign-in button on the landing page", async () => {
+  await i18n.changeLanguage("ru");
+  vi.stubGlobal("fetch", vi.fn(async () => new Response("null", { status: 200 })));
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const router = createMemoryRouter([{ path: "*", element: <UserMenu /> }], { initialEntries: ["/"] });
+  render(<QueryClientProvider client={qc}><RouterProvider router={router} /></QueryClientProvider>);
+  await waitFor(() => expect(qc.getQueryData(["me"])).toBeNull());
+});
