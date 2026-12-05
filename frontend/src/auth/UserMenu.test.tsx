@@ -23,7 +23,7 @@ async function setup() {
   }));
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   qc.setQueryData(["chats"], [{ id: 1, title: "secret chat", versions: [] }]);
-  const router = createMemoryRouter([{ path: "*", element: <UserMenu /> }]);
+  const router = createMemoryRouter([{ path: "*", element: <UserMenu /> }], { initialEntries: ["/reports"] });
   render(<QueryClientProvider client={qc}><RouterProvider router={router} /></QueryClientProvider>);
   await userEvent.click(await screen.findByRole("button", { name: "Айгуль" }));
   return qc;
@@ -34,7 +34,9 @@ test("logout clears cached chats", async () => {
   await userEvent.click(screen.getByRole("menuitem", { name: i18n.t("common.signOut") }));
   await waitFor(() => expect(qc.getQueryData(["chats"])).toBeUndefined());
   await waitFor(() => expect(qc.getQueryData(["me"])).toBeNull());
-  expect(await screen.findByRole("button", { name: i18n.t("auth.signIn") })).toBeInTheDocument();
+  // Logout lands on "/", where the hero owns the sign-in button.
+  expect(screen.queryByRole("button", { name: "Айгуль" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: i18n.t("auth.signIn") })).not.toBeInTheDocument();
 });
 
 test("account deletion clears cached chats", async () => {

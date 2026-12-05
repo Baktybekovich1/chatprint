@@ -22,3 +22,18 @@ def test_logging_configured():
     from config.settings import LOGGING
     assert LOGGING["root"]["level"] == "INFO"
     assert {"django", "django.request", "reports", "accounts", "celery"} <= set(LOGGING["loggers"])
+
+
+def test_renderers_json_only_in_production():
+    from config.settings import _renderer_classes
+
+    assert _renderer_classes(False) == ["rest_framework.renderers.JSONRenderer"]
+    assert "rest_framework.renderers.BrowsableAPIRenderer" in _renderer_classes(True)
+
+
+def test_health_json_for_html_accept():
+    from rest_framework.test import APIClient
+
+    r = APIClient().get("/api/health", HTTP_ACCEPT="text/html")
+    assert r.status_code == 200
+    assert r["Content-Type"].startswith("application/json")

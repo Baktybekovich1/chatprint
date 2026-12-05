@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { api, ensureCsrf } from "../api/client";
@@ -12,12 +12,14 @@ export default function UserMenu() {
   const me = useMe();
   const qc = useQueryClient();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState(false);
 
   if (me.isPending) return null;
-  if (!me.data) return <GoogleButton />;
+  // The landing hero already has a sign-in button; GSI must be initialised once per page.
+  if (!me.data) return pathname === "/" ? null : <GoogleButton />;
 
   async function finish(call: () => Promise<unknown>) {
     try {

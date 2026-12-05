@@ -66,3 +66,10 @@ test("hides numbers block when demo fetch fails", async () => {
   await screen.findAllByRole("button", { name: "Войти через Google" });
   expect(screen.queryByTestId("stat-messages")).not.toBeInTheDocument();
 });
+
+test("logged-out landing renders exactly one Google sign-in button", async () => {
+  setup(null);
+  const title = i18n.t("auth.noClientId");
+  await screen.findAllByTitle(title);
+  expect(screen.getAllByTitle(title)).toHaveLength(1);
+});

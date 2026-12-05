@@ -92,7 +92,21 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 X_FRAME_OPTIONS = "DENY"
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
+def _renderer_classes(debug: bool) -> list[str]:
+    classes = ["rest_framework.renderers.JSONRenderer"]
+    if debug:
+        classes.append("rest_framework.renderers.BrowsableAPIRenderer")
+    return classes
+
+
 REST_FRAMEWORK = {
+    # In production never answer 406 to a browser's Accept: text/html; just serve JSON.
+    "DEFAULT_CONTENT_NEGOTIATION_CLASS": (
+        "rest_framework.negotiation.DefaultContentNegotiation"
+        if DEBUG
+        else "config.negotiation.IgnoreClientContentNegotiation"
+    ),
+    "DEFAULT_RENDERER_CLASSES": _renderer_classes(DEBUG),
     "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.SessionAuthentication"],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
 }
