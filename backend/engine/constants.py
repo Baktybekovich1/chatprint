@@ -11,5 +11,6 @@ CONTAGION_MIN_ORIGIN_USES = 3
 CONTAGION_MIN_ADOPTER_USES = 5
 PAUSE_MIN_DAYS = 3
 MIN_RESPONSES_FOR_AWARD = 20
-MAX_PARTICIPANTS = 2
+GROUP_MIN_AUTHORS = 3  # fewer authors -> a pair report, whatever the chat type
+GROUP_SHOWN_LIMIT = 12  # per-person sections of a group report keep only the most active authors
 MAX_UPLOAD_BYTES = 500 * 1024 * 1024

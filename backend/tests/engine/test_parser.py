@@ -54,7 +54,6 @@ def test_deleted_account_and_reactions_and_edits():
     (b"not json", "not_json"),
     (json.dumps({"about": "x", "chats": {"list": []}}).encode(), "full_account_export"),
     (export([msg(A, "2024-01-01T10:00:00", "x")] * 20, chat_type="saved_messages"), "unsupported_chat_type"),
-    (export([msg(A, "2024-01-01T10:00:00", "x")] * 20, chat_type="private_supergroup"), "group_not_supported_yet"),
     (export([msg(A, "2024-01-01T10:00:00", "x")] * 3), "empty_chat"),
 ])
 def test_errors(payload, code):
@@ -62,12 +61,11 @@ def test_errors(payload, code):
         parse_export(io.BytesIO(payload))
     assert e.value.code == code
 
-def test_three_authors_in_personal_chat_rejected():
+def test_groups_are_parsed():
     ms = [msg(A, "2024-01-01T10:00:00", "x")] * 5 + [msg(B, "2024-01-01T10:00:00", "y")] * 5 + \
          [dict(msg(A, "2024-01-01T10:00:00", "z"), from_id="user3", **{"from": "C"})]
-    with pytest.raises(ExportError) as e:
-        chat(ms)
-    assert e.value.code == "group_not_supported_yet"
+    c = chat(ms, chat_type="private_supergroup")
+    assert [p.id for p in c.participants] == [A, B, "user3"] and c.chat_type == "private_supergroup"
 
 
 @pytest.mark.parametrize("patch", [

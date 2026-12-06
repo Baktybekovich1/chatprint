@@ -5,7 +5,6 @@ from urllib.parse import urlsplit
 
 import ijson
 
-from .constants import MAX_PARTICIPANTS
 from .errors import ExportError
 from .models import Call, Message, ParsedChat, Participant, Reaction
 from .text import lemmas
@@ -13,7 +12,6 @@ from .text import lemmas
 MIN_MESSAGES = 10
 DELETED_NAME = "Deleted Account"
 UNSUPPORTED_TYPES = {"saved_messages", "bot_chat", "private_channel", "public_channel"}
-GROUP_TYPES = {"private_group", "private_supergroup", "public_supergroup"}
 MEDIA_TYPES = {
     "voice_message": "voice", "video_message": "video_note", "sticker": "sticker",
     "animation": "gif", "video_file": "video", "audio_file": "audio",
@@ -25,8 +23,6 @@ MEDIA_FIELDS = (("photo", "photo"), ("file", "file"),
 def _check_type(chat_type) -> None:
     if chat_type in UNSUPPORTED_TYPES:
         raise ExportError("unsupported_chat_type")
-    if chat_type in GROUP_TYPES:
-        raise ExportError("group_not_supported_yet")
 
 
 def _flatten_text(raw) -> str:
@@ -169,8 +165,6 @@ def parse_export(fp: BinaryIO) -> ParsedChat:
         chat_id = int(header.get("id", 0))
     except (ValueError, TypeError, OverflowError) as e:
         raise ExportError("not_json") from e
-    if len(order) > MAX_PARTICIPANTS:
-        raise ExportError("group_not_supported_yet")
     if len(messages) < MIN_MESSAGES:
         raise ExportError("empty_chat")
     messages.sort(key=lambda x: (x.ts, x.id))
