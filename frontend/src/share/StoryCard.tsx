@@ -10,9 +10,9 @@ export const SITE = "chatprint.makalabox.com";
 export type StoryKind = "summary" | { award: string };
 
 // Literal colours: SVG presentation attributes do not reliably resolve CSS variables on Safari/iOS.
-const GRID = "#3a3f4f";
-const MUTED = "#9aa0ad";
-const P_COLORS = ["#ff7a59", "#2fc4b2"];
+const GRID = "#3d3832";
+const MUTED = "#a69e91";
+const P_COLORS = ["#ff6b4a", "#6aa2ff"];
 export const STORY_W = 1080;
 export const STORY_H = 1920;
 const sum = (o: Record<string, number> | undefined) => Object.values(o ?? {}).reduce((a, b) => a + b, 0);

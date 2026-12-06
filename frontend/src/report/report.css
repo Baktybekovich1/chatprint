@@ -7,15 +7,9 @@
   border-radius: 28px; padding: 32px 16px 28px; margin-bottom: 16px;
   background: var(--surface); border: 1px solid var(--border);
 }
-.rp-hero::before, .rp-hero::after {
-  content: ""; position: absolute; z-index: -1; width: 70%; aspect-ratio: 1; border-radius: 50%;
-  filter: blur(48px); opacity: 0.4; pointer-events: none;
-}
-.rp-hero::before { top: -25%; left: -20%; background: var(--p1); }
-.rp-hero::after { bottom: -30%; right: -20%; background: var(--p2); }
-:root[data-theme="light"] .rp-hero::before, :root[data-theme="light"] .rp-hero::after { opacity: 0.3; }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) .rp-hero::before, :root:not([data-theme="dark"]) .rp-hero::after { opacity: 0.3; }
+.rp-hero::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; pointer-events: none;
+  background: linear-gradient(90deg, var(--p1) 50%, var(--p2) 50%);
 }
 .rp-avatars { display: flex; justify-content: center; }
 .rp-avatar {
@@ -92,7 +86,7 @@
 .rp-duel-item { min-width: 0; }
 .rp-duel-name { display: flex; align-items: center; gap: 8px; font-weight: 600; overflow-wrap: anywhere; }
 .rp-duel-item { container-type: inline-size; }
-.rp-duel-num { margin: 8px 0 10px; font-size: clamp(1.6rem, 24cqw, 3rem); font-variant-numeric: tabular-nums; white-space: nowrap; overflow-wrap: normal; }
+.rp-duel-num { margin: 8px 0 10px; font-size: clamp(1.4rem, 17cqw, 3rem); font-variant-numeric: tabular-nums; white-space: nowrap; overflow-wrap: normal; }
 .rp-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 .rp-bar { height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
 .rp-bar span { display: block; height: 100%; border-radius: 99px; }
@@ -145,7 +139,7 @@
   --pc: var(--accent);
   display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; padding: 16px; border-radius: 20px;
   border: 1px solid color-mix(in srgb, var(--pc) 35%, var(--border));
-  background: linear-gradient(160deg, color-mix(in srgb, var(--pc) 22%, var(--surface)), var(--surface) 75%);
+  background: color-mix(in srgb, var(--pc) 10%, var(--surface));
   transition: transform .2s, border-color .2s;
 }
 .rp-award-card:hover { transform: translateY(-2px); }

@@ -15,7 +15,7 @@ export interface Person {
 
 const MAX_NAME = 24;
 // Colors for participants beyond the two themed ones.
-const EXTRA = ["#e0b341", "#8b7cff", "#4aa3ff", "#ff6fb1", "#7bd36b", "#b0b6c3"];
+const EXTRA = ["#e3b53c", "#3fae8c", "#b4638f", "#8a7a5c", "#6fa0a6", "#a69e91"];
 
 export function colorOf(index: number): string {
   if (index === 0) return "var(--p1)";
