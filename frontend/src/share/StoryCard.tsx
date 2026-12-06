@@ -84,9 +84,12 @@ const StoryCard = forwardRef<HTMLDivElement, { report: Report; kind: StoryKind }
 
   let body;
   if (kind === "summary") {
+    const group = meta.kind === "group";
     const stats: [string, string][] = [
       [n(meta.days_span), t("report.stats.days")],
-      [n(sum(s.calls.initiated)), t("report.stats.calls")],
+      group
+        ? [n(meta.participants_total ?? people.length), t("report.group.members")]
+        : [n(sum(s.calls.initiated)), t("report.stats.calls")],
       [n(s.contagious.length), t("report.stats.contagious")],
     ];
     const longest = Math.max(1, ...people.map((p) => [...p.name].length));
@@ -111,20 +114,38 @@ const StoryCard = forwardRef<HTMLDivElement, { report: Report; kind: StoryKind }
     }
     body = (
       <>
-        <div className="sc-names" style={{ fontSize: nameSize }}>
-          {people.map((p, i) => (
-            <div key={p.pid} className="sc-name-row">
-              {i > 0 && <div className="sc-amp">&amp;</div>}
-              <div className="sc-name" style={{ color: colors[i] }}>{p.name}</div>
-            </div>
-          ))}
-        </div>
+        {group ? (
+          <div className="sc-names" style={{ fontSize: fit(meta.chat_name || "x", [[10, 104], [16, 80], [22, 64]], 52) }}>
+            <div className="sc-name sc-name-group">{meta.chat_name || t("report.group.untitled")}</div>
+          </div>
+        ) : (
+          <div className="sc-names" style={{ fontSize: nameSize }}>
+            {people.map((p, i) => (
+              <div key={p.pid} className="sc-name-row">
+                {i > 0 && <div className="sc-amp">&amp;</div>}
+                <div className="sc-name" style={{ color: colors[i] }}>{p.name}</div>
+              </div>
+            ))}
+          </div>
+        )}
         <p className="sc-period">{fmtDate(meta.first_date, i18n.language)} — {fmtDate(meta.last_date, i18n.language)}</p>
         <div className="sc-hero">
           <div className="sc-hero-num" style={{ fontSize: fit(n(meta.message_count), [[7, 190]], 160) }}>{n(meta.message_count)}</div>
           <div className="sc-hero-label">{t("report.stats.messages")}</div>
         </div>
-        <div className="sc-radar"><Radar report={report} colors={colors} /></div>
+        {group ? (
+          <ol className="sc-podium">
+            {people.slice(0, 3).map((p, i) => (
+              <li key={p.pid}>
+                <span className="sc-podium-pos">{i + 1}</span>
+                <span className="sc-podium-name" style={{ color: colors[i] }}>{p.name}</span>
+                <span className="sc-podium-n">{n(s.volume.messages[p.pid] ?? 0)}</span>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <div className="sc-radar"><Radar report={report} colors={colors} /></div>
+        )}
         <div className="sc-stats">
           {stats.map(([v, l]) => (
             <div key={l} className="sc-stat"><div className="sc-num">{v}</div><div className="sc-label">{l}</div></div>

@@ -1,9 +1,10 @@
+import { linePeople } from "../people";
 import { useTranslation } from "react-i18next";
 import Chart from "../Chart";
 import { axisStyle, catAxis, gradient, mix } from "../chartTheme";
 import { fmtDate, fmtDuration } from "../format";
 import type { BucketKey } from "../types";
-import { Card, Duel, Legend, PersonDot, Section } from "../ui";
+import { Card, Duel, Legend, PersonDot, Section, Ranking } from "../ui";
 import type { SectionProps } from "./types";
 
 const BUCKETS: BucketKey[] = ["lt1m", "1to5m", "5to30m", "30mto2h", "gt2h"];
@@ -16,10 +17,10 @@ export default function Response({ report, people }: SectionProps) {
   return (
     <Section id="response" title={t("report.sections.response.title")}>
       <Card title={t("report.response.median")}>
-        <Duel people={people} values={people.map((p) => r.median_sec[p.pid] ?? null)} format={dur} />
+        <Duel people={people} values={people.map((p) => r.median_sec[p.pid] ?? null)} format={dur} ascending />
       </Card>
       <Card title={t("report.response.p90")} hint={t("report.response.p90Hint")}>
-        <Duel people={people} values={people.map((p) => r.p90_sec[p.pid] ?? null)} format={dur} />
+        <Duel people={people} values={people.map((p) => r.p90_sec[p.pid] ?? null)} format={dur} ascending />
       </Card>
       <Card title={t("report.response.buckets")}>
         <Chart
@@ -51,7 +52,7 @@ export default function Response({ report, people }: SectionProps) {
         />
       </Card>
       <Card title={t("report.response.byHour")}>
-        <Legend people={people} />
+        <Legend people={linePeople(people)} />
         <Chart
           label={t("report.response.byHour")}
           height={260}
@@ -60,7 +61,7 @@ export default function Response({ report, people }: SectionProps) {
             grid: { left: 8, right: 16, top: 16, bottom: 8, containLabel: true },
             xAxis: { type: "category", data: hours, boundaryGap: false, ...catAxis(tk), axisLabel: { color: tk.muted, fontSize: tk.fs, interval: (i: number) => i % (compact ? 3 : 2) === 0 } },
             yAxis: { type: "value", name: t("report.response.byHourUnit"), nameTextStyle: { color: tk.muted, fontSize: tk.fs, align: "left" }, ...axisStyle(tk) },
-            series: people.map((p) => ({
+            series: linePeople(people).map((p) => ({
               name: p.name,
               type: "line",
               smooth: 0.3,
@@ -78,6 +79,9 @@ export default function Response({ report, people }: SectionProps) {
         />
       </Card>
       <Card title={t("report.response.ignore")}>
+        {people.length > 2 ? (
+          <Ranking people={people} values={people.map((p) => r.longest_ignore[p.pid]?.seconds ?? null)} format={dur} />
+        ) : (
         <div className="rp-duel">
           {people.map((p) => {
             const ig = r.longest_ignore[p.pid];
@@ -90,6 +94,7 @@ export default function Response({ report, people }: SectionProps) {
             );
           })}
         </div>
+        )}
       </Card>
     </Section>
   );

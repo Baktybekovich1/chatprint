@@ -388,3 +388,10 @@ h3 { font-size: var(--fs-md); margin: 0 0 var(--sp-1); font-weight: 600; }
 .prepare ul { list-style: none; margin: 0 0 var(--sp-3); padding: 0; display: grid; gap: var(--sp-2); }
 .prepare li { display: flex; gap: var(--sp-3); align-items: flex-start; }
 .prepare li svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--success); margin-top: 2px; }
+
+.demo-kind { display: flex; gap: 8px; margin: 0 0 16px; flex-wrap: wrap; }
+.demo-kind a {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; text-decoration: none;
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-size: 0.9rem;
+}
+.demo-kind a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }

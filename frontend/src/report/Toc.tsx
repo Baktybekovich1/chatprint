@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { SECTION_IDS, SECTION_TITLE_KEY } from "./sectionIds";
+import { SECTION_IDS, SECTION_TITLE_KEY, type SectionId } from "./sectionIds";
 
 function prefersReducedMotion(): boolean {
   return typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -23,9 +23,9 @@ export function pickActive(tops: ReadonlyArray<readonly [string, number | null]>
  * Sticky pill bar with the active section highlighted (computed from scroll position). Must not have
  * an ancestor with overflow other than visible/clip, otherwise `position: sticky` stops working.
  */
-export default function Toc() {
+export default function Toc({ ids = SECTION_IDS }: { ids?: readonly SectionId[] }) {
   const { t } = useTranslation();
-  const [active, setActive] = useState<string>(SECTION_IDS[0]);
+  const [active, setActive] = useState<string>(ids[0]);
   const navRef = useRef<HTMLElement>(null);
   const lockUntil = useRef(0);
 
@@ -36,11 +36,11 @@ export default function Toc() {
       if (Date.now() < lockUntil.current) return; // a click scroll is in progress
       const nav = navRef.current;
       const line = (nav ? nav.getBoundingClientRect().bottom : 0) + 24;
-      const tops = SECTION_IDS.map((id) => {
+      const tops = ids.map((id) => {
         const el = document.getElementById(`sec-${id}`);
         return [id, el ? el.getBoundingClientRect().top : null] as const;
       });
-      setActive(pickActive(tops, line, SECTION_IDS[0]));
+      setActive(pickActive(tops, line, ids[0]));
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
@@ -51,7 +51,7 @@ export default function Toc() {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
-  }, []);
+  }, [ids]);
 
   // Keep the active pill inside the horizontally scrollable bar (without scrolling the page).
   useEffect(() => {
@@ -73,7 +73,7 @@ export default function Toc() {
 
   return (
     <nav className="rp-toc" aria-label={t("report.toc")} ref={navRef}>
-      {SECTION_IDS.map((id) => (
+      {ids.map((id) => (
         <a
           key={id}
           href={`#sec-${id}`}

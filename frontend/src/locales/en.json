@@ -37,7 +37,7 @@
       },
       "2": {
         "title": "Pick a chat",
-        "text": "Open the personal conversation you want to analyze.",
+        "text": "Open the private chat or group you want to analyse.",
         "alt": "Choosing a chat in the list"
       },
       "3": {
@@ -173,6 +173,9 @@
       },
       "awards": {
         "title": "Awards"
+      },
+      "interactions": {
+        "title": "Who talks to whom"
       }
     },
     "toc": "Contents",
@@ -413,6 +416,28 @@
     "charts": {
       "total": "messages",
       "partial": "partial month"
+    },
+    "interactions": {
+      "replies": "Who replies to whom",
+      "repliesHint": "Replies, most frequent pairs",
+      "reactions": "Who reacts to whom",
+      "reactionsHint": "Most frequent pairs",
+      "matrix": "Reply map",
+      "matrixHint": "Column — who replies, row — to whom",
+      "axisFrom": "who",
+      "empty": "Nothing to show yet"
+    },
+    "group": {
+      "untitled": "Group chat",
+      "members": "Members",
+      "others": "Others",
+      "shownNote": "Sections show the {{shown}} most active of {{total}} members",
+      "radarHint": "The five most active members",
+      "someone": "someone else"
+    },
+    "demoKind": {
+      "pair": "One-on-one chat",
+      "group": "Group chat"
     }
   },
   "share": {

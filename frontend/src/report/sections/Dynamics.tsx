@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import Chart from "../Chart";
 import { alpha, axisStyle, completeMonths, gradient, monthAxis } from "../chartTheme";
 import { fmtDate, fmtMonth } from "../format";
-import { personOf } from "../people";
+import { personOf, linePeople } from "../people";
 import { Card, Legend, Section, Stat } from "../ui";
 import type { SectionProps } from "./types";
 
@@ -47,7 +47,7 @@ export default function Dynamics({ report, people }: SectionProps) {
       )}
       {respMonths.length > 0 && (
         <Card title={t("report.dynamics.response")}>
-          <Legend people={people} />
+          <Legend people={linePeople(people)} />
           <Chart
             label={t("report.dynamics.response")}
             height={240}
@@ -56,7 +56,7 @@ export default function Dynamics({ report, people }: SectionProps) {
               grid: { left: 8, right: 16, top: 12, bottom: 8, containLabel: true },
               xAxis: monthAxis(respMonths, lng, fmtMonth, tk),
               yAxis: { type: "value", name: t("report.dynamics.responseUnit"), nameTextStyle: { color: tk.muted, fontSize: tk.fs, align: "left" }, ...axisStyle(tk) },
-              series: people.map((p) => ({
+              series: linePeople(people).map((p) => ({
                 name: p.name,
                 type: "line",
                 smooth: 0.3,
@@ -80,7 +80,7 @@ export default function Dynamics({ report, people }: SectionProps) {
         ) : (
           <ul className="rp-pauses" style={{ listStyle: "none", margin: 0, padding: 0 }}>
             {pauses.map((ps) => {
-              const who = personOf(people, ps.returned_by);
+              const who = ps.returned_by ? personOf(people, ps.returned_by) : { name: t("report.group.someone") };
               return (
                 <li className="rp-pause" key={`${ps.start}-${ps.end}`}>
                   <div>{t("report.dynamics.pause", { days: ps.days, name: who.name })}</div>
@@ -91,10 +91,10 @@ export default function Dynamics({ report, people }: SectionProps) {
           </ul>
         )}
       </Card>
-      {first && (
+      {first && first.by && (
         <Card title={t("report.dynamics.first")}>
           <Stat
-            value={<span style={{ color: personOf(people, first.by).text }}>{personOf(people, first.by).name}</span>}
+            value={<span style={{ color: personOf(people, first.by!).text }}>{personOf(people, first.by!).name}</span>}
             label={t("report.dynamics.first")}
             hint={t("report.dynamics.firstHint", { date: fd(first.date) })}
           />

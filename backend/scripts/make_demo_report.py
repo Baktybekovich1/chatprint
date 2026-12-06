@@ -1,9 +1,10 @@
 """Build a plausible demo chat and run the engine on it.
 
-Usage: python backend/scripts/make_demo_report.py [--messages N] [--export-only]
+Usage: python backend/scripts/make_demo_report.py [--messages N] [--export-only] [--group]
 
 Writes the §6.3 report JSON to frontend/src/test/fixtures/report.json and
-frontend/public/demo-report.json. With --export-only prints the raw Telegram
+frontend/public/demo-report.json (with --group: a 9-member group chat to
+frontend/src/test/fixtures/group-report.json and frontend/public/demo-group-report.json). With --export-only prints the raw Telegram
 export JSON to stdout instead (for load tests) and analyzes nothing.
 Deterministic: all randomness comes from a fixed seed.
 """
@@ -172,19 +173,82 @@ def build_export(total: int, seed: int = 42) -> bytes:
                        "messages": msgs}, ensure_ascii=False).encode()
 
 
+GROUP = {  # id: (name, activity weight, laugh rate, voice rate)
+    "g1": ("Нурлан", 9, 0.05, 0.02), "g2": ("Алина", 8, 0.18, 0.03), "g3": ("Эрлан", 6, 0.06, 0.10),
+    "g4": ("Жибек", 5, 0.20, 0.01), "g5": ("Тимур", 4, 0.04, 0.01), "g6": ("Адина", 3, 0.12, 0.05),
+    "g7": ("Азамат", 2, 0.03, 0.00), "g8": ("Мээрим", 1.5, 0.10, 0.02), "g9": ("Данияр", 0.6, 0.02, 0.00),
+}
+# Who answers whom more often: friendships make the interaction map interesting.
+BUDDIES = {"g1": ["g2", "g3"], "g2": ["g1", "g4"], "g3": ["g1", "g5"], "g4": ["g2", "g6"],
+           "g5": ["g3"], "g6": ["g4", "g8"], "g7": ["g1"], "g8": ["g6"], "g9": ["g1"]}
+GROUP_TALK = ["кто сегодня свободен", "го в кино в субботу", "я за", "я пас", "скиньте фотки",
+              "кто будет на дне рождения", "во сколько собираемся",
+              "ахаха это было легендарно", "кто взял ключи", "давайте скинемся", "сколько с меня",
+              "салам баарына", "ким барат", "эртең жолугабыз", "кайда жолугабыз", "ок", "+",
+              "ну вы даёте", "это лучшее что я видел", "кароче я дома", "го", "согласен", "не могу сегодня"]
+
+
+def build_group_export(total: int, seed: int = 7) -> bytes:
+    rng = random.Random(seed)
+    ids = list(GROUP)
+    weights = [GROUP[g][1] for g in ids]
+    msgs: list[dict] = []
+    counter = 0
+    per_day = total / DAYS * 1.2
+    for day in range(DAYS):
+        n_today = max(0, int(rng.gauss(per_day, per_day * 0.7)))
+        if day % 23 in (9, 10, 11):
+            n_today = 0
+        ts = START + timedelta(days=day, hours=rng.randrange(9, 20), minutes=rng.randrange(60))
+        prev: dict | None = None
+        for _ in range(n_today):
+            if prev and rng.random() < 0.55:
+                author = rng.choice(BUDDIES[prev["from_id"]])
+            else:
+                author = rng.choices(ids, weights)[0]
+            name, _, laugh, voice = GROUP[author]
+            ts += timedelta(seconds=rng.choice([15, 40, 90, 180, 600, 1800, 5400]))
+            counter += 1
+            m = {"id": counter, "type": "message", "date": ts.isoformat(timespec="seconds"),
+                 "from": name, "from_id": author}
+            if rng.random() < voice:
+                m.update(text="", media_type="voice_message", duration_seconds=rng.randrange(3, 60))
+            elif rng.random() < laugh:
+                m["text"] = rng.choice(LAUGH)
+            else:
+                m["text"] = rng.choice(GROUP_TALK) + (" " + rng.choice(EMOJI) if rng.random() < 0.2 else "")
+                # Contagious slang: Alina coins it, the others pick it up later.
+                if author == "g2" and rng.random() < 0.08 or author != "g2" and day > 50 and rng.random() < 0.03:
+                    m["text"] += " " + SLANG
+            if prev and prev["from_id"] != author and rng.random() < 0.3:
+                m["reply_to_message_id"] = prev["id"]
+            if rng.random() < 0.2:
+                givers = rng.sample([g for g in ids if g != author], rng.randint(1, 3))
+                m["reactions"] = [{"type": "emoji", "emoji": rng.choice(REACT), "count": len(givers), "recent": [
+                    {"from": GROUP[g][0], "from_id": g, "date": (ts + timedelta(minutes=2)).isoformat(timespec="seconds")}
+                    for g in givers]}]
+            msgs.append(m)
+            prev = m
+    return json.dumps({"name": "Друзья ✌️", "type": "private_supergroup", "id": 987654321,
+                       "messages": msgs}, ensure_ascii=False).encode()
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--messages", type=int, default=3000)
     ap.add_argument("--export-only", action="store_true")
+    ap.add_argument("--group", action="store_true")
     args = ap.parse_args()
-    raw = build_export(args.messages)
+    raw = build_group_export(args.messages) if args.group else build_export(args.messages)
     if args.export_only:
         sys.stdout.write(raw.decode())
         return
     from engine import parse_export, run_all
     report = run_all(parse_export(io.BytesIO(raw)))
     out = json.dumps(report, ensure_ascii=False, indent=2)
-    for rel in ("frontend/src/test/fixtures/report.json", "frontend/public/demo-report.json"):
+    targets = (("frontend/src/test/fixtures/group-report.json", "frontend/public/demo-group-report.json")
+               if args.group else ("frontend/src/test/fixtures/report.json", "frontend/public/demo-report.json"))
+    for rel in targets:
         p = ROOT / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(out + "\n", encoding="utf-8")

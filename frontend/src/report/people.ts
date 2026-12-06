@@ -14,8 +14,8 @@ export interface Person {
 }
 
 const MAX_NAME = 24;
-// Colors for participants beyond the two themed ones.
-const EXTRA = ["#e3b53c", "#3fae8c", "#b4638f", "#8a7a5c", "#6fa0a6", "#a69e91"];
+// Fill colours for participants beyond the two themed ones (groups show up to 12 people).
+const EXTRA = ["#e3b53c", "#2f9e7a", "#c0588a", "#e07b28", "#7f6bc4", "#8a9a3c", "#3a9fb5", "#9c6b4a", "#d07a9a", "#6f8796"];
 
 export function colorOf(index: number): string {
   if (index === 0) return "var(--p1)";
@@ -27,7 +27,8 @@ export function colorOf(index: number): string {
 export function textColorOf(index: number): string {
   if (index === 0) return "var(--p1-text, var(--p1))";
   if (index === 1) return "var(--p2-text, var(--p2))";
-  return colorOf(index);
+  // Extra fills are mid-tones that cannot be text-safe in both themes: use the body colour.
+  return "var(--text)";
 }
 
 /** First letter/emoji of a name for avatars. */
@@ -61,4 +62,10 @@ export function usePeople(report: Pick<Report, "meta">): Person[] {
 /** Finds a participant by id; unknown ids get a neutral placeholder so sections never crash. */
 export function personOf(people: Person[], pid: Pid): Person {
   return people.find((p) => p.pid === pid) ?? { pid, name: String(pid), color: "var(--text-muted)", text: "var(--text-muted)", index: people.length };
+}
+
+/** Line charts stay readable with a few lines: a group plots only its four most active members. */
+export const LINE_LIMIT = 4;
+export function linePeople(people: Person[]): Person[] {
+  return people.length > 2 ? people.slice(0, LINE_LIMIT) : people;
 }

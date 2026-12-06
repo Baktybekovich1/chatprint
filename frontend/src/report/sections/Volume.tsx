@@ -8,7 +8,16 @@ export default function Volume({ report, people }: SectionProps) {
   const { t, i18n } = useTranslation();
   const v = report.sections.volume;
   const metrics = ["messages", "words", "chars"] as const;
-  const total = people.reduce((s, p) => s + (v.messages[p.pid] ?? 0), 0);
+  const shownTotal = people.reduce((s, p) => s + (v.messages[p.pid] ?? 0), 0);
+  // In a big group the hidden members' messages form an "others" slice.
+  const others = Math.max(0, report.meta.message_count - shownTotal);
+  const total = shownTotal + (report.meta.kind === "group" ? others : 0);
+  const slices = [
+    ...people.map((p) => ({ key: p.pid, name: p.name, value: v.messages[p.pid] ?? 0, color: p.color, text: p.text, index: p.index as number | null })),
+    ...(report.meta.kind === "group" && others > 0
+      ? [{ key: "_others", name: t("report.group.others"), value: others, color: "var(--text-muted)", text: "var(--text-muted)", index: null }]
+      : []),
+  ];
   return (
     <Section id="volume" title={t("report.sections.volume.title")}>
       <Card title={t("report.volume.avgWords")} hint={t("report.volume.avgWordsHint")}>
@@ -52,21 +61,21 @@ export default function Volume({ report, people }: SectionProps) {
               label: { show: false },
               labelLine: { show: false },
               emphasis: { scale: false },
-              data: people.map((p) => ({
-                name: p.name,
-                value: v.messages[p.pid] ?? 0,
-                itemStyle: { color: tk.person(p.index) },
+              data: slices.map((x) => ({
+                name: x.name,
+                value: x.value,
+                itemStyle: { color: x.index == null ? tk.muted : tk.person(x.index) },
               })),
             }],
           })}
         />
         <ul className="cp-donut-legend">
-          {people.map((p) => (
-            <li key={p.pid}>
-              <span className="cp-donut-pct" style={{ color: p.text }}>
-                {total ? fmtNumber(Math.round(((v.messages[p.pid] ?? 0) / total) * 100), i18n.language) : 0}%
+          {slices.map((x) => (
+            <li key={x.key}>
+              <span className="cp-donut-pct" style={{ color: x.text }}>
+                {total ? fmtNumber(Math.round((x.value / total) * 100), i18n.language) : 0}%
               </span>
-              <span className="cp-donut-name"><span className="rp-dot" style={{ background: p.color }} aria-hidden />{p.name}</span>
+              <span className="cp-donut-name"><span className="rp-dot" style={{ background: x.color }} aria-hidden />{x.name}</span>
             </li>
           ))}
         </ul>

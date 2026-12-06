@@ -52,3 +52,11 @@
 .sc-brandline { font-size: 32px; color: var(--text-muted); }
 .sc-brandline b { color: var(--text); font-size: 36px; font-weight: 800; letter-spacing: 0.02em; }
 .sc-site { font-size: 28px; color: var(--accent); letter-spacing: 0.04em; }
+
+/* group summary: chat name + top-3 podium instead of the radar */
+.sc-name-group { max-width: 100%; color: var(--text); }
+.sc-podium { list-style: none; margin: 24px 0 28px; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 14px; }
+.sc-podium li { display: grid; grid-template-columns: 70px minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 18px 28px; border-radius: 32px; background: rgba(255, 255, 255, 0.06); border: 2px solid var(--border); }
+.sc-podium-pos { font-size: 52px; font-weight: 900; color: var(--accent); }
+.sc-podium-name { font-size: 54px; font-weight: 800; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-podium-n { font-size: 48px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text-muted); }

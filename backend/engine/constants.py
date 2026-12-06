@@ -9,6 +9,7 @@ LAUGH_WINDOW = timedelta(minutes=5)
 CONTAGION_MIN_DAYS = 7
 CONTAGION_MIN_ORIGIN_USES = 3
 CONTAGION_MIN_ADOPTER_USES = 5
+CONTAGION_GROUP_MIN_PRIOR_MESSAGES = 100  # group: the adopter must have written this much without the word
 PAUSE_MIN_DAYS = 3
 MIN_RESPONSES_FOR_AWARD = 20
 GROUP_MIN_AUTHORS = 3  # fewer authors -> a pair report, whatever the chat type

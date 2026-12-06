@@ -1,10 +1,13 @@
-import { useState, type ReactNode } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { initialOf, type Person } from "./people";
 import { SECTION_IDS } from "./sectionIds";
 
+/** Ids of the sections this report shows, in order (drives the "01" numbering). */
+export const SectionOrder = createContext<readonly string[]>(SECTION_IDS);
+
 export function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  const idx = (SECTION_IDS as readonly string[]).indexOf(id);
+  const idx = useContext(SectionOrder).indexOf(id);
   return (
     <section className="rp-section" id={`sec-${id}`} aria-labelledby={`h-${id}`}>
       <div className="rp-section-head">
@@ -85,13 +88,50 @@ export function ShowMore({ total, shown, expanded, onToggle }: {
   );
 }
 
-/** One big number per participant, in the participant's color, with an optional share bar. */
-export function Duel({ people, values, format = (n) => String(n), caption }: {
+const RANK_COLLAPSED = 5;
+
+/** Group version of Duel: rows sorted by value (missing values last), bars relative to the leader. */
+export function Ranking({ people, values, format = (n) => String(n), caption, ascending = false }: {
   people: Person[];
   values: (number | null | undefined)[];
   format?: (n: number | null | undefined) => string;
   caption?: string;
+  /** Smaller is better (e.g. reply time): the smallest value ranks first. */
+  ascending?: boolean;
 }) {
+  const [open, setOpen] = useState(false);
+  const rows = people.map((p, i) => ({ p, v: values[i] }))
+    .sort((a, b) => (a.v == null ? 1 : b.v == null ? -1 : ascending ? a.v - b.v : b.v - a.v));
+  const max = Math.max(0, ...rows.map((r) => r.v ?? 0));
+  const shown = open ? rows : rows.slice(0, RANK_COLLAPSED);
+  return (
+    <>
+      <ol className="rp-rank">
+        {shown.map(({ p, v }, i) => (
+          <li key={p.pid}>
+            <span className="rp-rank-pos">{i + 1}</span>
+            <span className="rp-rank-name"><PersonDot person={p} />{p.name}</span>
+            <span className="rp-rank-val" style={{ color: p.text }}>{format(v)}</span>
+            <span className="rp-bar rp-rank-bar" aria-hidden><span style={{ width: `${max > 0 ? ((v ?? 0) / max) * 100 : 0}%`, background: p.color }} /></span>
+          </li>
+        ))}
+      </ol>
+      <ShowMore total={rows.length} shown={RANK_COLLAPSED} expanded={open} onToggle={() => setOpen((x) => !x)} />
+      {caption && <div className="rp-hint">{caption}</div>}
+    </>
+  );
+}
+
+/** One big number per participant, in the participant's color, with an optional share bar.
+ * With more than two participants (a group) it renders a Ranking instead. */
+export function Duel({ people, values, format = (n) => String(n), caption, ascending }: {
+  people: Person[];
+  values: (number | null | undefined)[];
+  format?: (n: number | null | undefined) => string;
+  caption?: string;
+  ascending?: boolean;
+}) {
+  if (people.length > 2) return <Ranking people={people} values={values} format={format} caption={caption} ascending={ascending} />;
   const total = values.reduce<number>((s, v) => s + (v ?? 0), 0);
   return (
     <div className="rp-duel">
@@ -122,16 +162,23 @@ export function Legend({ people }: { people: Person[] }) {
 }
 
 /** One column per participant (auto-fit grid); the render callback fills the column body. */
+const COLS_COLLAPSED = 3;
+
 export function PeopleColumns({ people, children }: { people: Person[]; children: (p: Person) => ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const shown = open ? people : people.slice(0, COLS_COLLAPSED);
   return (
+    <>
     <div className="rp-cols">
-      {people.map((p) => (
+      {shown.map((p) => (
         <div className="rp-col" key={p.pid}>
           <div className="rp-duel-name"><PersonDot person={p} />{p.name}</div>
           {children(p)}
         </div>
       ))}
     </div>
+    <ShowMore total={people.length} shown={COLS_COLLAPSED} expanded={open} onToggle={() => setOpen((x) => !x)} />
+    </>
   );
 }
 

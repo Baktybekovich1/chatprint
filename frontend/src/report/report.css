@@ -203,3 +203,19 @@
 .share-toggle[aria-expanded="true"] .share-chevron { transform: rotate(180deg); }
 .share-panel input[readonly] { text-overflow: ellipsis; }
 @media (prefers-reduced-motion: reduce) { .share-chevron { transition: none; } }
+
+/* ---------- groups ---------- */
+.rp-avatar-more { background: var(--surface-2); color: var(--text); font-size: 1rem; }
+.rp-group-note { text-align: center; margin: -4px 0 12px; }
+.rp-rank { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.rp-rank li { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) auto; grid-template-areas: "pos name val" ". bar bar"; align-items: center; column-gap: 8px; row-gap: 4px; }
+.rp-rank-pos { grid-area: pos; color: var(--text-muted); font-variant-numeric: tabular-nums; font-size: 0.85rem; }
+.rp-rank-name { grid-area: name; display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.rp-rank-val { grid-area: val; font-weight: 800; font-size: 1.15rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rp-rank-bar { grid-area: bar; }
+.rp-pairs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rp-pairs li { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: var(--surface-2); }
+.rp-pair-who { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.rp-pair-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rp-pair-arrow { color: var(--text-muted); }
+.rp-pair-n { font-weight: 800; font-variant-numeric: tabular-nums; }

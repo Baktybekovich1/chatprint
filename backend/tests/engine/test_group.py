@@ -59,3 +59,26 @@ def test_interactions_matrix():
     it = r["sections"]["interactions"]
     assert it["replies"] == {"u2": {"u1": 1}, "u3": {"u1": 1}}
     assert it["reactions"] == {"u1": {"u3": 1}, "u2": {"u3": 1}}
+
+
+def test_trim_nulls_hidden_refs():
+    from engine.group import trim
+    data = {"pauses": [{"days": 4, "returned_by": "x"}, {"days": 3, "returned_by": "a"}],
+            "first_message": {"by": "x"}, "contagious": [{"origin": "a", "adopter": "x"}]}
+    out = trim(data, {"a", "x"}, {"a"})
+    assert out == {"pauses": [{"days": 4, "returned_by": None}, {"days": 3, "returned_by": "a"}],
+                   "first_message": {"by": None}, "contagious": []}
+
+
+def test_group_contagion_needs_an_active_adopter():
+    from engine.analyzers import contagious
+    from engine.context import build_context
+    from datetime import datetime, timedelta
+    base = datetime(2024, 1, 1, 9)
+    ts = lambda d, i=0: (base + timedelta(days=d, minutes=i)).isoformat()
+    ms = [who("u1", "P1", ts(0, i), "кринж") for i in range(5)]
+    ms += [who("u3", "P3", ts(1, i), "обычный текст") for i in range(120)]  # active, no slang yet
+    ms += [who("u3", "P3", ts(10, i), "кринж") for i in range(6)]          # picks it up
+    ms += [who("u2", "P2", ts(10, 200 + i), "кринж") for i in range(6)]    # quiet member, first ever messages
+    res = contagious.analyze(build_context(chat(ms, chat_type="private_group")))
+    assert [(r["word"], r["origin"], r["adopter"]) for r in res] == [("кринж", "u1", "u3")]

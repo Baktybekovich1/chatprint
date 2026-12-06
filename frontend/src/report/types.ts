@@ -7,7 +7,11 @@ export interface Meta {
   chat_id: number;
   chat_name: string;
   chat_type: string;
+  /** Absent in reports made before group support: treat as "pair". */
+  kind?: "pair" | "group";
   participants: { id: Pid; name: string }[];
+  /** All authors; `participants` holds at most 12 of them in a group. */
+  participants_total?: number;
   message_count: number;
   first_date: string;
   last_date: string;
@@ -121,8 +125,8 @@ export interface Sections {
   dynamics: {
     balance_monthly: Record<string, PerPid<number>>;
     response_monthly: Record<string, PerPid<number | null>>;
-    pauses: { start: string; end: string; days: number; returned_by: Pid }[];
-    first_message: { date: string; by: Pid };
+    pauses: { start: string; end: string; days: number; returned_by: Pid | null }[];
+    first_message: { date: string; by: Pid | null };
   };
   records: {
     longest_session: { start: string; end: string; messages: number; minutes: number };
@@ -131,6 +135,8 @@ export interface Sections {
   };
   awards: { key: string; winner: Pid | null; value: number | null }[];
   radar: { axes: string[]; values: PerPid<number[]> };
+  /** Groups only: from -> to -> count. */
+  interactions?: { replies: PerPid<PerPid<number>>; reactions: PerPid<PerPid<number>> };
 }
 
 export interface Report {

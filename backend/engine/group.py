@@ -22,13 +22,14 @@ def shown_ids(chat: ParsedChat) -> list[str]:
 
 def trim(value: Any, all_ids: set[str], shown: set[str]) -> Any:
     """Drop hidden participants everywhere: dicts keyed by participant ids, list entries that
-    reference a hidden participant (`origin`/`adopter`/`winner`), and `by` fields (-> None)."""
+    reference a hidden participant (`origin`/`adopter`), and `by`/`returned_by` fields (-> None)."""
     if isinstance(value, dict):
         if value and set(value) <= all_ids:
             return {k: trim(v, all_ids, shown) for k, v in value.items() if k in shown}
         out = {k: trim(v, all_ids, shown) for k, v in value.items()}
-        if out.get("by") in all_ids and out["by"] not in shown:
-            out["by"] = None
+        for key in ("by", "returned_by"):
+            if out.get(key) in all_ids and out[key] not in shown:
+                out[key] = None
         return out
     if isinstance(value, list):
         refs = ("origin", "adopter")

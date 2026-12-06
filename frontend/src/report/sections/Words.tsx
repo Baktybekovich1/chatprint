@@ -1,3 +1,4 @@
+import { linePeople } from "../people";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import Chart from "../Chart";
@@ -110,7 +111,7 @@ export default function Words({ report, people }: SectionProps) {
               {wordKeys.map((k) => <option key={k} value={k}>{k}</option>)}
             </select>
           </label>
-          <Legend people={people} />
+          <Legend people={linePeople(people)} />
           <Chart
             label={t("report.words.wordTime")}
             height={240}
@@ -119,7 +120,7 @@ export default function Words({ report, people }: SectionProps) {
               grid: { left: 8, right: 16, top: 16, bottom: 8, containLabel: true },
               xAxis: monthAxis(months, i18n.language, fmtMonth, tk),
               yAxis: { type: "value", minInterval: 1, ...axisStyle(tk) },
-              series: people.map((p) => ({
+              series: linePeople(people).map((p) => ({
                 name: p.name,
                 type: "line",
                 smooth: true,

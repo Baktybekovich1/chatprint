@@ -205,6 +205,7 @@ export default function Activity({ report, people }: SectionProps) {
         />
       </Card>
 
+      {report.meta.kind !== "group" && (
       <Card title={t("report.activity.both")}>
         <Chart
           label={t("report.activity.both")}
@@ -225,6 +226,7 @@ export default function Activity({ report, people }: SectionProps) {
           })}
         />
       </Card>
+      )}
     </Section>
   );
 }
