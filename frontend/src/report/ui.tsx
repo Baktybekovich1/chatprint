@@ -49,7 +49,16 @@ export function PersonDot({ person }: { person: Person }) {
 /** Round avatar with the participant's initial (dark glyph on the bright participant colour). */
 export function Avatar({ person, size }: { person: Person; size?: number }) {
   return (
-    <span className="rp-avatar" style={{ background: person.color, ...(size ? { width: size, height: size } : null) }} aria-hidden>
+    <span
+      className="rp-avatar"
+      style={{
+        background: person.color,
+        // Themed fills have a contrast-checked "on" colour; extra fills are mid-tones (dark glyph).
+        color: person.index === 0 ? "var(--on-p1)" : person.index === 1 ? "var(--on-p2)" : "#111",
+        ...(size ? { width: size, height: size } : null),
+      }}
+      aria-hidden
+    >
       {initialOf(person.name)}
     </span>
   );
