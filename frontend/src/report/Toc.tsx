@@ -7,8 +7,21 @@ function prefersReducedMotion(): boolean {
 }
 
 /**
- * Sticky pill bar with the active section highlighted (IntersectionObserver). Must not have an
- * ancestor with overflow other than visible/clip, otherwise `position: sticky` stops working.
+ * Pure selection of the active section: the last section whose top has crossed `line` (px from the
+ * viewport top); the first section when none has (top of the page) or none is mounted yet.
+ */
+export function pickActive(tops: ReadonlyArray<readonly [string, number | null]>, line: number, fallback: string): string {
+  let active = fallback;
+  for (const [id, top] of tops) {
+    if (top === null) continue;
+    if (top <= line) active = id; else break;
+  }
+  return active;
+}
+
+/**
+ * Sticky pill bar with the active section highlighted (computed from scroll position). Must not have
+ * an ancestor with overflow other than visible/clip, otherwise `position: sticky` stops working.
  */
 export default function Toc() {
   const { t } = useTranslation();
@@ -17,26 +30,27 @@ export default function Toc() {
   const lockUntil = useRef(0);
 
   useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
-    const visible = new Set<string>();
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          const id = e.target.id.replace(/^sec-/, "");
-          if (e.isIntersecting) visible.add(id); else visible.delete(id);
-        }
-        if (Date.now() < lockUntil.current) return; // a click scroll is in progress
-        const first = SECTION_IDS.find((id) => visible.has(id));
-        if (first) setActive(first);
-      },
-      // A band just below the sticky bar: the section crossing it is the active one.
-      { rootMargin: "-72px 0px -65% 0px" },
-    );
-    for (const id of SECTION_IDS) {
-      const el = document.getElementById(`sec-${id}`);
-      if (el) io.observe(el);
-    }
-    return () => io.disconnect();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (Date.now() < lockUntil.current) return; // a click scroll is in progress
+      const nav = navRef.current;
+      const line = (nav ? nav.getBoundingClientRect().bottom : 0) + 24;
+      const tops = SECTION_IDS.map((id) => {
+        const el = document.getElementById(`sec-${id}`);
+        return [id, el ? el.getBoundingClientRect().top : null] as const;
+      });
+      setActive(pickActive(tops, line, SECTION_IDS[0]));
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
   }, []);
 
   // Keep the active pill inside the horizontally scrollable bar (without scrolling the page).
@@ -44,7 +58,7 @@ export default function Toc() {
     const nav = navRef.current;
     const pill = nav?.querySelector<HTMLElement>('a[aria-current="location"]');
     if (!nav || !pill) return;
-    const left = pill.offsetLeft - (nav.clientWidth - pill.offsetWidth) / 2;
+    const left = Math.max(0, pill.offsetLeft - (nav.clientWidth - pill.offsetWidth) / 2);
     if (typeof nav.scrollTo === "function") nav.scrollTo({ left, behavior: prefersReducedMotion() ? "auto" : "smooth" });
   }, [active]);
 
