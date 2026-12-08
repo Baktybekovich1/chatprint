@@ -145,3 +145,24 @@ def test_subject_change_with_colon_is_system_line():
               for i in range(12)]
     chat = parse_export(io.BytesIO("\n".join(lines).encode()))
     assert sorted(p.name for p in chat.participants) == ["Айгуль", "Бакыт"]
+
+
+def test_ios_ru_real_placeholders():
+    # Line shapes taken from a real iOS export (ru locale, M/D/YY, 24h).
+    m = "‎"
+    rows = [f"[3/12/26, 12:28:49] Тико: {m}Сообщения и звонки защищены сквозным шифрованием.",
+            f"[3/12/26, 12:30:00] Тико: {m}аудиофайл отсутствует",
+            f"[3/12/26, 12:31:00] Тико: {m}Данное сообщение удалено.",
+            f"[3/12/26, 12:32:00] Bek: {m}Аудиозвонок, {m}1 мин. 5 сек.",
+            f"[3/12/26, 12:33:00] Bek: {m}Видеозвонок, {m}Нет ответа",
+            f"[3/12/26, 12:34:00] Тико: {m}Пропущенный аудиозвонок, {m}Нажмите, чтобы перезвонить",
+            f"[3/13/26, 12:35:00] Bek: ок {m}<Сообщение изменено>",
+            f"[3/13/26, 12:36:00] Группа: {m}Bek добавил(а) Тико"]
+    rows += [f"[3/{14 + i}/26, 10:00:00] {'Тико' if i % 2 else 'Bek'}: hi {i}" for i in range(12)]
+    chat = parse_export(io.BytesIO("\n".join(rows).encode()))
+    assert sorted(p.name for p in chat.participants) == ["Bek", "Тико"]
+    assert [m.media for m in chat.messages if m.media] == ["voice"]
+    assert [(c.duration, c.outcome) for c in chat.calls] == [(65, "completed"), (0, "missed"), (0, "missed")]
+    edited = [m for m in chat.messages if m.edited]
+    assert [m.text for m in edited] == ["ок"]
+    assert chat.messages[0].ts.month == 3 and chat.messages[0].ts.day == 12

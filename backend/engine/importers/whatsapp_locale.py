@@ -13,7 +13,7 @@ LOCALES: dict[str, dict] = {
         "edited": ["This message was edited"],
         "missed": ["Missed voice call", "Missed video call"],
         "typed": {
-            "photo": ["image omitted"], "video": ["video omitted"], "audio": ["audio omitted"],
+            "photo": ["image omitted"], "video": ["video omitted"], "voice": ["audio omitted"],
             "sticker": ["sticker omitted"], "gif": ["GIF omitted"],
             "file": ["document omitted", "contact card omitted"],
         },
@@ -21,12 +21,12 @@ LOCALES: dict[str, dict] = {
     },
     "ru": {
         "media_omitted": ["Без медиафайлов", "Медиафайлы не включены"],
-        "deleted": ["Это сообщение удалено", "Вы удалили это сообщение"],
-        "edited": ["Это сообщение было изменено"],
+        "deleted": ["Это сообщение удалено", "Данное сообщение удалено", "Вы удалили это сообщение"],
+        "edited": ["Это сообщение было изменено", "Сообщение изменено"],
         "missed": ["Пропущенный аудиозвонок", "Пропущенный видеозвонок", "Пропущенный звонок"],
         "typed": {
             "photo": ["изображение отсутствует"], "video": ["видео отсутствует"],
-            "audio": ["аудио отсутствует"], "sticker": ["стикер отсутствует"],
+            "voice": ["аудиофайл отсутствует", "аудио отсутствует"], "sticker": ["стикер отсутствует"],
             "gif": ["GIF отсутствует"], "file": ["документ отсутствует"],
         },
         "file_attached": ["файл добавлен", "файл прикреплен", "файл прикреплён"],
@@ -66,7 +66,20 @@ EDITED_SUFFIX_RE = re.compile(rf"\s*<(?:{_alt(_collect('edited'))})>\s*$", _FLAG
 FILE_ATTACHED_RE = re.compile(rf"^\S.*?\s*\((?:{_alt(_collect('file_attached'))})\)\s*$", _FLAGS)
 TYPED_OMITTED = [
     (media, re.compile(rf"<?(?:{_alt(ph)})>?", _FLAGS))
-    for media in ("photo", "video", "audio", "sticker", "gif", "file")
+    for media in ("photo", "video", "voice", "audio", "sticker", "gif", "file")
     if (ph := [p for loc in LOCALES.values() for p in loc.get("typed", {}).get(media, [])])
 ]
 ATTACHED_RE = re.compile(r"<(?:attached|вложение|тіркеме|тиркеме)\s*:\s*([^>]*)>", _FLAGS)
+
+# iOS logs every call: "Аудиозвонок, 18 сек." / "Voice call, 1 min" / "Видеозвонок, Нет ответа".
+CALL_RE = re.compile(
+    r"(?:групповой\s+)?(?:аудиозвонок|видеозвонок)|(?:group\s+)?(?:voice|video)\s+call", _FLAGS)
+NO_ANSWER_RE = re.compile(r"нет ответа|no answer|отклон[её]н|declined|занято|busy", _FLAGS)
+DURATION_PART_RE = re.compile(r"(\d+)\s*(ч|час|h|hr|мин|min|сек|с|sec|s)\b\.?", _FLAGS)
+_UNIT_SECONDS = {"ч": 3600, "час": 3600, "h": 3600, "hr": 3600, "мин": 60, "min": 60}
+# Notices that iOS writes under the chat's name, e.g. the end-to-end encryption banner.
+SYSTEM_RE = re.compile(r"сообщения и звонки защищены|messages and calls are end-to-end", _FLAGS)
+
+
+def call_duration(rest: str) -> int:
+    return sum(int(n) * _UNIT_SECONDS.get(u.lower(), 1) for n, u in DURATION_PART_RE.findall(rest))

@@ -31,8 +31,13 @@ _EXT_MEDIA = {"jpg": "photo", "jpeg": "photo", "png": "photo", "webp": "photo", 
 _MAX_AUTHOR_FIRSTS = 100
 
 
+_TRANS_INNER = {**{c: None for c in range(0x202A, 0x202F)}, **_SPACES}
+
+
 def _clean(line: str) -> str:
-    return line.translate(_TRANS)
+    # Keep U+200E/U+200F inside the text: on iOS they flag placeholders and system notices.
+    line = line.lstrip("\u200e\u200f\u202a\u202b\u202c\u202d\u202e")
+    return line.translate(_TRANS_INNER)
 
 
 def _header(line: str):
@@ -46,6 +51,10 @@ def _header(line: str):
     return (g[0], g[2], g[3], g[1]), g[4:8], g[8]
 
 
+_LRM = ("\u200e", "\u200f")
+_STRIP_MARKS = {0x200E: None, 0x200F: None}
+
+
 def _media_from_name(name: str) -> str:
     up = name.upper()
     for key, media in _ATTACH_MEDIA:
@@ -57,11 +66,20 @@ def _media_from_name(name: str) -> str:
 
 def _classify(text: str):
     """-> ('skip',) | ('call',) | ('msg', text, media, edited)"""
-    t = text.strip()
-    if loc.DELETED_RE.fullmatch(t):
+    marked = text.lstrip().startswith(_LRM)
+    t = text.translate(_STRIP_MARKS).strip()
+    if loc.DELETED_RE.fullmatch(t) or loc.SYSTEM_RE.match(t):
         return ("skip",)
     if loc.MISSED_RE.match(t):
-        return ("call",)
+        return ("call", 0, "missed")
+    c = loc.CALL_RE.match(t)
+    if c and "\n" not in t:
+        rest = t[c.end():].lstrip(" ,")
+        dur = loc.call_duration(rest)
+        if dur:
+            return ("call", dur, "completed")
+        if not rest or loc.NO_ANSWER_RE.search(rest):
+            return ("call", 0, "busy" if re.search("занято|busy", rest, re.I) else "missed")
     if loc.MEDIA_OMITTED_RE.fullmatch(t):
         return ("msg", "", "file", False)
     for media, rx in loc.TYPED_OMITTED:
@@ -73,6 +91,8 @@ def _classify(text: str):
     m = loc.FILE_ATTACHED_RE.match(t)
     if m and "\n" not in t:
         return ("msg", "", _media_from_name(t.rsplit("(", 1)[0].strip()), False)
+    if marked and not loc.EDITED_SUFFIX_RE.search(t):
+        return ("skip",)  # iOS system notice (group events etc.), not a user message
     edited = False
     e = loc.EDITED_SUFFIX_RE.search(t)
     if e:
@@ -134,7 +154,7 @@ def _read_records(fp: BinaryIO):
             if not am or any(q in am.group(1) for q in _QUOTES):
                 cur = None  # system line
                 continue
-            cur = [date, tm, am.group(1).strip(), [am.group(2) or ""]]
+            cur = [date, tm, am.group(1).strip(" \u200e\u200f"), [am.group(2) or ""]]
             records.append(cur)
     finally:
         wrapper.detach()
@@ -162,7 +182,7 @@ def parse_whatsapp(fp: BinaryIO) -> ParsedChat:
             continue
         pid = "wa:" + author
         if kind[0] == "call":
-            calls.append(Call(pid, ts, 0, "missed"))
+            calls.append(Call(pid, ts, kind[1], kind[2]))
         else:
             _, text, media, edited = kind
             if not text and not media:
