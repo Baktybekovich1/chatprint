@@ -1,0 +1,11 @@
+{% extends "admin/index.html" %}
+{% block content %}
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px">
+  <div class="module"><h2>Users</h2><p style="font-size:28px;margin:8px 12px">{{ stats.users }}</p><p style="margin:0 12px 8px">active 7d: {{ stats.users_week }}</p></div>
+  <div class="module"><h2>Analyses done</h2><p style="font-size:28px;margin:8px 12px">{{ stats.done }}</p><p style="margin:0 12px 8px">24h: {{ stats.done_day }} · 7d: {{ stats.done_week }}</p></div>
+  <div class="module"><h2>Failed / in progress</h2><p style="font-size:28px;margin:8px 12px">{{ stats.failed }} / {{ stats.active }}</p></div>
+  <div class="module"><h2>Chats</h2><p style="font-size:28px;margin:8px 12px">{{ stats.chats }}</p><p style="margin:0 12px 8px">Telegram {{ stats.chats_telegram }} · WhatsApp {{ stats.chats_whatsapp }}</p></div>
+  <div class="module"><h2>Public share links</h2><p style="font-size:28px;margin:8px 12px">{{ stats.shares }}</p></div>
+</div>
+{{ block.super }}
+{% endblock %}
