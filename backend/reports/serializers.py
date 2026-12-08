@@ -14,7 +14,7 @@ class ChatSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Chat
-        fields = ["id", "title", "created_at", "versions"]
+        fields = ["id", "title", "source", "created_at", "versions"]
 
     def get_versions(self, chat):
         # Newest first; sorted in Python so a prefetch cache is reused if present.
@@ -41,7 +41,7 @@ class VersionDetailSerializer(serializers.ModelSerializer):
         ]
 
     def get_chat(self, v):
-        return {"id": v.chat_id, "title": v.chat.title} if v.chat_id else None
+        return {"id": v.chat_id, "title": v.chat.title, "source": v.chat.source} if v.chat_id else None
 
     def get_share(self, v):
         share = ShareLink.objects.filter(version=v).first()

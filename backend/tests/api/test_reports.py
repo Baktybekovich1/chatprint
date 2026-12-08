@@ -26,7 +26,7 @@ def test_version_detail_chat_and_share(client_auth, user):
     c = Chat.objects.create(owner=user, tg_chat_id=1, title="A")
     v = ReportVersion.objects.create(owner=user, chat=c, status="done", data={"x": 1})
     j = client_auth.get(f"/api/versions/{v.pk}").json()
-    assert j["chat"] == {"id": c.pk, "title": "A"} and j["share"] is None
+    assert j["chat"] == {"id": c.pk, "title": "A", "source": "telegram"} and j["share"] is None
     s = ShareLink.objects.create(version=v, enabled=True, aliases={"1": "Z"})
     assert client_auth.get(f"/api/versions/{v.pk}").json()["share"] == {
         "enabled": True, "token": str(s.token), "aliases": {"1": "Z"}}

@@ -41,3 +41,11 @@ def test_cleanup_stale_versions(settings_tmp_upload, user):
     stale_done.refresh_from_db(); fresh.refresh_from_db()
     assert stale_done.status == "done"
     assert (fresh.status, fresh.upload_path) == ("pending", "/y")
+
+
+def test_cleanup_removes_stale_upload_names(settings_tmp_upload, db):
+    from reports.tasks import cleanup_uploads
+    for name in ("a.upload", "b.json"):
+        p = settings_tmp_upload / name; p.write_text("x")
+        os.utime(p, (time.time() - 7200, time.time() - 7200))
+    assert cleanup_uploads() == 2

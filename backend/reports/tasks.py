@@ -32,6 +32,7 @@ def analyze_version(version_id: str) -> None:
             chat = parse_export(f)
         chat_obj, _ = Chat.objects.get_or_create(
             owner=version.owner,
+            source=getattr(chat, "source", "telegram"),
             tg_chat_id=chat.chat_id,
             defaults={"title": (chat.name or "")[:200]},
         )

@@ -6,12 +6,13 @@ from django.db import models
 
 class Chat(models.Model):
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="chats")
+    source = models.CharField(max_length=16, default="telegram")
     tg_chat_id = models.BigIntegerField()
     title = models.CharField(max_length=200)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        constraints = [models.UniqueConstraint(fields=["owner", "tg_chat_id"], name="uniq_owner_chat")]
+        constraints = [models.UniqueConstraint(fields=["owner", "source", "tg_chat_id"], name="uniq_owner_chat")]
 
 
 class ReportVersion(models.Model):

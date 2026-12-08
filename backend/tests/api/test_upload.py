@@ -12,7 +12,7 @@ def test_upload_creates_pending_version(task, client_auth, settings_tmp_upload, 
     assert r.status_code == 202
     from reports.models import ReportVersion
     v = ReportVersion.objects.get(pk=r.json()["version_id"])
-    assert v.status == "pending" and v.upload_path.endswith(".json")
+    assert v.status == "pending" and v.upload_path.endswith(".upload")
     assert open(v.upload_path, "rb").read() == b'{"messages": []}'
     task.delay.assert_called_once_with(str(v.pk))
 

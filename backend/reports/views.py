@@ -48,7 +48,7 @@ def upload(request):
 
     with transaction.atomic():
         v = ReportVersion.objects.create(owner=user)
-        path = os.path.join(settings.UPLOAD_DIR, f"{v.pk}.json")
+        path = os.path.join(settings.UPLOAD_DIR, f"{v.pk}.upload")
         if isinstance(f, TemporaryUploadedFile):
             shutil.move(f.temporary_file_path(), path)
         else:
