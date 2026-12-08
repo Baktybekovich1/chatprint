@@ -17,6 +17,13 @@ _STAGES = {
 }
 
 
+def _unavailable(chat: ParsedChat) -> list[str]:
+    """Section keys the source has no data for (sections stay in the report, empty)."""
+    if chat.source != "whatsapp":
+        return []
+    return ["reactions", "replies", *([] if chat.calls else ["calls"])]
+
+
 def run_all(chat: ParsedChat, on_stage: Callable[[str], None] | None = None) -> dict:
     ctx = build_context(chat)
     sections: dict = {}
@@ -45,6 +52,8 @@ def run_all(chat: ParsedChat, on_stage: Callable[[str], None] | None = None) -> 
         "first_date": date_key(first) if first else None,
         "last_date": date_key(last) if last else None,
         "days_span": (last.date() - first.date()).days + 1 if first else 0,
+        "source": chat.source,
+        "unavailable": _unavailable(chat),
     }
     # Report keys follow spec §6.3 order regardless of execution order.
     order = [*BASE_ANALYZERS, *DERIVED_ANALYZERS, *(["interactions"] if group else [])]

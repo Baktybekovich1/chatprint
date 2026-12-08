@@ -49,6 +49,7 @@ class ParsedChat:
     participants: list[Participant] = field(default_factory=list)  # order of first appearance
     messages: list[Message] = field(default_factory=list)  # sorted by (ts, id)
     calls: list[Call] = field(default_factory=list)
+    source: str = "telegram"  # telegram|whatsapp
 
     @property
     def pids(self) -> list[str]:

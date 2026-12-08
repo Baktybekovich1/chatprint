@@ -143,7 +143,8 @@
 {
  "schema": 1,
  "meta": {chat_id, chat_name, chat_type, kind: "pair"|"group", participants: [{id, name}],
-          participants_total, message_count, first_date, last_date, days_span},
+          participants_total, message_count, first_date, last_date, days_span,
+          source: "telegram"|"whatsapp", unavailable: [section keys without data for the source, §13]},
  "sections": {
   "volume":    {messages:{p}, words:{p}, chars:{p}, avg_words:{p:float}, share:{p:float 0..1}},
   "initiative":{sessions_total, started:{p}, ended:{p}, double_texts:{p}},
