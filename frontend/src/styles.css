@@ -122,6 +122,8 @@ h3 { font-size: var(--fs-md); margin: 0 0 var(--sp-1); font-weight: 600; }
   display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2);
   padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--border);
   background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  /* Own stacking layer above page content so the language/user popups are not painted under the hero. */
+  position: relative; z-index: 20;
 }
 .app-header .brand {
   display: inline-flex; align-items: center; gap: var(--sp-2); min-height: var(--tap);
