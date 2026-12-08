@@ -12,7 +12,7 @@
     "notFound": "Page not found",
     "toHome": "Back to home",
     "cancel": "Cancel",
-    "appTitle": "Chatprint — the fingerprint of your conversation"
+    "appTitle": "Chatprint — Telegram & WhatsApp chat analyzer"
   },
   "landing": {
     "title": "The fingerprint of your chat",
@@ -594,7 +594,7 @@
     },
     "contact": {
       "h": "Contact",
-      "p": "For questions about your data, contact the owner of the service."
+      "p": "For questions about your data, contact the owner of the service. Phone: +996 503 794 400."
     }
   },
   "story": {

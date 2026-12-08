@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /r/
+Disallow: /reports
+Disallow: /upload
+Disallow: /processing
+
+Sitemap: https://chatprint.makalabox.com/sitemap.xml
