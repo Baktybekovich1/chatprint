@@ -16,6 +16,10 @@ export interface Meta {
   first_date: string;
   last_date: string;
   days_span: number;
+  /** Export source; absent in old reports = "telegram". */
+  source?: "telegram" | "whatsapp";
+  /** Section keys the source has no data for; absent = show all. */
+  unavailable?: string[];
 }
 
 export type BucketKey = "lt1m" | "1to5m" | "5to30m" | "30mto2h" | "gt2h";

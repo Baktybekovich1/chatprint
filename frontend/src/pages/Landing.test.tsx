@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { vi } from "vitest";
@@ -72,4 +72,14 @@ test("logged-out landing renders exactly one Google sign-in button", async () =>
   const title = i18n.t("auth.noClientId");
   await screen.findAllByTitle(title);
   expect(screen.getAllByTitle(title)).toHaveLength(1);
+});
+
+test("howto has Telegram and WhatsApp tabs", async () => {
+  setup(null);
+  const wa = await screen.findByRole("tab", { name: "WhatsApp" });
+  expect(screen.getByRole("tab", { name: "Telegram" })).toHaveAttribute("aria-selected", "true");
+  fireEvent.click(wa);
+  expect(wa).toHaveAttribute("aria-selected", "true");
+  expect(screen.getByTestId("howto-wa-step-1")).toBeInTheDocument();
+  expect(screen.queryByTestId("howto-step-1")).toBeNull();
 });

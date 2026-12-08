@@ -19,7 +19,7 @@ export default function Upload() {
   async function handle(file: File | undefined) {
     if (!file || uploading) return;
     setErrorCode(null);
-    if (!file.name.toLowerCase().endsWith(".json")) return setErrorCode("not_json");
+    if (!/\.(json|txt|zip)$/i.test(file.name)) return setErrorCode("not_json");
     if (file.size > MAX_BYTES) return setErrorCode("too_large");
     setUploading(true);
     try {
@@ -65,7 +65,7 @@ export default function Upload() {
           ref={inputRef}
           data-testid="file-input"
           type="file"
-          accept=".json,application/json"
+          accept=".json,.txt,.zip,application/json,text/plain,application/zip"
           hidden
           disabled={uploading}
           onChange={(e) => { void handle(e.target.files?.[0]); e.target.value = ""; }}

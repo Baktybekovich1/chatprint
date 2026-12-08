@@ -54,3 +54,11 @@ test("group report: chat name, members, interactions, no calls", () => {
   expect(screen.queryByRole("heading", { name: t("report.sections.calls.title") })).not.toBeInTheDocument();
   expect(screen.getAllByText(t("report.group.members")).length).toBeGreaterThan(0);
 });
+
+test("visibleSections hides meta.unavailable sections", () => {
+  const ids = visibleSections({ unavailable: ["reactions", "calls"] });
+  expect(ids).not.toContain("reactions");
+  expect(ids).not.toContain("calls");
+  expect(ids).toContain("media");
+  expect(visibleSections({ kind: "group", unavailable: ["reactions"] })).not.toContain("reactions");
+});

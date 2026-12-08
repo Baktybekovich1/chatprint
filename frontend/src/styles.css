@@ -395,3 +395,8 @@ h3 { font-size: var(--fs-md); margin: 0 0 var(--sp-1); font-weight: 600; }
   background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-size: 0.9rem;
 }
 .demo-kind a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+
+.howto-tabs { display: flex; gap: var(--sp-2); margin-bottom: var(--sp-3); }
+.howto-tab { min-height: 40px; padding: 0 var(--sp-3); border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.howto-tab.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+.howto-note { margin-top: var(--sp-3); }

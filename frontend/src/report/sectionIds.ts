@@ -14,7 +14,8 @@ export const SECTION_TITLE_KEY: Record<SectionId, string> = {
 };
 
 /** Sections shown for a report: groups get `interactions` and lose `calls` (Telegram exports no group calls). */
-export function visibleSections(meta: { kind?: "pair" | "group" }): SectionId[] {
+export function visibleSections(meta: { kind?: "pair" | "group"; unavailable?: readonly string[] }): SectionId[] {
   const group = meta.kind === "group";
-  return SECTION_IDS.filter((id) => (group ? id !== "calls" : id !== "interactions"));
+  const off = meta.unavailable ?? [];
+  return SECTION_IDS.filter((id) => (group ? id !== "calls" : id !== "interactions") && !off.includes(id));
 }

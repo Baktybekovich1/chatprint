@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import GoogleButton from "../auth/GoogleButton";
@@ -35,12 +35,14 @@ function useDemoStats() {
 }
 
 const STEPS = [1, 2, 3, 4] as const;
+const WA_STEPS = [1, 2, 3, 4, 5] as const;
 const PRIVACY = ["deleted", "aggregates", "noAi", "delete"] as const;
 
 export default function Landing() {
   const { t, i18n } = useTranslation();
   const me = useMe();
   const demo = useDemoStats();
+  const [source, setSource] = useState<"telegram" | "whatsapp">("telegram");
   const nf = new Intl.NumberFormat(i18n.language);
   const { hash } = useLocation();
 
@@ -108,7 +110,36 @@ export default function Landing() {
           <h2>{t("landing.howtoTitle")}</h2>
           <p className="muted">{t("landing.howtoIntro")}</p>
         </div>
-        <ol className="howto">
+        <div className="howto-tabs" role="tablist">
+          {(["telegram", "whatsapp"] as const).map((k) => (
+            <button
+              key={k}
+              type="button"
+              role="tab"
+              aria-selected={source === k}
+              className={`howto-tab${source === k ? " active" : ""}`}
+              onClick={() => setSource(k)}
+            >
+              {k === "telegram" ? "Telegram" : "WhatsApp"}
+            </button>
+          ))}
+        </div>
+        {source === "whatsapp" ? (
+          <div role="tabpanel">
+            <ol className="howto howto-wa">
+              {WA_STEPS.map((n) => (
+                <li key={n} className="card howto-step" data-testid={`howto-wa-step-${n}`}>
+                  <div className="howto-body">
+                    <h3><span className="step-n" aria-hidden="true">{n}</span> {t(`landing.waSteps.${n}.title`)}</h3>
+                    <p className="muted">{t(`landing.waSteps.${n}.text`)}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="muted howto-note">{t("landing.waNote")}</p>
+          </div>
+        ) : (
+        <ol className="howto" role="tabpanel">
           {STEPS.map((n) => {
             const Art = HOWTO_ART[n];
             return (
@@ -122,6 +153,7 @@ export default function Landing() {
             );
           })}
         </ol>
+        )}
       </section>
 
       <section className="card privacy" data-testid="privacy">

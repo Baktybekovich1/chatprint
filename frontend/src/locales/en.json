@@ -16,7 +16,7 @@
   },
   "landing": {
     "title": "The fingerprint of your chat",
-    "subtitle": "Upload a Telegram chat export and see how you really talk",
+    "subtitle": "Upload a Telegram or WhatsApp chat export and see how you really talk",
     "demo": "See an example",
     "start": "Get started",
     "upload": "Upload a chat",
@@ -28,7 +28,7 @@
       "words": "contagious words"
     },
     "howtoTitle": "How to export your chat",
-    "howtoIntro": "Takes a minute. You need Telegram Desktop on a computer.",
+    "howtoIntro": "Takes a minute. Pick where you are exporting the chat from.",
     "steps": {
       "1": {
         "title": "Open Telegram Desktop",
@@ -58,22 +58,45 @@
       "noAi": "No AI: a plain algorithm does the counting, your text is sent nowhere.",
       "delete": "Delete your reports and account any time."
     },
-    "exampleBadge": "example"
+    "exampleBadge": "example",
+    "waSteps": {
+      "1": {
+        "title": "Open the chat in WhatsApp",
+        "text": "A personal chat or a group you want to analyse."
+      },
+      "2": {
+        "title": "Open the chat menu",
+        "text": "Tap ⋮ or the contact name at the top."
+      },
+      "3": {
+        "title": "More → Export chat",
+        "text": "Choose \"More\", then \"Export chat\"."
+      },
+      "4": {
+        "title": "Choose \"Without media\"",
+        "text": "Photos and videos are not needed, only text."
+      },
+      "5": {
+        "title": "Save the file and upload it here",
+        "text": "Android gives a .txt, iPhone gives a .zip. Upload it as is."
+      }
+    },
+    "waNote": "WhatsApp has no reactions or replies, so those sections will not appear in the report."
   },
   "upload": {
     "title": "Upload a chat",
-    "hint": "Upload the JSON export of a single Telegram Desktop chat (without media).",
+    "hint": "Upload the export of a single chat: JSON from Telegram Desktop or .txt/.zip from WhatsApp (without media).",
     "howto": "How to export",
-    "drop": "Drop your result.json here",
+    "drop": "Drop your export file here",
     "choose": "Choose file",
-    "limit": ".json only, up to 500 MB",
+    "limit": ".json, .txt or .zip, up to 500 MB",
     "uploading": "Uploading… {{pct}}%",
     "dropActive": "Drop the file here",
     "prepareTitle": "What to prepare",
-    "prep1": "Telegram Desktop on a computer",
-    "prep2": "Export of one personal chat as JSON",
+    "prep1": "Telegram Desktop, or WhatsApp on your phone",
+    "prep2": "Export of one chat: JSON (Telegram) or .txt/.zip (WhatsApp)",
     "prep3": "No media: photos and videos are not needed",
-    "errorHint": "You need result.json from Telegram Desktop: Export chat history, JSON format."
+    "errorHint": "You need result.json from Telegram Desktop (Export chat history, JSON) or a WhatsApp export (.txt/.zip)."
   },
   "processing": {
     "title": "Processing your chat",
@@ -467,7 +490,7 @@
     "toggle": "Show or hide sharing settings"
   },
   "errors": {
-    "not_json": "This file does not look like a Telegram JSON export",
+    "not_json": "Format not recognized — upload a Telegram JSON or WhatsApp export",
     "full_account_export": "This is a full account export — pick a single chat",
     "unsupported_chat_type": "This chat type is not supported",
     "group_not_supported_yet": "Group chats are not supported yet",
@@ -485,7 +508,8 @@
     "bad_request": "Invalid request",
     "notFoundText": "This page does not exist or has moved.",
     "unavailableTitle": "Link unavailable",
-    "unavailableText": "The owner may have turned it off, or the address has a typo."
+    "unavailableText": "The owner may have turned it off, or the address has a typo.",
+    "zip_no_chat": "No chat file (.txt) found in the archive. Upload a WhatsApp export \"Without media\"."
   },
   "awards": {
     "chatterbox": {

@@ -64,7 +64,7 @@ test("rejects a 600 MB file with too_large and never calls fetch", async () => {
 
 test("rejects non-json extension", async () => {
   const { fetchMock } = setup();
-  pick(new File(["x"], "r.txt"));
+  pick(new File(["x"], "r.png"));
   expect(await screen.findByText(i18n.t("errors.not_json"))).toBeInTheDocument();
   expect(fetchMock).not.toHaveBeenCalled();
 });
@@ -93,4 +93,15 @@ test("maps server 413 without JSON to too_large", async () => {
   await waitFor(() => expect(FakeXHR.last?.method).toBe("POST"));
   act(() => FakeXHR.last.finish(413, "<html>"));
   expect(await screen.findByText(i18n.t("errors.too_large"))).toBeInTheDocument();
+});
+
+test("accepts .txt and .zip exports", async () => {
+  for (const name of ["chat.txt", "WhatsApp Chat.ZIP"]) {
+    cleanup();
+    const { fetchMock } = setup();
+    pick(new File(["x"], name));
+    await waitFor(() => expect(screen.queryByText(i18n.t("errors.not_json"))).toBeNull());
+    expect(screen.getByTestId("file-input")).toHaveAttribute("accept", expect.stringContaining(".zip"));
+    void fetchMock;
+  }
 });
