@@ -10,82 +10,83 @@
  *   --accent-text          accent used as text/link colour
  *   --accent-soft          tint of the accent
  *   --danger / --danger-solid / --success   semantic colours (text / solid fill with white text / text)
- * Scales: --fs-xs..--fs-3xl (12/14/16/20/28/40/64), --sp-1..--sp-7 (4/8/12/16/24/32/48), --radius (24), --radius-sm (16).
+ * Scales: --fs-xs..--fs-3xl (12/14/16/20/28/40/64), --sp-1..--sp-7 (4/8/12/16/24/32/48), --radius (20), --radius-sm (14).
  */
 :root {
   color-scheme: dark;
-  --bg: #13110f;
-  --surface: #1c1a17;
-  --surface-2: #262320;
-  --text: #f2ece2;
-  --text-muted: #a69e91;
-  --border: #36322c;
-  --accent: #e3b53c;
-  --on-accent: #1a1408;
-  --accent-text: #eac35a;
-  --p1: #ff6b4a; /* participant 1 */
-  --p2: #6aa2ff; /* participant 2 */
-  --p1-text: #ff6b4a;
-  --p2-text: #6aa2ff;
-  --on-p1: #1d0a04;
-  --on-p2: #06142c;
+  --bg: #0f1214;
+  --surface: #181d21;
+  --surface-2: #232a2f;      /* входящий пузырь */
+  --text: #eef1f3;
+  --text-muted: #8d97a0;
+  --border: #262d33;
+  --accent: #12a37e;         /* исходящий пузырь, акцент */
+  --on-accent: #ffffff;
+  --accent-text: #3fd1a7;
+  --p1: #e8663f;
+  --p2: #12a37e;
+  --p1-text: #ef7a55;
+  --p2-text: #3fd1a7;
+  --on-p1: #ffffff;
+  --on-p2: #ffffff;
   --danger: #ff8a7a;
-  --danger-solid: #b3261e;
-  --success: #7fcf8a;
-  --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --danger-solid: #c62828;
+  --success: #3fd1a7;
+  --shadow: none;
   --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.5);
-  --glass: rgba(19, 17, 15, 0.82);
+  --glass: rgba(15, 18, 20, 0.86);
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
     color-scheme: light;
-    --bg: #f5f0e6;
-    --surface: #fffcf6;
-    --surface-2: #eee7da;
-    --text: #1d1a16;
-    --text-muted: #655d51;
-    --border: #e0d7c6;
-    --accent: #e3b53c;
-    --on-accent: #1a1408;
-    --accent-text: #7d5600;
-    --p1: #b0331a;
-    --p2: #1f56c0;
-    --p1-text: #b0331a;
-    --p2-text: #1f56c0;
+    --bg: #eef1f4;
+    --surface: #ffffff;
+    --surface-2: #eef1f4;
+    --text: #111418;
+    --text-muted: #5b6470;
+    --border: #dde2e7;
+    --accent: #0e8f6e;
+    --on-accent: #ffffff;
+    --accent-text: #0b7a5e;
+    --p1: #d9532e;
+    --p2: #0e8f6e;
+    --p1-text: #c4471f;
+    --p2-text: #0b7a5e;
     --on-p1: #ffffff;
     --on-p2: #ffffff;
     --danger: #b3261e;
     --danger-solid: #b3261e;
-    --success: #2f6f3a;
-    --shadow: 0 1px 2px rgba(60, 45, 20, 0.06), 0 8px 24px rgba(60, 45, 20, 0.07);
-    --shadow-pop: 0 12px 32px rgba(60, 45, 20, 0.18);
-    --glass: rgba(245, 240, 230, 0.86);
+    --success: #0b7a5e;
+    --shadow: none;
+    --shadow-pop: 0 12px 32px rgba(17, 20, 24, 0.14);
+    --glass: rgba(238, 241, 244, 0.88);
   }
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f5f0e6;
-  --surface: #fffcf6;
-  --surface-2: #eee7da;
-  --text: #1d1a16;
-  --text-muted: #655d51;
-  --border: #e0d7c6;
-  --accent: #e3b53c;
-  --on-accent: #1a1408;
-  --accent-text: #7d5600;
-  --p1: #b0331a;
-  --p2: #1f56c0;
-  --p1-text: #b0331a;
-  --p2-text: #1f56c0;
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --surface-2: #eef1f4;
+  --text: #111418;
+  --text-muted: #5b6470;
+  --border: #dde2e7;
+  --accent: #0e8f6e;
+  --on-accent: #ffffff;
+  --accent-text: #0b7a5e;
+  --p1: #d9532e;
+  --p2: #0e8f6e;
+  --p1-text: #c4471f;
+  --p2-text: #0b7a5e;
   --on-p1: #ffffff;
   --on-p2: #ffffff;
   --danger: #b3261e;
   --danger-solid: #b3261e;
-  --success: #2f6f3a;
-  --shadow: 0 1px 2px rgba(60, 45, 20, 0.06), 0 8px 24px rgba(60, 45, 20, 0.07);
-  --shadow-pop: 0 12px 32px rgba(60, 45, 20, 0.18);
-  --glass: rgba(245, 240, 230, 0.86);
+  --success: #0b7a5e;
+  --shadow: none;
+  --shadow-pop: 0 12px 32px rgba(17, 20, 24, 0.14);
+  --glass: rgba(238, 241, 244, 0.88);
 }
+:root { --btn: var(--text); --on-btn: var(--bg); }
 :root {
   --p1-soft: color-mix(in srgb, var(--p1) 16%, var(--surface));
   --p2-soft: color-mix(in srgb, var(--p2) 16%, var(--surface));
@@ -93,8 +94,8 @@
   --fs-xs: 0.75rem; --fs-sm: 0.875rem; --fs-md: 1rem; --fs-lg: 1.25rem;
   --fs-xl: 1.75rem; --fs-2xl: 2.5rem; --fs-3xl: 4rem;
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
-  --radius: 24px;
-  --radius-sm: 16px;
+  --radius: 20px;
+  --radius-sm: 14px;
   --tap: 44px;
 }
 
@@ -104,7 +105,7 @@ html, body { margin: 0; overflow-x: clip; }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: "Rubik", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: var(--fs-md);
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
@@ -126,7 +127,7 @@ h3 { font-size: var(--fs-md); margin: 0 0 var(--sp-1); font-weight: 600; }
   display: inline-flex; align-items: center; gap: var(--sp-2); min-height: var(--tap);
   font-weight: 800; font-size: var(--fs-lg); letter-spacing: -0.02em; color: var(--text); text-decoration: none; flex-shrink: 0;
 }
-.brand-mark { width: 32px; height: 32px; display: block; }
+.brand-mark { height: 32px; width: auto; display: block; }
 .brand-word { display: none; }
 .app-header .tools { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; flex-shrink: 1; }
 @media (min-width: 480px) {
@@ -148,14 +149,14 @@ h3 { font-size: var(--fs-md); margin: 0 0 var(--sp-1); font-weight: 600; }
 .btn, .theme-toggle, .lang-trigger, .user-trigger {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
   min-height: var(--tap); background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-  border-radius: 999px; padding: 0 var(--sp-4); cursor: pointer; font: inherit; font-weight: 500;
+  border-radius: 14px; padding: 0 var(--sp-4); cursor: pointer; font: inherit; font-weight: 500;
   text-decoration: none; transition: transform 0.15s, background 0.15s, border-color 0.15s;
 }
 .btn:hover:not(:disabled), .theme-toggle:hover, .lang-trigger:hover, .user-trigger:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
 .btn:active:not(:disabled), .theme-toggle:active, .lang-trigger:active, .user-trigger:active { transform: scale(0.97); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-.btn-primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; padding-inline: var(--sp-5); }
-.btn-primary:hover:not(:disabled) { border-color: var(--accent); filter: brightness(1.08); }
+.btn-primary { background: var(--btn); color: var(--on-btn); border-color: var(--btn); font-weight: 600; padding-inline: var(--sp-5); }
+.btn-primary:hover:not(:disabled) { border-color: var(--btn); filter: brightness(1.08); }
 .btn-lg { min-height: 52px; padding-inline: var(--sp-6); font-size: var(--fs-md); }
 .btn-ghost { background: transparent; border-color: transparent; color: var(--text-muted); }
 .btn-ghost.danger-text { color: var(--danger); }
@@ -391,12 +392,12 @@ h3 { font-size: var(--fs-md); margin: 0 0 var(--sp-1); font-weight: 600; }
 
 .demo-kind { display: flex; gap: 8px; margin: 0 0 16px; flex-wrap: wrap; }
 .demo-kind a {
-  display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; text-decoration: none;
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 14px; text-decoration: none;
   background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-size: 0.9rem;
 }
 .demo-kind a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 
 .howto-tabs { display: flex; gap: var(--sp-2); margin-bottom: var(--sp-3); }
-.howto-tab { min-height: 40px; padding: 0 var(--sp-3); border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.howto-tab { min-height: 40px; padding: 0 var(--sp-3); border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
 .howto-tab.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
 .howto-note { margin-top: var(--sp-3); }

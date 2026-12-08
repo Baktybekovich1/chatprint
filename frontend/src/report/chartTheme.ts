@@ -19,12 +19,12 @@ export interface ChartTokens {
 
 // Used only when CSS variables are unavailable (tests/SSR); mirrors the tokens in styles.css.
 const FALLBACK_DARK = {
-  text: "#f2ece2", muted: "#a69e91", border: "#36322c", surface: "#1c1a17",
-  surface2: "#262320", accent: "#e3b53c", p1: "#ff6b4a", p2: "#6aa2ff",
+  text: "#eef1f3", muted: "#8d97a0", border: "#262d33", surface: "#181d21",
+  surface2: "#232a2f", accent: "#12a37e", p1: "#e8663f", p2: "#12a37e",
 };
 const FALLBACK_LIGHT = {
-  text: "#1d1a16", muted: "#655d51", border: "#e0d7c6", surface: "#fffcf6",
-  surface2: "#eee7da", accent: "#e3b53c", p1: "#b0331a", p2: "#1f56c0",
+  text: "#111418", muted: "#5b6470", border: "#dde2e7", surface: "#ffffff",
+  surface2: "#eef1f4", accent: "#0e8f6e", p1: "#d9532e", p2: "#0e8f6e",
 };
 
 function isLight(): boolean {

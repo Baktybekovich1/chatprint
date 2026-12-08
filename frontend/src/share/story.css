@@ -2,8 +2,8 @@
    Safe areas for Instagram/Telegram story UI: top 250 px and bottom 300 px carry no key content. */
 .story-host { position: fixed; left: -10000px; top: 0; pointer-events: none; }
 .story-card {
-  --bg: #13110f; --surface: #1c1a17; --text: #f2ece2; --text-muted: #a69e91; --border: #3d3832;
-  --p1: #ff6b4a; --p2: #6aa2ff; --accent: #e3b53c;
+  --bg: #0f1214; --surface: #181d21; --text: #eef1f3; --text-muted: #8d97a0; --border: #262d33;
+  --p1: #e8663f; --p2: #12a37e; --accent: #12a37e;
   position: relative; display: flex; flex-direction: column; overflow: hidden; color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Color Emoji", "Apple Color Emoji", sans-serif;
   background:
